@@ -1,1 +1,151 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InterviewSaathi - Your Career Partner</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#17233d}
+header{background:#142b55;color:white;padding:22px 16px;text-align:center}
+header h1{margin:0;font-size:28px}
+header p{margin:8px 0 0;color:#dbe5ff}
+.hero{padding:28px 16px;text-align:center;background:#e7efff}
+.hero h2{font-size:25px;margin:0 0 10px}
+.hero p{color:#475569}
+.container{max-width:850px;margin:auto;padding:18px}
+.section-title{font-size:21px;margin:20px 0 14px}
+.card{background:white;padding:17px;margin-bottom:13px;border-radius:13px;box-shadow:0 3px 12px #0000000d}
+.card h3{margin:0 0 8px;color:#183c78}
+.card p{color:#64748b;font-size:14px}
+button{border:0;border-radius:8px;padding:11px 16px;background:#2459bd;color:white;font-weight:bold;cursor:pointer}
+.trial{background:#ed8a18;margin-top:8px}
+.ai{background:#142b55;width:100%;padding:15px}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccd5e2;border-radius:8px;font-size:15px}
+#result{background:#e9f2ff;padding:13px;border-radius:8px;margin-top:10px;display:none}
+footer{text-align:center;padding:25px;background:#142b55;color:white;margin-top:25px}
+.small{font-size:12px;color:#64748b}
+</style>
+</head>
+<body>
+
+<header>
+<h1>InterviewSaathi</h1>
+<p>Your Career Partner | Jobs • AI • Interview Preparation</p>
+</header>
+
+<section class="hero">
+<h2>Find Your Dream Job</h2>
+<p>Search jobs, prepare for interviews and build your career.</p>
+<button onclick="document.getElementById('jobs').scrollIntoView()">Explore Jobs</button>
+</section>
+
+<div class="container">
+
+<h2 class="section-title" id="jobs">Job Categories</h2>
+
+<div class="card">
+<h3>Private Jobs</h3>
+<p>Private companies and corporate job vacancies.</p>
+<button class="trial" onclick="trial('Private Jobs')">Start ₹5 / 1 Day Trial</button>
+</div>
+
+<div class="card">
+<h3>Retail & Store Manager</h3>
+<p>Store Manager, Retail Manager, Area Manager and Operations.</p>
+<button class="trial" onclick="trial('Retail & Store Manager')">Start ₹5 / 1 Day Trial</button>
+</div>
+
+<div class="card">
+<h3>Sales & BDM</h3>
+<p>Business Development Manager, Sales Executive and Key Account Manager.</p>
+<button class="trial" onclick="trial('Sales & BDM')">Start ₹5 / 1 Day Trial</button>
+</div>
+
+<div class="card">
+<h3>Banking & Finance</h3>
+<p>Banking, Finance, Relationship Manager and Insurance jobs.</p>
+<button class="trial" onclick="trial('Banking & Finance')">Start ₹5 / 1 Day Trial</button>
+</div>
+
+<div class="card">
+<h3>IT Jobs</h3>
+<p>Software, IT Support, Developer and Technical jobs.</p>
+<button class="trial" onclick="trial('IT Jobs')">Start ₹5 / 1 Day Trial</button>
+</div>
+
+<h2 class="section-title">AI Interview Assistant</h2>
+<div class="card">
+<p>Practice your interview questions with InterviewSaathi.</p>
+
+<label>Your Job Position</label>
+<input id="position" placeholder="Example: Business Development Manager">
+
+<label>Select Interview Question</label>
+<select id="question">
+<option>Tell me about yourself</option>
+<option>What are your strengths?</option>
+<option>Why should we hire you?</option>
+<option>How do you achieve sales targets?</option>
+<option>How do you handle customers?</option>
+</select>
+
+<label>Your Answer</label>
+<textarea id="answer" rows="4" placeholder="Write your interview answer here..."></textarea>
+
+<button class="ai" onclick="practice()">Check My Answer</button>
+<div id="result"></div>
+</div>
+
+<h2 class="section-title">Why InterviewSaathi?</h2>
+<div class="card">
+<p>✓ Multiple Job Categories</p>
+<p>✓ Interview Preparation</p>
+<p>✓ AI Interview Assistant</p>
+<p>✓ Affordable Trial Plans</p>
+<p>✓ Easy Mobile Access</p>
+</div>
+
+</div>
+
+<footer>
+<h3>InterviewSaathi</h3>
+<p>Your Career, Our Mission.</p>
+<p class="small">© 2026 InterviewSaathi. All Rights Reserved.</p>
+</footer>
+
+<script>
+function trial(category){
+alert("You selected: "+category+
+"\n₹5 / 1 Day Trial\n\nPayment Gateway integration is pending. No payment has been charged.");
+}
+
+function practice(){
+let position=document.getElementById("position").value.trim();
+let question=document.getElementById("question").value;
+let answer=document.getElementById("answer").value.trim();
+let result=document.getElementById("result");
+
+if(!position || !answer){
+alert("Please enter your job position and answer.");
+return;
+}
+
+let score=answer.length>100?8:answer.length>40?6:4;
+
+result.style.display="block";
+result.innerHTML="<b>Practice Feedback</b><br><br>"+
+"Position: "+position+"<br>"+
+"Question: "+question+"<br>"+
+"Practice Score: "+score+"/10<br><br>"+
+(answer.length>100?
+"Good attempt! Make your answer more specific and include real examples from your work experience.":
+"Try giving a more detailed answer with examples, achievements and measurable results.")+
+"<br><br><b>Note:</b> This is basic demo feedback. Real AI evaluation will be connected separately.";
+}
+</script>
+
+</body>
+</html>
