@@ -116,10 +116,53 @@ footer{text-align:center;padding:25px;background:#142b55;color:white;margin-top:
 <p class="small">© 2026 InterviewSaathi. All Rights Reserved.</p>
 </footer>
 
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script>
-function trial(category){
-alert("You selected: "+category+
-"\n₹5 / 1 Day Trial\n\nPayment Gateway integration is pending. No payment has been charged.");
+async function trial(category){
+  if (!window.Razorpay) {
+    alert("Payment window load nahi hua. Page refresh karke dobara try karein.");
+    return;
+  }
+  try {
+    const orderResponse = await fetch("/api/create-order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ category })
+    });
+    const order = await orderResponse.json();
+    if (!orderResponse.ok) throw new Error(order.error || "Order create nahi hua");
+
+    const options = {
+      key: order.keyId,
+      amount: order.amount,
+      currency: order.currency,
+      name: "InterviewSaathi",
+      description: category + " - 1 Day Trial",
+      order_id: order.orderId,
+      handler: async function (response) {
+        const verifyResponse = await fetch("/api/verify-payment", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(response)
+        });
+        const verification = await verifyResponse.json();
+        if (verifyResponse.ok && verification.verified) {
+          alert("Payment successful! Aapka ₹5 trial payment verify ho gaya.");
+        } else {
+          alert("Payment verify nahi ho paya. Support se sampark karein.");
+        }
+      },
+      theme: { color: "#2459bd" },
+      modal: { ondismiss: function () { console.log("Checkout closed"); } }
+    };
+    const checkout = new window.Razorpay(options);
+    checkout.on("payment.failed", function () {
+      alert("Payment fail hua. Aap dobara try kar sakte hain.");
+    });
+    checkout.open();
+  } catch (error) {
+    alert("Payment setup abhi complete nahi hai: " + error.message);
+  }
 }
 
 function practice(){
