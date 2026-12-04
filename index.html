@@ -1480,12 +1480,6 @@ document.addEventListener('DOMContentLoaded',function(){
  const nav=document.querySelector('.site-nav');
  const lockup=header?.querySelector('.brand-lockup');
  if(header&&nav&&lockup&&!header.contains(nav))header.insertBefore(nav,header.querySelector('.header-actions'));
- const heroInner=document.querySelector('.hero-inner');
- if(heroInner&&!heroInner.querySelector('.hero-ai-panel')){
-  const panel=document.createElement('aside');panel.className='hero-ai-panel';panel.id='ai-assistant';
-  panel.innerHTML='<span class="live">● GUIDED PRACTICE</span><div class="bot" aria-hidden="true">🤖</div><h3>Interview Practice Assistant</h3><p>Explore role-based questions and detailed model answers. Live AI-generated replies need a secure AI service connection, which is not enabled yet.</p><a href="interview-preparation.html">✦ Open Practice Library →</a>';
-  heroInner.appendChild(panel);
- }
  const jobs=document.querySelector('.job-grid');
  if(jobs&&!document.querySelector('.premium-reference-bar')){
   const bar=document.createElement('section');bar.className='premium-reference-bar';
