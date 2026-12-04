@@ -1034,12 +1034,56 @@ img,svg,video,iframe{max-width:100%}
  <h2 class="section-title">Career Growth, Made Accessible</h2>
  <p>Abhi InterviewSaathi ke public resources sabhi visitors ke liye free hain. Extra paid features aur partner listings baad ke phase mein shuru honge.</p>
  <div class="revenue-grid">
-  <article class="revenue-card"><h3>⭐ Premium Membership</h3><p>Advanced interview practice, detailed preparation packs aur extra career tools — payment system activate hone ke baad.</p><span class="revenue-pill">Coming Soon</span></article>
+  <article class="revenue-card"><h3>⭐ Premium Membership</h3><p>Advanced interview practice, detailed preparation packs aur extra career tools.</p><strong style="display:block;font-size:25px;color:#09264b">₹149 <small style="font-size:13px;font-weight:600">/ 30 days</small></strong><button type="button" class="revenue-cta" id="premiumPayBtn">Pay ₹149 with Razorpay</button><button type="button" class="revenue-cta" id="trialPayBtn" style="margin-left:6px;background:#f07855">Try 1 day · ₹5</button><p id="paymentStatus" class="revenue-note" role="status" aria-live="polite">Secure checkout opens after the payment server is configured. Monthly pass renews manually.</p></article>
   <article class="revenue-card"><h3>🏢 Sponsored Job Listings</h3><p>Employers ke liye clearly labelled featured vacancy placements. Har job ko publish karne se pehle verify kiya jayega.</p><a class="revenue-cta" href="./contact.html?subject=Sponsored%20Job%20Listing">Enquire for listing</a></article>
   <article class="revenue-card"><h3>🤝 Affiliate Resources</h3><p>Relevant courses aur career tools ke partner links yahan clearly disclosed honge. Sirf approved partners ke links add kiye jayenge.</p><span class="revenue-pill">Partner links coming later</span></article>
  </div>
  <p class="revenue-note">Affiliate disclosure: agar kisi partner link se commission milta hai, to us link ko affiliate ke roop mein clearly mark kiya jayega. Sponsored vacancies ko bhi sponsored label diya jayega.</p>
 </section>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+(function(){
+ const status=document.getElementById("paymentStatus");
+ const premiumBtn=document.getElementById("premiumPayBtn");
+ const trialBtn=document.getElementById("trialPayBtn");
+ const apiBase=location.hostname.endsWith("github.io")?"https://interviewsaathi-web.vercel.app": "";
+ async function startPayment(plan){
+  const btn=plan==="premium_monthly"?premiumBtn:trialBtn;
+  const original=btn.textContent;
+  btn.disabled=true;btn.textContent="Please wait…";
+  if(status)status.textContent="Secure payment order is being prepared…";
+  try{
+   const orderResponse=await fetch(apiBase+"/api/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({plan})});
+   const order=await orderResponse.json().catch(()=>({}));
+   if(!orderResponse.ok)throw new Error(order.error||"Could not create payment order");
+   if(typeof Razorpay==="undefined")throw new Error("Razorpay Checkout did not load. Please refresh and try again.");
+   const checkout=new Razorpay({
+    key:order.keyId,amount:order.amount,currency:order.currency,order_id:order.orderId,
+    name:"InterviewSaathi",description:plan==="premium_monthly"?"Premium Membership — 30 days":"1-day Trial",
+    image:"https://jatnaresh88-create.github.io/Interviewsaathi/assets/app-icon.svg",
+    theme:{color:"#315bff"},
+    handler:async function(response){
+     if(status)status.textContent="Payment received. Verifying securely with Razorpay…";
+     try{
+      const verifyResponse=await fetch(apiBase+"/api/verify-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(response)});
+      const result=await verifyResponse.json().catch(()=>({}));
+      if(!verifyResponse.ok||!result.verified)throw new Error(result.error||"Payment verification failed");
+      if(status)status.textContent="Payment verified successfully. Payment ID: "+result.paymentId+". Please keep this ID for support. Premium account access will be activated after member login and database setup.";
+     }catch(error){if(status)status.textContent="Payment was submitted, but verification needs attention: "+error.message+". Please contact support with Payment ID "+(response.razorpay_payment_id||"");}
+    },
+    modal:{ondismiss:function(){if(status)status.textContent="Checkout closed. No confirmation was received.";}},
+    retry:{enabled:true}
+   });
+   checkout.on("payment.failed",function(response){if(status)status.textContent="Payment failed: "+((response.error&&response.error.description)||"Please try again.");});
+   checkout.open();
+  }catch(error){if(status)status.textContent="Payment setup issue: "+error.message+". Check Vercel deployment and Razorpay environment variables.";}
+  finally{btn.disabled=false;btn.textContent=original;}
+ }
+ premiumBtn&&premiumBtn.addEventListener("click",()=>startPayment("premium_monthly"));
+ trialBtn&&trialBtn.addEventListener("click",()=>startPayment("trial"));
+})();
+</script>
+
 <!-- AdSense placement slots: activate only after AdSense approval and publisher/slot IDs are configured. -->
 <div class="ad-slot" data-ad-slot="home-top" hidden aria-label="Advertisement"></div>
 <div class="ad-slot" data-ad-slot="content-inline" hidden aria-label="Advertisement"></div>
