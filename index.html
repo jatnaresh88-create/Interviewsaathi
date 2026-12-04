@@ -1092,9 +1092,11 @@ document.addEventListener('DOMContentLoaded',function(){
   const summary=document.createElement('summary');summary.textContent=label;
   section.parentNode.insertBefore(folder,section);folder.append(summary,section);
  };
- wrapSection('section.hero','🏠 Home & Career Dashboard','top');
+ wrapSection('section.hero','🏠 Dashboard','dashboard');
  wrapSection('section.career-tools','🚀 Career Toolkit & Practice Tools','career-tools');
  document.querySelectorAll('details.content-folder,details.job-category-folder,details.interview-category-folder').forEach(folder=>folder.open=false);
+  const dashboardFolder=document.getElementById('dashboard');
+  if(dashboardFolder) dashboardFolder.open=true;
  document.querySelectorAll('.site-nav a[href^="#"]').forEach(link=>link.addEventListener('click',function(){
   const target=document.getElementById(this.getAttribute('href').slice(1));
   const folder=target?.matches('details')?target:target?.closest('details');if(folder)folder.open=true;
