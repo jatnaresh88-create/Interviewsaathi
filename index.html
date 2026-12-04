@@ -262,7 +262,7 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
 </div>
 </header>
 
-<nav class="site-nav"><a href="#jobs">Job Categories</a><a href="#government-jobs">Government Updates</a><a href="#exam-results">Exam Results</a><a href="#interview-library">Interview Preparation</a><a href="#ai-assistant">AI Practice</a></nav>
+<nav class="site-nav"><a href="#jobs">Job Categories</a><a href="#daily-news">Daily News</a><a href="#government-jobs">Government Updates</a><a href="#exam-results">Exam Results</a><a href="#interview-library">Interview Preparation</a><a href="#ai-assistant">AI Practice</a></nav>
 
 <section class="hero">
 <h2>Your Career. Your Success.</h2>
@@ -303,6 +303,21 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
 <p>Software, IT Support, Developer and Technical jobs.</p>
 <button class="trial" onclick="trial('IT Jobs')">Start ₹5 / 1 Day Trial</button>
 </div>
+</div>
+
+<h2 class="section-title" id="daily-news">📰 Daily News | आज की ताज़ा खबरें</h2>
+<div class="card">
+ <h3>India News & Current Affairs</h3>
+ <p>भारत, सरकारी घोषणाएँ, बिज़नेस, शिक्षा और रोजगार से जुड़ी खबरें। हर दिन RSS स्रोतों से अपडेट। खबर का पूरा विवरण मूल प्रकाशक की वेबसाइट पर पढ़ें।</p>
+ <div class="jobs-tools">
+  <input id="dailyNewsSearch" type="search" placeholder="खबर खोजें..." aria-label="Search daily news" style="flex:1;min-width:180px">
+  <select id="dailyNewsCategory" aria-label="Filter news category" style="flex:1;min-width:170px">
+   <option value="all">सभी खबरें</option><option value="India">देश</option><option value="Government">सरकारी समाचार</option><option value="सरकारी समाचार">सरकारी समाचार (हिंदी)</option><option value="Business">बिज़नेस</option><option value="Education & Jobs">शिक्षा और रोजगार</option>
+  </select>
+  <span id="dailyNewsUpdated" class="jobs-status" aria-live="polite">आज की खबरें लोड हो रही हैं…</span>
+ </div>
+ <div id="dailyNewsList" class="job-list" aria-live="polite"><p>Daily news लोड हो रही है…</p></div>
+ <p class="small">नोट: खबरों के शीर्षक और लिंक RSS स्रोतों से लिए जाते हैं। यह समाचार प्रकाशक नहीं है; पूरी खबर, संदर्भ और अपडेट के लिए मूल स्रोत देखें। Feed रोज़ाना लगभग सुबह 8 बजे (IST) refresh होती है।</p>
 </div>
 
 <h2 class="section-title" id="government-jobs">🏛️ Government Job Updates | सरकारी नौकरी अपडेट</h2>
