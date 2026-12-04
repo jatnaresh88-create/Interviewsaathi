@@ -34,5 +34,29 @@
     const permission = await Notification.requestPermission();
     alert(permission === "granted" ? "Website alerts enabled. नए updates देखने के लिए वेबसाइट खोलें।" : "Notification permission नहीं मिली।");
   });
+
+  const subscribeForm = document.getElementById("jobAlertSubscribeForm");
+  subscribeForm?.addEventListener("submit", async event => {
+    event.preventDefault();
+    const status = document.getElementById("jobAlertSubscribeStatus");
+    const email = document.getElementById("jobAlertEmail")?.value.trim();
+    const apiBase = window.INTERVIEWSAATHI_API_BASE || "";
+    if (!apiBase) {
+      status.textContent = "Email alerts are not active yet. The secure API needs to be connected to the website hosting.";
+      return;
+    }
+    status.textContent = "Subscribing…";
+    try {
+      const response = await fetch(apiBase.replace(/\\/$/, "") + "/api/subscribe-job-alerts", {
+        method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({email})
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Subscription failed");
+      status.textContent = result.message || "Subscribed successfully.";
+      subscribeForm.reset();
+    } catch (error) {
+      status.textContent = error.message || "Could not subscribe. Please try again later.";
+    }
+  });
   loadJobs();
 })();
