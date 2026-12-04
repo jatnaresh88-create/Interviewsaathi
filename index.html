@@ -874,9 +874,11 @@ img,svg,video,iframe{max-width:100%}
       <select id="mock-role"><option>Sales Executive</option><option>Store Manager</option><option>Business Development Manager</option><option>Banking Relationship Manager</option><option>Customer Support</option><option>Warehouse Supervisor</option><option>Fresher</option></select>
       <div class="tool-question" id="mock-question">सवाल लोड हो रहा है...</div>
       <textarea id="mock-answer" rows="3" placeholder="अपना जवाब यहाँ लिखें..."></textarea>
-      <button type="button" id="mock-next">जवाब चेक करें / अगला सवाल</button>
+      <button type="button" id="mock-next">अगला सवाल / Basic Feedback</button>
+      <button type="button" id="mock-ai-evaluate">✦ AI से जवाब का विश्लेषण करें</button>
       <div class="tool-output" id="mock-feedback" aria-live="polite"></div>
-      <p class="tool-muted">यह अभी guided practice और basic feedback है; वास्तविक AI voice/video evaluation के लिए सुरक्षित AI backend जोड़ना होगा।</p>
+      <div class="tool-output" id="mock-ai-feedback" aria-live="polite"></div>
+      <p class="tool-muted">AI analysis के लिए इंटरनेट और configured AI service जरूरी है। हर अनुरोध पर API usage charge लग सकता है।</p>
     </article>
 
     <article class="tool-card" id="resume-maker">
