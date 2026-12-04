@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>UDAAN CareerSaathi - Your Career Partner</title>
+<title>InterviewSaathi - Your Career Partner</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#17233d}
@@ -188,7 +188,7 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
 }
 
 
-/* Enlarged UDAAN CareerSaathi logo for clear visibility */
+/* Enlarged InterviewSaathi logo for clear visibility */
 .site-header{padding:18px 22px;background:linear-gradient(115deg,#102b58 0%,#214f9f 62%,#ef7918 150%);text-align:left}
 .brand-lockup{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
 .brand-logo{display:block;width:min(100%,390px);height:auto;flex:0 1 390px}
@@ -280,32 +280,54 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
 .auth-note{font-size:11px;color:#778198;line-height:1.5}
 @media(max-width:680px){.auth-entry{position:static;display:block;margin:10px auto 0}.site-header .brand-lockup{align-items:center}}
 
+
+:root{--navy:#09264b;--blue:#1764c0;--orange:#ff650d;--ink:#10233f;--muted:#61718a;--line:#e2e9f3;--bg:#f5f8fc}
+html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.55}
+.site-header{background:#fff;padding:14px 4%;border-bottom:1px solid var(--line)}.brand-lockup{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand-logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy)}.brand-mark{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,var(--navy),#1764c0);color:#fff;font-size:20px;font-weight:900;box-shadow:0 7px 18px #09264b30}
+.brand-name{font-size:27px;font-weight:900;letter-spacing:-1px;line-height:1.05}.brand-name>span{color:var(--orange)}.brand-name small{display:block;font-size:11px;letter-spacing:.2px;color:#718097;font-weight:600;margin-top:5px}
+.header-actions{display:flex;gap:10px;align-items:center}.auth-entry,.header-share-btn{position:static;background:#fff;color:var(--navy);border:1px solid #cbd7e7;border-radius:12px;padding:11px 18px;font-weight:800;box-shadow:none}.auth-entry{background:var(--orange);border-color:var(--orange);color:#fff}
+.site-nav{background:#fff;display:flex;justify-content:center;gap:clamp(12px,3vw,38px);padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}.site-nav a{color:var(--navy);font-size:14px;font-weight:800;text-decoration:none;padding:7px 10px;border-radius:8px}.site-nav a:hover{background:#fff0e8;color:#e95708}
+.hero{background:radial-gradient(circle at 72% 20%,#1b4c82 0,#102f58 35%,#071b36 78%);color:white;text-align:left;padding:42px 4% 28px;border:0;position:relative;overflow:hidden}
+.hero-inner{max-width:1440px;margin:auto;display:grid;grid-template-columns:minmax(300px,.88fr) minmax(500px,1.12fr);gap:38px;align-items:center}.hero-copy{padding:10px 0}
+.hero-kicker{display:inline-block;background:#ffffff17;border:1px solid #ffffff25;border-radius:30px;padding:8px 15px;color:#ffe1cf;font-size:13px;font-weight:800}
+.hero h2{font-size:clamp(34px,4vw,58px);line-height:1.08;letter-spacing:-1.8px;color:#fff;margin:20px 0 16px;max-width:620px}.hero h2 em{font-style:normal;color:#ff7a2e}.hero p{color:#d6e1ef;font-size:16px;max-width:600px;margin:0 0 22px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}.hero-ctas button{background:linear-gradient(100deg,#ff791f,#ff5108);border-radius:12px;padding:14px 20px;box-shadow:0 8px 20px #ff650d35}.hero-ctas .outline-cta{background:transparent;border:1px solid #ff9b67;color:white;box-shadow:none}
+.hero-trust{display:flex;gap:20px;flex-wrap:wrap;margin-top:24px;color:#e4edf8;font-size:13px;font-weight:700}
+.dashboard-preview{display:grid;grid-template-columns:155px 1fr;min-height:390px;background:#f7f9fd;color:#14233b;border:5px solid #d8e5f7;border-radius:24px;overflow:hidden;box-shadow:0 24px 55px #0005}
+.dash-side{background:#0b2445;color:#eaf2ff;padding:18px 12px;display:flex;flex-direction:column;gap:12px;font-size:12px}.dash-logo{display:grid;justify-items:center;gap:6px;margin-bottom:15px}.dash-logo b{display:grid;place-items:center;background:var(--orange);width:36px;height:36px;border-radius:12px;color:white}.dash-side>span{padding:9px 8px;border-radius:8px}.dash-side>span.active{background:var(--orange);color:white}
+.dash-main{padding:18px;min-width:0}.dash-top{display:flex;justify-content:space-between;border-bottom:1px solid #e7edf5;padding-bottom:12px;font-size:13px}.dash-main h3{margin:14px 0 0;font-size:18px}.dash-main>p{color:#68778d;font-size:12px;margin:2px 0 12px}.dash-search{display:flex;justify-content:space-between;align-items:center;background:white;border:1px solid #e2e9f3;border-radius:9px;padding:9px 11px;color:#8491a3;font-size:10px}.dash-search b{background:var(--orange);color:white;border-radius:7px;padding:5px 8px;font-size:17px}
+.dash-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.dash-stats>div{background:white;border:1px solid #e3eaf3;border-radius:10px;padding:12px 7px;text-align:center}.dash-stats b{display:block;font-size:18px;color:var(--navy)}.dash-stats small{font-size:9px;color:#65758c}
+.dash-bottom{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dash-progress,.dash-chart{background:white;border:1px solid #e3eaf3;border-radius:12px;padding:12px;font-size:12px}.progress-ring{width:86px;height:86px;border-radius:50%;border:9px solid #ff7b30;border-right-color:#dce6f2;display:grid;place-content:center;text-align:center;font-size:18px;font-weight:900;margin:10px auto;color:var(--navy)}.progress-ring small{font-size:9px}.dash-progress>small{font-size:10px;line-height:2;color:#53657d}
+.bars{height:105px;display:flex;align-items:end;gap:8px;padding:10px 4px 0;border-bottom:1px solid #dbe4ef}.bars i{display:block;flex:1;border-radius:5px 5px 0 0;background:linear-gradient(#ff9b55,#ff5d0b);height:30%}.bars i:nth-child(2){height:42%}.bars i:nth-child(3){height:50%}.bars i:nth-child(4){height:62%}.bars i:nth-child(5){height:76%}.bars i:nth-child(6){height:66%}.bars i:nth-child(7){height:92%}.dash-chart>small{font-size:9px;color:#718097;display:block;margin-top:7px;white-space:nowrap}
+.hero-tools{max-width:1440px;margin:20px auto 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.app-action{border-radius:10px;padding:10px 14px;font-size:12px}.install-action{background:var(--orange)}.share-action{background:#fff;color:var(--navy)}.app-action-status{font-size:11px;color:#d4dfed;margin:0}
+.hero-search{max-width:1440px;margin:14px auto 0;display:flex;gap:8px}.hero-search input{max-width:470px;margin:0;background:white;border:0}.hero-search button{background:var(--orange);border-radius:9px}
+.container{max-width:1440px;margin:auto;padding:28px 4%}.section-title{color:var(--navy);font-size:25px;margin:28px 0 16px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 8px 24px #0b24450c}.card h3{color:var(--navy)}.card:hover{border-color:#ffb27f;box-shadow:0 12px 28px #0b244515}
+button{background:var(--blue);border-radius:10px}button:hover{filter:brightness(1.06)}.trial{background:var(--orange)}.ai{background:var(--navy)}.category-jump a{background:#fff2e9;color:#b8480b;border-color:#ffd6bd}.interview-category{border-left-color:var(--orange)}.interview-category summary{color:var(--navy)}.content-folder{border:1px solid var(--line);border-radius:14px;background:#fff;margin:16px 0;padding:16px}.content-folder>summary{font-size:18px;color:var(--navy);font-weight:900}.content-folder[open]>summary{color:#e85c0b}footer{background:#071b36}
+@media(max-width:1050px){.hero-inner{grid-template-columns:1fr;gap:26px}.hero-copy{max-width:760px}.dashboard-preview{max-width:850px;width:100%;margin:auto}.hero h2{max-width:780px}}
+@media(max-width:650px){.site-header{padding:12px 14px}.brand-lockup{align-items:flex-start}.brand-mark{width:42px;height:42px;border-radius:12px}.brand-name{font-size:21px}.brand-name small{font-size:9px}.header-actions{gap:6px;flex-direction:column;align-items:stretch}.auth-entry,.header-share-btn{padding:8px 10px;font-size:11px}.site-nav{justify-content:flex-start;gap:5px;padding:8px}.site-nav a{font-size:12px;padding:7px}.hero{padding:30px 16px 22px}.hero h2{font-size:37px}.hero p{font-size:14px}.dashboard-preview{grid-template-columns:95px 1fr;border-width:3px;border-radius:16px;min-height:300px}.dash-side{padding:12px 7px;gap:7px;font-size:9px}.dash-main{padding:10px}.dash-stats{grid-template-columns:repeat(2,1fr)}.dash-stats>div{padding:7px}.dash-stats b{font-size:15px}.dash-bottom{grid-template-columns:1fr 1fr}.dash-progress,.dash-chart{padding:8px;font-size:10px}.progress-ring{width:64px;height:64px;font-size:14px;border-width:7px}.bars{height:72px;gap:4px}.dash-chart>small{font-size:7px}.hero-trust{gap:10px;font-size:11px}.hero-ctas button{flex:1 1 145px;padding:12px 10px;font-size:12px}.hero-search{display:flex}.hero-search input{min-width:0}.hero-search button{padding:10px}.container{padding:16px}.section-title{font-size:21px}}
+
 </style>
 </head>
 <body>
 
-<header class="site-header">
-<div class="brand-lockup">
-<a class="brand-logo" href="index.html" aria-label="UDAAN CareerSaathi Home"><img src="assets/interviewsaathi-logo.svg?v=20261204" alt="UDAAN CareerSaathi logo"></a>
-<p class="brand-tagline">Your Career Partner | Jobs • AI • Interview Preparation</p>
-<button type="button" id="authOpen" class="auth-entry">Sign Up / Login</button>
-<button type="button" id="headerShareBtn" class="header-share-btn" aria-label="Share UDAAN CareerSaathi">↗ Share</button>
-</div>
-</header>
+<header class="site-header"><div class="brand-lockup">
+<a class="brand-logo" href="index.html" aria-label="InterviewSaathi Home"><span class="brand-mark">IS</span><span class="brand-name">Interview<span>Saathi</span><small>Jobs • Interview • Career Growth</small></span></a>
+<div class="header-actions"><button type="button" id="authOpen" class="auth-entry">Login / Sign Up</button><button type="button" id="headerShareBtn" class="header-share-btn" aria-label="Share InterviewSaathi">↗ Share</button></div>
+</div></header>
+<nav class="site-nav"><a href="#top">Home</a><a href="#jobs">Jobs⌄</a><a href="#interview-library">Interview⌄</a><a href="#career-tools">Preparation⌄</a><a href="#daily-news">News & Updates</a><a href="#pricing">Pricing</a></nav>
 
-<nav class="site-nav"><a href="#jobs">Job Categories</a><a href="#daily-news">Daily News</a><a href="#government-jobs">Government Updates</a><a href="#exam-results">Exam Results</a><a href="#interview-library">Interview Preparation</a><a href="#ai-assistant">AI Practice</a></nav>
-
-<section class="hero">
-<h2>Your Career. Your Success.</h2>
-<p>Hindi & English Interview Preparation — explore jobs, practise answers and move towards your dream career.</p>
-<div class="app-action-bar" aria-label="Install and share UDAAN CareerSaathi">
- <button type="button" id="installAppBtn" class="app-action install-action">⬇️ Download / Install App</button>
- <button type="button" id="shareAppBtn" class="app-action share-action">↗️ Share Website</button>
- <p id="appActionStatus" class="app-action-status" role="status" aria-live="polite">Install UDAAN CareerSaathi on your phone or share it with friends.</p>
-</div>
-<div class="hero-search"><input id="siteSearch" type="search" placeholder="Search jobs or interview categories..." aria-label="Search categories"><button type="button" onclick="document.getElementById('jobs').scrollIntoView({behavior:'smooth'})">Explore Categories</button></div>
-</section>
-
+<section class="hero" id="top"><div class="hero-inner">
+<div class="hero-copy"><span class="hero-kicker">Jobs + Interview + Career — All in One Platform</span><h2>Best Job & Interview Platform to Start <em>Your Career</em></h2>
+<p>Latest job openings, company-wise interview questions, Hindi & English answers, preparation tips and career guidance — all in one place.</p>
+<div class="hero-ctas"><button type="button" onclick="document.getElementById('jobs').scrollIntoView({behavior:'smooth'})">▣ Explore Jobs →</button><button type="button" class="outline-cta" onclick="document.getElementById('interview-library').scrollIntoView({behavior:'smooth'})">▶ Interview Questions</button></div>
+<div class="hero-trust"><span>✓ Verified Job Updates</span><span>✦ Expert Answers</span><span>♟ Career Support</span></div></div>
+<div class="dashboard-preview" aria-label="InterviewSaathi dashboard preview"><aside class="dash-side"><div class="dash-logo"><b>IS</b><strong>InterviewSaathi</strong></div><span class="active">⌂ &nbsp; Dashboard</span><span>▤ &nbsp; My Plan</span><span>♡ &nbsp; Saved Jobs</span><span>▣ &nbsp; My Interviews</span><span>⇩ &nbsp; Downloads</span><span>⚙ &nbsp; Settings</span></aside>
+<div class="dash-main"><div class="dash-top"><b>InterviewSaathi Dashboard</b><span>♧　●</span></div><h3>Hello, Candidate 👋</h3><p>Ready to boost your career?</p><div class="dash-search">Search jobs, interview topics, companies... <b>⌕</b></div>
+<div class="dash-stats"><div><b>2,450+</b><small>Job Openings</small></div><div><b>500+</b><small>Interview Q&A</small></div><div><b>100+</b><small>Companies</small></div><div><b>50+</b><small>Career Guides</small></div></div>
+<div class="dash-bottom"><div class="dash-progress"><b>Your Preparation</b><div class="progress-ring">75%<small>Ready</small></div><small>✓ Interview Questions<br>✓ Practice Test<br>○ Resume Guide</small></div><div class="dash-chart"><b>Weekly Activity</b><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Mon　Tue　Wed　Thu　Fri　Sat　Sun</small></div></div></div></div></div>
+<div class="hero-tools"><button type="button" id="installAppBtn" class="app-action install-action">↓ Download / Install App</button><button type="button" id="shareAppBtn" class="app-action share-action">↗ Share Website</button><p id="appActionStatus" class="app-action-status" role="status" aria-live="polite">Install InterviewSaathi on your phone or share it with friends.</p></div>
+<div class="hero-search"><input id="siteSearch" type="search" placeholder="Search jobs or interview categories..." aria-label="Search categories"><button type="button" onclick="document.getElementById('jobs').scrollIntoView({behavior:'smooth'})">Search Jobs</button></div></section>
 <div class="container">
 
 <h2 class="section-title" id="jobs">✨ Explore Job Categories</h2>
@@ -407,7 +429,7 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
   </div>
   <div id="examResultsList" class="job-list" aria-live="polite"></div>
   <div class="jobs-email-note"><strong>📢 Upcoming Results</strong><br>जैसे ही किसी परीक्षा का परिणाम संबंधित विभाग की official website पर जारी होगा, उम्मीदवार यहाँ दिए गए official portal पर जाकर देख सकते हैं। अभी कोई अपुष्ट result date प्रकाशित नहीं की गई है।</div>
-  <p class="small">ध्यान दें: यह सुविधा official result portals की directory है, सभी परीक्षाओं के live result status का सरकारी API feed नहीं। अपना रोल नंबर, जन्मतिथि या अन्य निजी जानकारी केवल संबंधित official website पर ही दर्ज करें। UDAAN CareerSaathi आपकी marksheet या व्यक्तिगत result संग्रह नहीं करता।</p>
+  <p class="small">ध्यान दें: यह सुविधा official result portals की directory है, सभी परीक्षाओं के live result status का सरकारी API feed नहीं। अपना रोल नंबर, जन्मतिथि या अन्य निजी जानकारी केवल संबंधित official website पर ही दर्ज करें। InterviewSaathi आपकी marksheet या व्यक्तिगत result संग्रह नहीं करता।</p>
 </div>
 
 <h2 class="section-title" id="interview-library">📚 Complete Interview Preparation – Hindi & English</h2>
@@ -491,7 +513,7 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
 
 <h2 class="section-title" id="ai-assistant">AI Interview Assistant</h2>
 <div class="card">
-<p>Practice your interview questions with UDAAN CareerSaathi.</p>
+<p>Practice your interview questions with InterviewSaathi.</p>
 
 <label>Your Job Position</label>
 <input id="position" placeholder="Example: Business Development Manager">
@@ -515,7 +537,7 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
 
 <h2 class="section-title" id="about-founder">👤 About the Founder | संस्थापक परिचय</h2>
 <div class="card owner-card">
-  <div class="owner-photo-wrap"><img class="owner-photo" src="assets/interviewsaathi-logo.svg?v=20261204" alt="UDAAN CareerSaathi logo" loading="lazy"></div>
+  <div class="owner-photo-wrap"><img class="owner-photo" src="assets/interviewsaathi-logo.svg?v=20261204" alt="InterviewSaathi logo" loading="lazy"></div>
   <div>
     <span class="owner-label">FOUNDER &amp; OWNER</span>
     <h3 class="owner-name">Naresh Sanwal</h3>
@@ -529,11 +551,11 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
   </div>
   <div>
     <p>Naresh Sanwal is a business development and retail professional with around 10 years of experience across luggage, premium retail and fashion. His experience includes business development, channel and trade sales, dealer and distributor relationship management, customer service, market development and retail operations.</p>
-    <p>Through UDAAN CareerSaathi, the aim is to make career guidance, job-category discovery and Hindi &amp; English interview preparation easier and more accessible for job seekers.</p>
+    <p>Through InterviewSaathi, the aim is to make career guidance, job-category discovery and Hindi &amp; English interview preparation easier and more accessible for job seekers.</p>
   </div>
 </div>
 
-<h2 class="section-title">Why UDAAN CareerSaathi?</h2>
+<h2 class="section-title">Why InterviewSaathi?</h2>
 <div class="card">
 <p>✓ Multiple Job Categories</p>
 <p>✓ Interview Preparation</p>
@@ -806,7 +828,7 @@ authVerifyOtp.addEventListener("click",async()=>{
    ? await supabase.auth.verifyOtp({phone:identity,token,type:"sms"})
    : await supabase.auth.verifyOtp({email:identity,token,type:"email"});
   if(result.error)throw result.error;
-  authMessage.textContent="Login successful! Welcome to UDAAN CareerSaathi.";
+  authMessage.textContent="Login successful! Welcome to InterviewSaathi.";
   document.getElementById("authTitle").textContent="You’re signed in!";
   authVerifyOtp.hidden=true;authOtp.hidden=true;document.getElementById("authOtpLabel").hidden=true;
   authSendOtp.hidden=true;
@@ -852,7 +874,7 @@ if(supabase){
 <div class="auth-backdrop" id="authBackdrop" role="dialog" aria-modal="true" aria-labelledby="authTitle">
  <div class="auth-panel">
   <button type="button" class="auth-close" id="authClose" aria-label="Close">✕</button>
-  <h2 id="authTitle">Welcome to UDAAN</h2>
+  <h2 id="authTitle">Welcome to InterviewSaathi</h2>
   <p class="small">Sign up or login with your mobile number or Gmail.</p>
   <div class="auth-tabs">
    <button type="button" class="active" data-auth-method="phone">Mobile OTP</button>
@@ -870,9 +892,9 @@ if(supabase){
 </div>
 
 <footer>
-<h3>UDAAN CareerSaathi</h3>
+<h3>InterviewSaathi</h3>
 <p>Your Career, Our Mission.</p>
-<p class="small">© 2026 UDAAN CareerSaathi. All Rights Reserved.</p>
+<p class="small">© 2026 InterviewSaathi. All Rights Reserved.</p>
 </footer>
 
 
@@ -897,7 +919,7 @@ async function trial(category){
       key: order.keyId,
       amount: order.amount,
       currency: order.currency,
-      name: "UDAAN CareerSaathi",
+      name: "InterviewSaathi",
       description: category + " - 1 Day Trial",
       order_id: order.orderId,
       handler: async function (response) {
@@ -999,12 +1021,12 @@ if ("serviceWorker" in navigator) {
  window.addEventListener("beforeinstallprompt", event => {
    event.preventDefault();
    installPrompt = event;
-   if (installBtn) installBtn.textContent = "⬇️ Install UDAAN CareerSaathi";
+   if (installBtn) installBtn.textContent = "⬇️ Install InterviewSaathi";
  });
  window.addEventListener("appinstalled", () => {
    installPrompt = null;
    if (installBtn) installBtn.textContent = "✓ App Installed";
-   if (status) status.textContent = "UDAAN CareerSaathi आपके फोन में install हो गया है।";
+   if (status) status.textContent = "InterviewSaathi आपके फोन में install हो गया है।";
  });
  installBtn?.addEventListener("click", async () => {
    if (installPrompt) {
@@ -1016,7 +1038,7 @@ if ("serviceWorker" in navigator) {
    }
    const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
    if (standalone) {
-     if (status) status.textContent = "UDAAN CareerSaathi पहले से आपके फोन में ऐप की तरह खुला है।";
+     if (status) status.textContent = "InterviewSaathi पहले से आपके फोन में ऐप की तरह खुला है।";
    } else if (status) {
      status.textContent = /iphone|ipad|ipod/i.test(navigator.userAgent)
        ? "Safari में Share बटन दबाएँ, फिर Add to Home Screen चुनें।"
@@ -1024,7 +1046,7 @@ if ("serviceWorker" in navigator) {
    }
  });
  const shareCareerSaathi = async () => {
-   const shareData = {title:"UDAAN CareerSaathi - Your Career Partner", text:"Jobs, daily news, exam results और Hindi-English interview preparation के लिए UDAAN CareerSaathi देखें।", url:appUrl};
+   const shareData = {title:"InterviewSaathi - Your Career Partner", text:"Jobs, daily news, exam results और Hindi-English interview preparation के लिए InterviewSaathi देखें।", url:appUrl};
    try {
      if (navigator.share) {
        await navigator.share(shareData);
