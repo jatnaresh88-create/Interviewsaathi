@@ -44,9 +44,16 @@ for feed in FEEDS:
     except Exception as exc:
         print(f"Feed unavailable: {feed['name']}: {exc}")
 
-# Keep newest first and avoid duplicates.
+# Keep newest first and avoid duplicates. Compare with the previous feed for email alerts.
 unique = {job["id"]: job for job in items}
 jobs = sorted(unique.values(), key=lambda x: x["published_at"], reverse=True)[:100]
+try:
+    previous = json.loads(OUT.read_text(encoding="utf-8")).get("jobs", [])
+    previous_ids = {job.get("id") for job in previous}
+except Exception:
+    previous_ids = set()
+new_jobs = [job for job in jobs if job["id"] not in previous_ids][:10]
+NEW_OUT.write_text(json.dumps({"jobs": new_jobs}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 payload = {
     "generated_at": now.isoformat(),
     "coverage": "India",
