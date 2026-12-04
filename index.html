@@ -181,15 +181,18 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
 }
 
 
-/* InterviewSaathi brand header */
+/* Enlarged InterviewSaathi logo for clear visibility */
 .site-header{padding:18px 22px;background:linear-gradient(115deg,#102b58 0%,#214f9f 62%,#ef7918 150%);text-align:left}
-.brand-lockup{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:18px}
-.brand-logo{display:block;flex:0 0 112px;width:112px;height:112px}
-.brand-logo img{display:block;width:100%;height:100%;object-fit:contain}
-.brand-copy h1{margin:0;color:#fff;font-size:clamp(27px,4vw,38px);letter-spacing:-.7px}
-.brand-copy p{margin:5px 0 2px;color:#e5efff;font-size:15px}
-.brand-copy span{display:inline-block;color:#ffd29d;font-size:13px;font-weight:700;letter-spacing:.4px}
-@media(max-width:600px){.site-header{padding:13px 12px}.brand-lockup{gap:10px}.brand-logo{flex-basis:78px;width:78px;height:78px}.brand-copy h1{font-size:25px}.brand-copy p{font-size:12px}.brand-copy span{font-size:11px}}
+.brand-lockup{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.brand-logo{display:block;width:min(100%,390px);height:auto;flex:0 1 390px}
+.brand-logo img{display:block;width:100%;height:auto;object-fit:contain}
+.brand-tagline{margin:0 0 0 4px;color:#e5efff;font-size:14px}
+@media(max-width:600px){
+ .site-header{padding:12px 14px}
+ .brand-lockup{align-items:center}
+ .brand-logo{width:min(100%,340px);flex-basis:auto}
+ .brand-tagline{text-align:center;font-size:12px}
+}
 
 </style>
 </head>
@@ -198,7 +201,7 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
 <header class="site-header">
 <div class="brand-lockup">
 <a class="brand-logo" href="index.html" aria-label="InterviewSaathi Home"><img src="assets/interviewsaathi-logo.svg" alt="InterviewSaathi logo"></a>
-<div class="brand-copy"><h1>InterviewSaathi</h1><p>Your Career Partner | Jobs • AI • Interview Preparation</p><span>Learn • Prepare • Get Hired</span></div>
+<p class="brand-tagline">Your Career Partner | Jobs • AI • Interview Preparation</p>
 </div>
 </header>
 
