@@ -16,7 +16,7 @@ items = []
 
 def clean(value):
     value = re.sub(r"<[^>]+>", " ", value or "")
-    return re.sub(r"\\s+", " ", html.unescape(value)).strip()
+    return re.sub(r"\s+", " ", html.unescape(value)).strip()
 
 for feed in FEEDS:
     req = urllib.request.Request(feed["url"], headers={"User-Agent": "InterviewSaathiJobUpdates/1.0 (+https://jatnaresh88-create.github.io/Interviewsaathi/)"})
@@ -54,5 +54,5 @@ payload = {
     "jobs": jobs,
     "feed_errors": len(FEEDS) if not items else 0
 }
-OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(f"Wrote {len(jobs)} recruitment headlines to {OUT}")
