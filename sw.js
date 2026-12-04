@@ -1,9 +1,9 @@
-const CACHE_NAME = "interviewsaathi-shell-v2";
+const CACHE_NAME = "interviewsaathi-shell-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./interview-preparation.html",
-  "./manifest.webmanifest",
+  "./manifest.webmanifest",\n  "./jobs.json",\n  "./assets/jobs.js",
   "./assets/interviewsaathi-logo.svg",
   "./assets/app-icon.svg"
 ];
