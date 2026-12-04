@@ -515,6 +515,57 @@ img,svg,video,iframe{max-width:100%}
  .site-header .header-actions{gap:9px}
  .site-header .auth-entry,.site-header .header-share-btn{font-size:12px;padding:9px 14px}
 }
+
+/* Horizontal homepage browsing; keep interview answers vertical */
+.horizontal-rail,
+.job-grid,
+.job-list,
+.interview-library-grid,
+.category-jump{
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  gap:16px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:8px 2px 16px;
+  scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+}
+.job-grid > .card,
+.job-list > .job-item,
+.interview-library-grid > .interview-category,
+.horizontal-rail > .card,
+.horizontal-rail > .tool-card,
+.category-jump > a{
+  flex:0 0 auto;
+  scroll-snap-align:start;
+}
+.job-grid > .card{width:min(300px,82vw);min-height:170px}
+.job-list > .job-item{width:min(320px,84vw)}
+.interview-library-grid > .interview-category{
+  width:min(390px,88vw);
+  min-width:min(390px,88vw);
+  max-height:680px;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.interview-category .qa-layout{display:block !important}
+.interview-category details{display:block;width:100%;margin:0 0 10px}
+.category-jump{align-items:center}
+.category-jump > a{white-space:nowrap}
+.job-grid::-webkit-scrollbar,.job-list::-webkit-scrollbar,
+.interview-library-grid::-webkit-scrollbar,.category-jump::-webkit-scrollbar{height:7px}
+.job-grid::-webkit-scrollbar-thumb,.job-list::-webkit-scrollbar-thumb,
+.interview-library-grid::-webkit-scrollbar-thumb,.category-jump::-webkit-scrollbar-thumb{
+  background:#b8c5dc;border-radius:20px
+}
+@media(max-width:700px){
+  .job-grid > .card{width:82vw}
+  .job-list > .job-item{width:84vw}
+  .interview-library-grid > .interview-category{width:88vw;min-width:88vw;max-height:620px}
+}
+
 </style>
 </head>
 <body>
