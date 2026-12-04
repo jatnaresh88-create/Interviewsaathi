@@ -497,12 +497,41 @@ img,svg,video,iframe{max-width:100%}
 @media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:8px}.hero-copy{text-align:center}.hero-copy>p{margin-left:auto;margin-right:auto}.hero-ctas,.hero-trust{justify-content:center}.hero-3d-scene{height:390px;max-width:650px;width:100%;margin:auto}}
 @media(max-width:560px){.hero{padding:34px 16px 24px}.hero h2{font-size:36px}.hero-3d-scene{height:330px;transform:scale(.94);transform-origin:top center;margin-bottom:-12px}.hero-person{transform:translateX(-50%) scale(.83);transform-origin:top center}.float-card{width:108px;height:88px;border-radius:15px}.float-card span{font-size:27px}.float-card b{font-size:11px}.orbit{width:290px;height:230px}.orbit-two{width:250px;height:290px}.hero-laptop{width:200px;height:98px}.hero-platform{bottom:10px}}
 
+
+/* Career illustration fills the empty header space above Login / Sign Up */
+.site-header{padding:10px 4% 14px;min-height:0}
+.site-header .brand-lockup{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.site-header .brand-logo{width:min(100%,300px);flex:0 1 auto;justify-self:center}
+.site-header .brand-logo img{max-height:60px}
+.header-career-scene{width:min(100%,620px);height:245px;overflow:hidden;margin:-2px auto -8px;position:relative}
+.header-career-scene .hero-3d-scene{height:420px;width:100%;max-width:900px;margin:0 auto;transform:scale(.60);transform-origin:top center}
+.site-header .header-actions{display:flex;justify-content:center;align-items:center;gap:10px;flex-direction:row;flex-wrap:wrap}
+@media(max-width:680px){
+ .site-header{padding:8px 12px 12px}
+ .site-header .brand-logo{width:min(100%,240px)}
+ .site-header .brand-logo img{max-height:52px}
+ .header-career-scene{height:185px;width:min(100%,430px);margin:-3px auto -15px}
+ .header-career-scene .hero-3d-scene{height:420px;transform:scale(.45);transform-origin:top center}
+ .site-header .header-actions{gap:9px}
+ .site-header .auth-entry,.site-header .header-share-btn{font-size:12px;padding:9px 14px}
+}
 </style>
 </head>
 <body>
 
 <header class="site-header"><div class="brand-lockup">
 <a class="brand-logo" href="index.html" aria-label="InterviewSaathi Home"><img src="./assets/interviewsaathi-header-logo.svg" alt="InterviewSaathi — Jobs, Interview, Career Growth" width="390" height="81"></a>
+<div class="header-career-scene" aria-hidden="true"><div class="hero-3d-scene" aria-label="InterviewSaathi career illustration">
+  <div class="float-card float-job"><span>💼</span><b>Job Updates</b></div>
+  <div class="float-card float-interview"><span>🎙️</span><b>Interview Questions</b></div>
+  <div class="float-card float-career"><span>📈</span><b>Career Growth</b></div>
+  <div class="float-card float-skill"><span>🎓</span><b>Skills & Practice</b></div>
+  <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+  <div class="hero-person"><div class="person-hair"></div><div class="person-head"><span class="person-eyes">●　●</span><span class="person-smile">⌣</span></div><div class="person-neck"></div><div class="person-body"><span class="person-shirt"></span><span class="person-tie"></span></div></div>
+  <div class="hero-laptop"><span>✦</span><b>IS</b></div>
+  <div class="hero-platform"></div>
+  <div class="hero-spark spark-one">✦</div><div class="hero-spark spark-two">✧</div>
+</div></div>
 <div class="header-actions"><button type="button" id="authOpen" class="auth-entry">Login / Sign Up</button><button type="button" id="headerShareBtn" class="header-share-btn" aria-label="Share InterviewSaathi">↗ Share</button></div>
 </div></header>
 <nav class="site-nav"><a href="#top">Home</a><a href="#jobs">Jobs⌄</a><a href="#interview-library">Interview⌄</a><a href="#career-tools">Preparation⌄</a><a href="#daily-news">News & Updates</a><a href="#pricing">Pricing</a></nav>
