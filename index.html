@@ -108,6 +108,41 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
 .site-nav a{padding:7px 9px;border-radius:8px}
 .site-nav a:hover{background:#eeeaff;text-decoration:none}
 @media(max-width:520px){.hero-search{display:block}.hero-search button{width:100%;margin-top:10px}.hero-search input{margin:0}}
+
+/* Horizontal left-to-right content layout */
+.container{max-width:1320px;padding:26px 28px}
+.job-grid,.interview-library-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+  align-items:stretch;
+}
+.interview-library-grid .card{min-width:0}
+.interview-category h3{min-height:30px}
+.interview-category details{padding:13px 0}
+.interview-category summary{font-size:14px}
+#government-jobs + .card{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px 18px;
+}
+#government-jobs + .card h3,
+#government-jobs + .card > p:first-of-type,
+#government-jobs + .card .small{grid-column:1/-1}
+#government-jobs + .card p{margin:5px 0}
+@media(max-width:950px){
+  .job-grid,.interview-library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #government-jobs + .card{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .container{padding:14px}
+  .job-grid,.interview-library-grid{grid-template-columns:1fr}
+  #government-jobs + .card{grid-template-columns:1fr}
+  #government-jobs + .card h3,
+  #government-jobs + .card > p:first-of-type,
+  #government-jobs + .card .small{grid-column:auto}
+}
+
 </style>
 </head>
 <body>
