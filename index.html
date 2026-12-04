@@ -878,13 +878,14 @@ if(supabase){
 
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script>
+const PAYMENT_API_BASE = "https://interviewsaathi-web.vercel.app";
 async function trial(category){
   if (!window.Razorpay) {
     alert("Payment window load nahi hua. Page refresh karke dobara try karein.");
     return;
   }
   try {
-    const orderResponse = await fetch("/api/create-order", {
+    const orderResponse = await fetch(`${PAYMENT_API_BASE}/api/create-order`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ category })
@@ -900,7 +901,7 @@ async function trial(category){
       description: category + " - 1 Day Trial",
       order_id: order.orderId,
       handler: async function (response) {
-        const verifyResponse = await fetch("/api/verify-payment", {
+        const verifyResponse = await fetch(`${PAYMENT_API_BASE}/api/verify-payment`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(response)
