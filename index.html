@@ -262,6 +262,24 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
 .app-action-status{flex-basis:100%;margin:0!important;font-size:12px!important;color:#52617d!important}
 @media(max-width:480px){.app-action{flex:1 1 145px;padding:11px 10px;font-size:13px}}
 
+
+/* Sign up / login */
+.auth-entry{position:absolute;right:130px;top:24px;background:#fff;color:#3d3295;border:1px solid #e4e3fa;border-radius:22px;padding:10px 17px;font-weight:700}
+.auth-backdrop{display:none;position:fixed;inset:0;background:#101a3dbb;z-index:9999;align-items:center;justify-content:center;padding:16px}
+.auth-backdrop.show{display:flex}
+.auth-panel{width:min(100%,430px);background:#fff;border-radius:20px;padding:24px;box-shadow:0 20px 70px #101a3d55;position:relative}
+.auth-panel h2{margin:0 0 5px;color:#30377f}
+.auth-close{position:absolute;right:14px;top:12px;background:#eef0ff;color:#30377f;padding:7px 11px}
+.auth-tabs{display:flex;gap:8px;margin:16px 0}
+.auth-tabs button{flex:1;background:#eef0ff;color:#3d3295}
+.auth-tabs button.active{background:#4936a5;color:white}
+.auth-panel label{display:block;font-size:13px;font-weight:700;color:#46516b;margin-top:10px}
+.auth-panel input{margin:5px 0 10px}
+.auth-message{font-size:13px;color:#475569;min-height:22px;margin:10px 0}
+.auth-submit{width:100%;margin-top:8px}
+.auth-note{font-size:11px;color:#778198;line-height:1.5}
+@media(max-width:680px){.auth-entry{position:static;display:block;margin:10px auto 0}.site-header .brand-lockup{align-items:center}}
+
 </style>
 </head>
 <body>
@@ -270,6 +288,7 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
 <div class="brand-lockup">
 <a class="brand-logo" href="index.html" aria-label="UDAAN CareerSaathi Home"><img src="assets/interviewsaathi-logo.svg?v=20261204" alt="UDAAN CareerSaathi logo"></a>
 <p class="brand-tagline">Your Career Partner | Jobs • AI • Interview Preparation</p>
+<button type="button" id="authOpen" class="auth-entry">Sign Up / Login</button>
 <button type="button" id="headerShareBtn" class="header-share-btn" aria-label="Share UDAAN CareerSaathi">↗ Share</button>
 </div>
 </header>
@@ -729,7 +748,84 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
 .content-folder .interview-category:first-child{margin-top:10px}
 @media(max-width:600px){.content-folder>summary{padding:16px;font-size:16px}.content-folder>.folder-content{padding:6px 12px 14px}}
 
-</style></head><body><h1>'+safe(name)+'</h1><p>'+safe($('cv-phone').value)+' | '+safe($('cv-email').value)+' | '+safe($('cv-city').value)+'</p><h2>Applying For</h2><p>'+safe(role)+'</p>'+body+'<script>window.onload=()=>window.print()<\/script></body></html>';
+</style></head><body><h1>'+safe(name)+'</h1><p>'+safe($('cv-phone').value)+' | '+safe($('cv-email').value)+' | '+safe($('cv-city').value)+'</p><h2>Applying For</h2><p>'+safe(role)+'</p>'+body+'<script>window.onload=()=>window.print()<\/script>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+/* Add your Supabase Project URL and anon/public key here after project setup.
+   Do NOT put a service_role or secret key in this public website file. */
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_PUBLIC_KEY";
+const authBackdrop = document.getElementById("authBackdrop");
+const authMessage = document.getElementById("authMessage");
+const authIdentity = document.getElementById("authIdentity");
+const authOtp = document.getElementById("authOtp");
+const authSendOtp = document.getElementById("authSendOtp");
+const authVerifyOtp = document.getElementById("authVerifyOtp");
+const authInputLabel = document.getElementById("authInputLabel");
+let authMethod = "phone";
+let supabase = null;
+let otpSent = false;
+if (SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_")) {
+  supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+}
+document.getElementById("authOpen")?.addEventListener("click",()=>{authBackdrop.classList.add("show");});
+document.getElementById("authClose")?.addEventListener("click",()=>authBackdrop.classList.remove("show"));
+authBackdrop?.addEventListener("click",e=>{if(e.target===authBackdrop)authBackdrop.classList.remove("show")});
+document.querySelectorAll("[data-auth-method]").forEach(btn=>btn.addEventListener("click",()=>{
+ authMethod=btn.dataset.authMethod;otpSent=false;
+ document.querySelectorAll("[data-auth-method]").forEach(b=>b.classList.toggle("active",b===btn));
+ authInputLabel.textContent=authMethod==="phone"?"Mobile number with country code":"Gmail address";
+ authIdentity.type=authMethod==="phone"?"tel":"email";
+ authIdentity.autocomplete=authMethod==="phone"?"tel":"email";
+ authIdentity.placeholder=authMethod==="phone"?"+91 9876543210":"you@gmail.com";
+ authIdentity.value="";authOtp.value="";authOtp.hidden=true;
+ document.getElementById("authOtpLabel").hidden=true;authVerifyOtp.hidden=true;authSendOtp.hidden=false;
+ authMessage.textContent=authMethod==="phone"?"Enter your mobile number with +91.":"Enter your Gmail address.";
+}));
+authSendOtp.addEventListener("click",async()=>{
+ const identity=authIdentity.value.trim();
+ if(!identity){authMessage.textContent="Please enter your "+(authMethod==="phone"?"mobile number.":"email address.");return;}
+ if(!supabase){authMessage.textContent="OTP setup pending: Supabase project URL and public anon key are not configured yet.";return;}
+ try{
+  authSendOtp.disabled=true;authMessage.textContent="Sending OTP...";
+  const result=authMethod==="phone"
+   ? await supabase.auth.signInWithOtp({phone:identity})
+   : await supabase.auth.signInWithOtp({email:identity,options:{shouldCreateUser:true}});
+  if(result.error)throw result.error;
+  otpSent=true;authOtp.hidden=false;document.getElementById("authOtpLabel").hidden=false;
+  authVerifyOtp.hidden=false;authSendOtp.hidden=true;authMessage.textContent="OTP sent. Please check your "+(authMethod==="phone"?"SMS inbox.":"email inbox.");
+ }catch(err){authMessage.textContent=err.message||"OTP send nahi ho paya. Details check karein.";}
+ finally{authSendOtp.disabled=false;}
+});
+authVerifyOtp.addEventListener("click",async()=>{
+ const token=authOtp.value.trim(),identity=authIdentity.value.trim();
+ if(!otpSent||token.length!==6){authMessage.textContent="Please enter the 6-digit OTP.";return;}
+ try{
+  authVerifyOtp.disabled=true;authMessage.textContent="Verifying OTP...";
+  const result=authMethod==="phone"
+   ? await supabase.auth.verifyOtp({phone:identity,token,type:"sms"})
+   : await supabase.auth.verifyOtp({email:identity,token,type:"email"});
+  if(result.error)throw result.error;
+  authMessage.textContent="Login successful! Welcome to UDAAN CareerSaathi.";
+  document.getElementById("authTitle").textContent="You’re signed in!";
+  authVerifyOtp.hidden=true;authOtp.hidden=true;document.getElementById("authOtpLabel").hidden=true;
+  authSendOtp.hidden=true;
+ }catch(err){authMessage.textContent=err.message||"OTP verify nahi hua. Dobara try karein.";}
+ finally{authVerifyOtp.disabled=false;}
+});
+if(supabase){
+ supabase.auth.getSession().then(({data})=>{
+  const user=data.session?.user;
+  if(user){const btn=document.getElementById("authOpen");if(btn)btn.textContent="✓ My Account";}
+ });
+ supabase.auth.onAuthStateChange((_event,session)=>{
+  const btn=document.getElementById("authOpen");
+  if(btn)btn.textContent=session?.user?"✓ My Account":"Sign Up / Login";
+ });
+}
+</script>
+
+</body></html>';
   const w=window.open('','_blank');if(!w){alert('Resume खोलने के लिए browser में pop-ups allow करें।');return}w.document.open();w.document.write(doc);w.document.close();
   $('cv-output').textContent='Resume preview खुल गया है। Print window में Save as PDF चुनें।';$('cv-output').style.display='block';
  });
@@ -751,6 +847,27 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
  $('exp-save').addEventListener('click',()=>{const role=$('exp-role').value.trim(),questions=$('exp-questions').value.trim(),r=$('exp-result');if(!role||!questions){r.textContent='Job Role और पूछे गए सवाल भरें।'}else{const data={company:$('exp-company').value,role,questions,tips:$('exp-tips').value,created:new Date().toLocaleDateString()};try{const old=JSON.parse(localStorage.getItem('careerSaathiExperiences')||'[]');old.push(data);localStorage.setItem('careerSaathiExperiences',JSON.stringify(old));r.textContent='आपका अनुभव इस डिवाइस के browser में सेव हो गया। सार्वजनिक रूप से प्रकाशित नहीं हुआ।'}catch(e){r.textContent='इस browser में सेव नहीं हो पाया।'} }r.style.display='block'});
 })();
 </script>
+
+
+<div class="auth-backdrop" id="authBackdrop" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+ <div class="auth-panel">
+  <button type="button" class="auth-close" id="authClose" aria-label="Close">✕</button>
+  <h2 id="authTitle">Welcome to UDAAN</h2>
+  <p class="small">Sign up or login with your mobile number or Gmail.</p>
+  <div class="auth-tabs">
+   <button type="button" class="active" data-auth-method="phone">Mobile OTP</button>
+   <button type="button" data-auth-method="email">Gmail OTP</button>
+  </div>
+  <label id="authInputLabel" for="authIdentity">Mobile number with country code</label>
+  <input id="authIdentity" type="tel" autocomplete="tel" placeholder="+91 9876543210">
+  <label for="authOtp" id="authOtpLabel" hidden>6-digit OTP</label>
+  <input id="authOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter 6-digit OTP" hidden>
+  <button type="button" class="auth-submit" id="authSendOtp">Send OTP</button>
+  <button type="button" class="auth-submit" id="authVerifyOtp" hidden>Verify OTP & Login</button>
+  <p class="auth-message" id="authMessage" role="status" aria-live="polite">Choose mobile or Gmail to continue.</p>
+  <p class="auth-note">OTP verification is protected by the authentication provider. Never share your OTP with anyone.</p>
+ </div>
+</div>
 
 <footer>
 <h3>UDAAN CareerSaathi</h3>
