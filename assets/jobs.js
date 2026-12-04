@@ -86,5 +86,72 @@
   });
   updateReadiness();
 
+
+  // Live performance dashboard: locally records practice scores and active study time.
+  const performanceKey = "interviewsaathi_performance_v1";
+  const todayKey = () => new Date().toLocaleDateString("en-CA");
+  const readPerformance = () => {
+    try { return JSON.parse(localStorage.getItem(performanceKey)) || {attempts:[],days:{}}; }
+    catch (_) { return {attempts:[],days:{}}; }
+  };
+  let performance = readPerformance();
+  const savePerformance = () => localStorage.setItem(performanceKey, JSON.stringify(performance));
+  const ensureDay = key => performance.days[key] || (performance.days[key] = {seconds:0,attempts:0});
+  window.recordInterviewPractice = (score, question) => {
+    const key=todayKey(), day=ensureDay(key);
+    performance.attempts.unshift({date:key,score:Number(score)||0,question:String(question||"Practice")});
+    performance.attempts=performance.attempts.slice(0,50);
+    day.attempts=(day.attempts||0)+1;
+    savePerformance(); renderPerformance();
+  };
+  const renderPerformance = () => {
+    const attempts=performance.attempts||[];
+    const avg=attempts.length?attempts.reduce((sum,item)=>sum+(Number(item.score)||0),0)/attempts.length:0;
+    const today=ensureDay(todayKey());
+    const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+    set("perf-attempts",attempts.length);
+    set("perf-average",avg.toFixed(1)+"/10");
+    set("perf-time",Math.floor((today.seconds||0)/60)+" min");
+    let streak=0, cursor=new Date();
+    while(streak<365){
+      const key=cursor.toLocaleDateString("en-CA");
+      const d=performance.days[key];
+      if(!d || (!(d.attempts>0) && !(d.seconds>=60))) break;
+      streak++; cursor.setDate(cursor.getDate()-1);
+    }
+    set("perf-streak",streak+" दिन");
+    const days=document.getElementById("performance-days");
+    if(days){
+      days.innerHTML="";
+      for(let i=6;i>=0;i--){
+        const date=new Date();date.setDate(date.getDate()-i);
+        const key=date.toLocaleDateString("en-CA"),d=performance.days[key]||{attempts:0,seconds:0};
+        const value=(d.attempts||0)*12+Math.min(60,(d.seconds||0)/60);
+        const bar=document.createElement("div");bar.className="performance-day";
+        const label=document.createElement("span");label.textContent=["रवि","सोम","मंगल","बुध","गुरु","शुक्र","शनि"][date.getDay()];
+        const col=document.createElement("i");col.style.height=Math.max(4,Math.min(72,value))+"px";col.title=(d.attempts||0)+" mock interviews";
+        bar.append(col,label);days.append(bar);
+      }
+    }
+    const history=document.getElementById("performance-history");
+    if(history){
+      history.innerHTML=attempts.length?attempts.slice(0,5).map(item=>"<li>"+item.date+" — "+String(item.question).replace(/[&<>"]/g,"")+" — "+item.score+"/10</li>").join(""):"<li>अभी कोई अभ्यास रिकॉर्ड नहीं है।</li>";
+    }
+    set("performance-message",attempts.length?"बहुत अच्छा! आपका औसत स्कोर "+avg.toFixed(1)+"/10 है। नियमित अभ्यास से इसे बेहतर बनाते रहें।":"अपना पहला Mock Interview पूरा करें—आपका performance यहाँ दिखना शुरू होगा।");
+  };
+  let lastTick=Date.now();
+  setInterval(()=>{
+    const now=Date.now(),elapsed=Math.min(30,Math.max(0,(now-lastTick)/1000));lastTick=now;
+    if(!document.hidden && elapsed>0){
+      const day=ensureDay(todayKey());day.seconds=(day.seconds||0)+elapsed;savePerformance();renderPerformance();
+    }
+  },15000);
+  document.addEventListener("visibilitychange",()=>{lastTick=Date.now();});
+  document.getElementById("performance-reset")?.addEventListener("click",()=>{
+    if(!confirm("क्या आप performance history और practice data reset करना चाहते हैं?"))return;
+    performance={attempts:[],days:{}};savePerformance();renderPerformance();
+  });
+  renderPerformance();
+
   loadJobs();
 })();
