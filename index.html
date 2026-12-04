@@ -1313,5 +1313,111 @@ document.addEventListener("DOMContentLoaded",function(){
 @media(prefers-reduced-motion:reduce){.ai-orbit-ring{animation:none}}
 </style>
 
+
+<style id="interviewsaathi-reference-layout">
+/* Reference-inspired desktop home layout */
+:root{--ref-navy:#082b55;--ref-blue:#1769df;--ref-orange:#ff7417;--ref-line:#e3eaf4}
+body{background:#f3f7fc!important;color:#102544}
+.site-header{display:flex;align-items:center;gap:20px;padding:10px 2.5%;min-height:76px;background:#fff!important;border-bottom:1px solid var(--ref-line);position:relative;z-index:30}
+.site-header .brand-lockup{flex:0 0 auto;max-width:none;margin:0}
+.site-header .brand-logo{min-width:250px}
+.site-header .brand-name{font-size:25px}
+.site-header .header-career-scene,.site-header .hero-laptop,.site-header .hero-platform,.site-header .hero-spark{display:none!important}
+.site-header .header-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.site-header .auth-entry{white-space:nowrap;padding:10px 13px}
+.site-header .header-share-btn{display:none}
+.site-nav{flex:1;display:flex;justify-content:flex-end;align-items:center;gap:clamp(5px,1.1vw,17px);padding:0 4px;border:0;box-shadow:none;background:#fff;flex-wrap:nowrap;min-width:0}
+.site-nav a{white-space:nowrap;font-size:13px;padding:9px 10px;color:#102b50}
+.site-nav .dashboard-nav-link{background:#1769df;color:#fff;border-radius:12px;box-shadow:0 5px 14px #1769df33}
+.hero{padding:30px 3% 22px;background:linear-gradient(110deg,#08274d,#0b3d70 60%,#071d3d);border:0}
+.hero-inner{max-width:1500px;grid-template-columns:minmax(0,1.12fr) minmax(270px,.82fr) minmax(245px,.72fr);gap:20px;align-items:center}
+.hero-copy{padding:6px 0}
+.hero-kicker{background:#ffffff18;color:#ffcfad}
+.hero h2{font-size:clamp(32px,3.2vw,49px);margin:12px 0;color:#fff;letter-spacing:-1.1px}
+.hero h2 em{color:#ffb02e}
+.hero p{font-size:15px;color:#e0eaf8}
+.hero-ctas button{border-radius:24px}
+.hero-3d-scene{min-height:280px;transform:scale(.92);transform-origin:center}
+.dashboard-preview{display:none!important}
+.hero-ai-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:250px;padding:22px 16px;text-align:center;color:white;border:2px solid #7d8dff;border-radius:22px;background:linear-gradient(145deg,#061b3d,#152c69 65%,#3c1d80);box-shadow:0 0 24px #5c72ff66,inset 0 0 20px #4c6aff22}
+.hero-ai-panel .bot{font-size:48px;line-height:1.2}
+.hero-ai-panel h3{margin:7px 0;color:#fff;font-size:22px}
+.hero-ai-panel p{margin:0 0 12px;color:#dce7ff;font-size:13px}
+.hero-ai-panel .live{align-self:flex-end;background:#08a94c;color:#fff;padding:4px 10px;border-radius:30px;font-size:11px;font-weight:900}
+.hero-ai-panel a{display:inline-block;padding:10px 22px;border-radius:30px;color:white;text-decoration:none;font-weight:800;background:linear-gradient(90deg,#0879ef,#a21de5)}
+.hero-tools{margin:14px auto 0}
+.hero-search{max-width:720px;margin:16px auto 0}
+.hero-search input{border-radius:24px;padding:14px 18px}
+.hero-search button{border-radius:24px}
+.container{max-width:1500px;padding:18px 2.5%}
+#jobs.section-title{display:none}
+.job-grid{grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.job-grid .card{min-height:125px;padding:13px 8px;text-align:center;justify-content:center;border:1px solid #e5eaf3!important;border-top:0!important;border-radius:17px;background:linear-gradient(145deg,#fff,#f1f6ff)!important;box-shadow:0 5px 16px #152f5714}
+.job-grid .card:nth-child(3n+2){background:linear-gradient(145deg,#fff,#fff0f0)!important}
+.job-grid .card:nth-child(3n){background:linear-gradient(145deg,#fff,#e9fbf5)!important}
+.job-grid .card h3{font-size:clamp(12px,1vw,15px);line-height:1.25;margin:0;color:#142b50}
+.job-grid .card p,.job-grid .card .launch-free-note,.job-grid .card .jobs-btn{display:none}
+.premium-reference-bar{display:flex;align-items:center;gap:16px;justify-content:space-between;margin:12px 0 18px;padding:13px 20px;border-radius:17px;color:#fff;background:linear-gradient(100deg,#081e50,#172d73);box-shadow:0 5px 16px #0d235333}
+.premium-reference-bar strong{font-size:22px;white-space:nowrap;color:#ffbd20}
+.premium-reference-bar span{font-size:12px;color:#edf2ff}
+.premium-reference-bar a{white-space:nowrap;background:#ffae08;color:#12254a;padding:10px 18px;border-radius:24px;text-decoration:none;font-weight:900}
+#daily-news,#government-jobs,#exam-results,#interview-library{scroll-margin-top:90px}
+.section-title{font-size:22px;color:#102d57}
+.container>.card{border-radius:16px}
+.ai-orbit-button{right:18px;top:45%;width:68px;height:68px}
+@media(max-width:1150px){
+ .site-header{flex-wrap:wrap;gap:8px}
+ .site-header .brand-lockup{flex:1}
+ .site-nav{order:3;flex-basis:100%;justify-content:center;flex-wrap:wrap}
+ .hero-inner{grid-template-columns:1fr 1fr}
+ .hero-ai-panel{grid-column:1/-1;min-height:140px}
+ .job-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ .site-header{padding:10px 12px;display:block}
+ .site-header .brand-lockup{justify-content:center}
+ .site-header .brand-logo{min-width:0}
+ .site-header .brand-name{font-size:22px}
+ .site-header .header-actions{justify-content:center;margin:8px 0 0}
+ .site-nav{gap:4px;padding:8px 4px}
+ .site-nav a{font-size:11px;padding:7px 8px}
+ .hero{padding:24px 16px}
+ .hero-inner{grid-template-columns:1fr;gap:12px}
+ .hero-copy{text-align:left}
+ .hero h2{font-size:34px}
+ .hero-3d-scene{min-height:190px;transform:scale(.78);margin:-12px 0}
+ .hero-ai-panel{grid-column:auto;min-height:155px}
+ .job-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .job-grid .card{min-height:105px;padding:9px 5px}
+ .premium-reference-bar{flex-wrap:wrap;gap:8px;padding:13px}
+ .premium-reference-bar strong{font-size:18px}
+ .premium-reference-bar span{flex:1 1 100%}
+ .premium-reference-bar a{margin-left:auto}
+ .container{padding:14px}
+ .ai-orbit-button{right:12px;bottom:86px;top:auto}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ const header=document.querySelector('.site-header');
+ const nav=document.querySelector('.site-nav');
+ const lockup=header?.querySelector('.brand-lockup');
+ if(header&&nav&&lockup&&!header.contains(nav))header.insertBefore(nav,header.querySelector('.header-actions'));
+ const heroInner=document.querySelector('.hero-inner');
+ if(heroInner&&!heroInner.querySelector('.hero-ai-panel')){
+  const panel=document.createElement('aside');panel.className='hero-ai-panel';panel.id='ai-assistant';
+  panel.innerHTML='<span class="live">● LIVE</span><div class="bot" aria-hidden="true">🤖</div><h3>AI Interview Assistant</h3><p>Get instant interview questions, model answers and real-time practice.</p><a href="interview-preparation.html">✦ Try AI Now →</a>';
+  heroInner.appendChild(panel);
+ }
+ const jobs=document.querySelector('.job-grid');
+ if(jobs&&!document.querySelector('.premium-reference-bar')){
+  const bar=document.createElement('section');bar.className='premium-reference-bar';
+  bar.innerHTML='<strong>👑 Go Premium</strong><span>Detailed answers · AI mock interviews · Resume builder · Career tools · Ad-free experience</span><a href="#premium">Upgrade to Premium →</a>';
+  jobs.insertAdjacentElement('afterend',bar);
+ }
+});
+</script>
+
 </body>
 </html>
