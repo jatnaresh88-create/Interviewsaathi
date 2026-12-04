@@ -143,6 +143,43 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
   #government-jobs + .card .small{grid-column:auto}
 }
 
+
+/* Clean category-wise interview library */
+.interview-library-grid{display:block}
+.interview-category{
+  width:100%;margin:0 0 24px;padding:22px;
+  border:1px solid #e3e8f4;border-left:5px solid #6255c7;
+  background:#fff;border-radius:16px;
+}
+.interview-category h3{
+  grid-column:1/-1;margin:0 0 12px;padding:0 0 12px;
+  border-bottom:1px solid #e9edf5;font-size:21px;
+}
+.interview-category details{
+  display:block;min-width:0;margin:0;padding:13px 15px;
+  border:1px solid #e8ebf3;border-radius:11px;background:#fbfcff;
+}
+.interview-category details:first-of-type{margin-top:0}
+.interview-category details[open]{background:#f3f5ff;border-color:#d8dcfa}
+.interview-category summary{font-size:14px;color:#303d70}
+.interview-category details p{font-size:14px;color:#4d5a70}
+.interview-category .qa-layout{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+}
+.category-jump{
+  display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 22px;
+}
+.category-jump a{
+  display:inline-block;padding:9px 13px;border-radius:999px;
+  background:#eeefff;color:#45399a;text-decoration:none;
+  font-size:13px;font-weight:700;border:1px solid #dedfff;
+}
+.category-jump a:hover{background:#e1e4ff}
+@media(max-width:700px){
+  .interview-category{padding:15px}
+  .interview-category .qa-layout{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
@@ -356,6 +393,27 @@ result.innerHTML="<b>Practice Feedback</b><br><br>"+
 "Try giving a more detailed answer with examples, achievements and measurable results.")+
 "<br><br><b>Note:</b> This is basic demo feedback. Real AI evaluation will be connected separately.";
 }
+</script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ const library=document.querySelector('.interview-library-grid');
+ if(!library)return;
+ const jump=document.createElement('nav');jump.className='category-jump';jump.setAttribute('aria-label','Interview categories');
+ [...library.querySelectorAll('.interview-category')].forEach((cat,i)=>{
+   const heading=cat.querySelector('h3');
+   const id='interview-category-'+(i+1);cat.id=id;
+   const link=document.createElement('a');link.href='#'+id;link.textContent=heading?heading.textContent.replace(/^\\d+\\.\\s*/,''):'Category '+(i+1);jump.appendChild(link);
+   const questions=[...cat.querySelectorAll(':scope > details')];
+   if(questions.length){
+     const grid=document.createElement('div');grid.className='qa-layout';
+     questions.forEach(q=>grid.appendChild(q));
+     cat.appendChild(grid);
+   }
+ });
+ library.parentNode.insertBefore(jump,library);
+});
 </script>
 
 </body>
