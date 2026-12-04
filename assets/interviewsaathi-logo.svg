@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 150" role="img" aria-labelledby="title desc">
+<title id="title">InterviewSaathi</title><desc id="desc">Interview conversation, graduation cap and open book symbol with blue and orange wordmark</desc>
+<defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#153b83"/><stop offset="1" stop-color="#2879c8"/></linearGradient></defs>
+<rect x="4" y="4" width="142" height="142" rx="34" fill="#fff" stroke="#e6ecf8" stroke-width="5"/>
+<path d="M35 91V58q0-8 9-8h54q9 0 9 8v33" fill="none" stroke="url(#b)" stroke-width="7" stroke-linecap="round"/>
+<path d="M44 92h54l-7 23H51z" fill="#fff" stroke="#153b83" stroke-width="5" stroke-linejoin="round"/>
+<path d="M48 43l28-15 28 15-28 15z" fill="#153b83"/><path d="M101 43v17" stroke="#f28a19" stroke-width="5" stroke-linecap="round"/><circle cx="101" cy="64" r="5" fill="#f28a19"/>
+<path d="M52 78q0-13 17-13h23q14 0 14 13v3q0 13-14 13H77l-13 9v-10q-12-3-12-15z" fill="#f28a19"/>
+<circle cx="70" cy="79" r="3" fill="#fff"/><circle cx="82" cy="79" r="3" fill="#fff"/><circle cx="94" cy="79" r="3" fill="#fff"/>
+<text x="168" y="77" font-family="Arial,sans-serif" font-size="48" font-weight="800" letter-spacing="-2" fill="#153b83">Interview</text>
+<text x="168" y="125" font-family="Arial,sans-serif" font-size="48" font-weight="800" letter-spacing="-2" fill="#ef7918">Saathi</text>
+<path d="M170 136h310" stroke="#ef7918" stroke-width="4" stroke-linecap="round"/>
+</svg>
