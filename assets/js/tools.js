@@ -14,6 +14,20 @@
  let mq=[],mi=0;
  function loadMock(){mq=mockQs[$('mock-role').value]||mockQs.Fresher;mi=0;$('mock-question').textContent='सवाल 1: '+mq[0];$('mock-answer').value='';$('mock-feedback').style.display='none'}
  $('mock-role').addEventListener('change',loadMock);loadMock();
+ $('mock-ai-evaluate').addEventListener('click',async()=>{
+  const role=$('mock-role').value,question=$('mock-question').textContent.replace(/^सवाल\s*\d+:\s*/,'').trim(),answer=$('mock-answer').value.trim(),out=$('mock-ai-feedback'),btn=$('mock-ai-evaluate');
+  if(!answer){out.textContent='पहले अपना जवाब लिखें।';out.style.display='block';return}
+  if(answer.length>5000){out.textContent='जवाब 5,000 characters से छोटा रखें।';out.style.display='block';return}
+  btn.disabled=true;btn.textContent='AI विश्लेषण कर रहा है…';out.style.display='block';out.textContent='आपका जवाब सुरक्षित AI सेवा को भेजा जा रहा है…';
+  try{
+   const endpoint=location.hostname.endsWith('github.io')?'https://interviewsaathi-web.vercel.app/api/ai-chat':'/api/ai-chat';
+   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role,question,answer,language:'hi'})});
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(data.error||('AI service error ('+response.status+')'));
+   out.textContent=data.feedback||'AI से कोई जवाब नहीं मिला।';
+  }catch(error){out.textContent='AI अभी उपलब्ध नहीं है: '+error.message+'. Vercel पर OPENAI_API_KEY सेट है और deployment पूरा है, यह जाँचें।'}
+  finally{btn.disabled=false;btn.textContent='✦ AI से जवाब का विश्लेषण करें'}
+ });
  $('mock-next').addEventListener('click',()=>{
   const a=$('mock-answer').value.trim(),out=$('mock-feedback');
   if(!a){out.textContent='पहले अपना जवाब लिखें।';out.style.display='block';return}
