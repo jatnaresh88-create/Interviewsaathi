@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Detailed Interview Preparation | InterviewSaathi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fc;color:#17233d;font-family:Arial,sans-serif;line-height:1.65}header{background:#142b55;color:white;padding:24px 16px;text-align:center}header h1{margin:0}header p{margin:6px 0;color:#dbe5ff}.wrap{max-width:950px;margin:auto;padding:18px}.intro,.category,.qa{background:white;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 3px 14px #142b5510}.category h2{color:#183c78;margin:0 0 8px}.qa{border:1px solid #e3eaf5;box-shadow:none;padding:16px}.qa h3{font-size:17px;margin:0 0 12px}.lang{font-weight:bold;color:#2459bd;margin:14px 0 4px}.answer{margin:0 0 10px;white-space:pre-line}.tip{background:#eef4ff;padding:12px;border-radius:9px;margin-top:10px}.back{display:inline-block;background:#2459bd;color:white;padding:10px 14px;border-radius:8px;text-decoration:none}footer{text-align:center;background:#142b55;color:white;padding:20px;margin-top:30px}
+</style></head><body>
+<header><h1>InterviewSaathi</h1><p>Detailed Interview Questions & Answers | हिंदी + English</p></header>
+<main class="wrap"><section class="intro"><h2>Complete Interview Preparation</h2><p>इस लाइब्रेरी में हर कैटेगरी के प्रश्नों के विस्तृत, समझने योग्य और बोलने योग्य नमूना उत्तर दिए गए हैं। उत्तर सामान्य उम्मीदवारों के लिए हैं। किसी भी व्यक्तिगत नाम, कंपनी या निजी अनुभव को शामिल नहीं किया गया है। उम्मीदवार अपने वास्तविक कौशल और परिस्थितियों के अनुसार उत्तरों को अनुकूलित कर सकते हैं।</p><p><a class="back" href="index.html">← Back to Home</a></p><p id="status">Interview categories are loading…</p></section><div id="library"></div></main>
+<footer>InterviewSaathi · Your Career, Our Mission.</footer>
+<script>
+const extraEnglish = [
+"Explain the reason behind your approach, not just the action. Show that you understand the expected result, the people affected and the standards or policies that must be followed.",
+"Describe the process in a clear sequence: understand the situation, collect the relevant facts, decide the priority, take action and check whether the result has solved the problem.",
+"Where appropriate, mention how you would communicate with colleagues or customers, keep a record of important information and ask for guidance when a decision is outside your authority.",
+"Use a practical, truthful example from study, a project, volunteering, training or work. Explain your own contribution clearly and avoid claiming results or experience you do not have.",
+"Close by connecting your approach to a business outcome such as better service, accuracy, teamwork, productivity, customer satisfaction or timely completion."
+];
+const extraHindi = [
+"अपने तरीके का कारण भी समझाएँ, केवल काम का नाम न बताएँ। बताइए कि अपेक्षित परिणाम क्या है, किन लोगों पर इसका असर पड़ेगा और किन नियमों या मानकों का पालन करना जरूरी है।",
+"प्रक्रिया को सही क्रम में बताइए: स्थिति समझना, जरूरी जानकारी जुटाना, प्राथमिकता तय करना, कदम उठाना और फिर जाँचना कि समस्या का समाधान हुआ या नहीं।",
+"जहाँ जरूरी हो, यह भी बताएँ कि आप सहकर्मियों या ग्राहकों से कैसे बातचीत करेंगे, महत्वपूर्ण जानकारी का रिकॉर्ड कैसे रखेंगे और अधिकार से बाहर का निर्णय होने पर मार्गदर्शन कैसे लेंगे।",
+"उचित हो तो पढ़ाई, प्रोजेक्ट, प्रशिक्षण, स्वयंसेवा या नौकरी से जुड़ा सच्चा उदाहरण दें। उसमें अपनी भूमिका स्पष्ट रखें और ऐसा अनुभव या परिणाम न बताएँ जो वास्तव में आपका न हो।",
+"अंत में अपने तरीके को बेहतर सेवा, सही काम, टीमवर्क, उत्पादकता, ग्राहक संतुष्टि या समय पर काम पूरा होने जैसे परिणाम से जोड़ें।"
+];
+function expand(text, extras, idx){return text.trim()+"\n\n"+extras[idx%extras.length]+"\n\n"+"Interview tip: Keep the answer structured, relevant to the role and honest. Speak naturally instead of memorising it word for word."}
+function expandHi(text,idx){return text.trim()+"\n\n"+extraHindi[idx%extraHindi.length]+"\n\n"+"इंटरव्यू टिप: जवाब को पद के अनुसार, क्रमबद्ध और ईमानदार रखें। इसे रटने के बजाय अपने शब्दों में स्वाभाविक तरीके से बोलने का अभ्यास करें।"}
+async function load(){
+try{
+const response=await fetch('index.html'); if(!response.ok) throw new Error('Could not load category data');
+const html=await response.text(); const doc=new DOMParser().parseFromString(html,'text/html');
+const cats=[...doc.querySelectorAll('.interview-category')]; const root=document.getElementById('library');
+let total=0;
+cats.forEach((cat,ci)=>{
+const section=document.createElement('section'); section.className='category';
+const heading=document.createElement('h2'); heading.textContent=cat.querySelector('h3')?.textContent||('Category '+(ci+1)); section.appendChild(heading);
+[...cat.querySelectorAll('details')].forEach((item,qi)=>{
+const card=document.createElement('article'); card.className='qa';
+const q=document.createElement('h3'); q.textContent=item.querySelector('summary')?.textContent||('Question '+(qi+1)); card.appendChild(q);
+const ps=[...item.querySelectorAll('p')]; let en='',hi='';
+ps.forEach(p=>{const b=p.querySelector('b');const label=(b?.textContent||'').toLowerCase();const content=p.textContent.replace(b?.textContent||'','').trim();if(label.includes('english'))en=content;else if(label.includes('हिंदी'))hi=content;});
+const eLabel=document.createElement('div');eLabel.className='lang';eLabel.textContent='Detailed Answer in English';card.appendChild(eLabel);
+const e=document.createElement('p');e.className='answer';e.textContent=expand(en,extraEnglish,qi+ci);card.appendChild(e);
+const hLabel=document.createElement('div');hLabel.className='lang';hLabel.textContent='हिंदी में विस्तृत उत्तर';card.appendChild(hLabel);
+const h=document.createElement('p');h.className='answer';h.textContent=expandHi(hi,qi+ci);card.appendChild(h);
+const tip=document.createElement('div');tip.className='tip';tip.textContent='Practice: Answer in your own words, add one genuine example, and finish with the positive result you want to achieve.';card.appendChild(tip);
+section.appendChild(card);total++;
+});
+root.appendChild(section);
+});
+document.getElementById('status').textContent= cats.length+' categories loaded · '+total+' bilingual questions available.';
+}catch(e){document.getElementById('status').textContent='Could not load questions. Please return to the home page and refresh.';console.error(e)}
+}
+load();
+</script></body></html>
