@@ -31,11 +31,14 @@ jobs:
             echo "No feed changes."
           fi
       - name: Send email alerts for newly discovered jobs
-        if: ${{ secrets.INTERVIEWSAATHI_API_URL != '' && secrets.JOB_ALERT_CRON_SECRET != '' }}
         env:
           API_URL: ${{ secrets.INTERVIEWSAATHI_API_URL }}
           CRON_SECRET: ${{ secrets.JOB_ALERT_CRON_SECRET }}
         run: |
+          if [ -z "$API_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "Email service secrets are not configured; skipping email alerts."
+            exit 0
+          fi
           COUNT=$(python -c "import json; print(len(json.load(open('new_jobs.json')).get('jobs', [])))")
           if [ "$COUNT" -gt 0 ]; then
             curl --fail --silent --show-error -X POST "$API_URL/api/send-job-alerts" \
