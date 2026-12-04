@@ -361,6 +361,57 @@ footer{background:#211d4d}
 .page-folder{max-width:1440px;margin:12px auto}
 .page-folder>section.hero,.page-folder>section.career-tools{margin:0;border-radius:0}
 
+
+/* Final responsive layout cleanup */
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+.site-header{padding:14px clamp(16px,4vw,56px)}
+.brand-lockup{max-width:1440px;min-width:0}
+.site-nav{position:sticky;top:0;z-index:50;justify-content:center;gap:clamp(8px,2vw,28px);background:#fff}
+.site-nav a{white-space:nowrap}
+.hero{padding:clamp(28px,4vw,54px) clamp(16px,4vw,56px)}
+.hero-inner{width:100%;max-width:1440px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+.hero-copy,.dashboard-preview{min-width:0}
+.dashboard-preview{width:100%;grid-template-columns:145px minmax(0,1fr)}
+.container{width:100%;max-width:1440px;padding:28px clamp(16px,4vw,56px)}
+.section-title{margin:34px 0 16px;line-height:1.25}
+.job-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.job-grid>.card{min-width:0;height:100%;margin:0;display:flex;flex-direction:column;align-items:flex-start}
+.job-grid>.card p{flex:1}
+.interview-library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.interview-category{min-width:0;width:100%;margin:0;padding:18px;border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:16px;background:#fff}
+.interview-category h3{font-size:18px;line-height:1.35;min-height:0}
+.interview-category .qa-layout{display:grid;grid-template-columns:1fr;gap:9px}
+.interview-category details{min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fbfcff}
+.interview-category summary{overflow-wrap:anywhere}
+.content-folder,.job-category-folder,.interview-category-folder{display:contents}
+.content-folder>summary,.job-category-folder>summary,.interview-category-folder>summary{display:none}
+.owner-card{grid-template-columns:180px minmax(0,1fr) minmax(0,2fr)}
+img,svg,video,iframe{max-width:100%}
+@media(max-width:1000px){
+ .hero-inner{grid-template-columns:1fr}
+ .hero-copy{max-width:800px}
+ .dashboard-preview{max-width:850px;margin:0 auto}
+ .job-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .interview-library-grid{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+ .site-header{padding:12px 14px}
+ .brand-lockup{align-items:center;flex-wrap:wrap}
+ .header-actions{flex-direction:row;flex-wrap:wrap;justify-content:center}
+ .site-nav{position:static;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;gap:6px}
+ .site-nav a{flex:0 0 auto}
+ .hero{padding:28px 16px}
+ .hero h2{font-size:clamp(30px,9vw,40px)}
+ .dashboard-preview{grid-template-columns:88px minmax(0,1fr);min-height:280px}
+ .container{padding:18px 14px}
+ .job-grid,.interview-library-grid{grid-template-columns:1fr;gap:13px}
+ .job-grid>.card{padding:17px}
+ .interview-category{padding:14px}
+ .interview-category .qa-layout{grid-template-columns:1fr}
+ .owner-card{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
@@ -980,54 +1031,7 @@ if ("serviceWorker" in navigator) {
 
 <script src="./assets/js/jobs.js" defer></script>
 
-<script>
-document.addEventListener('DOMContentLoaded',function(){
- const root=document.querySelector('.container');
- if(root){
-  const markers=[...root.children].filter(el=>el.matches('h2.section-title'));
-  markers.forEach((marker,index)=>{
-   if(marker.parentElement.matches('details.content-folder'))return;
-   const next=markers[index+1]||null,folder=document.createElement('details');
-   folder.className='content-folder';if(marker.id)folder.id=marker.id;
-   const label=marker.textContent.trim();marker.classList.add('folder-heading');
-   let node=marker.nextElementSibling;folder.appendChild(marker);
-   while(node&&node!==next){const following=node.nextElementSibling;folder.appendChild(node);node=following;}
-   const summary=document.createElement('summary');summary.textContent=label;folder.insertBefore(summary,folder.firstChild);root.insertBefore(folder,next);
-  });
-  root.querySelectorAll('.job-grid>.card').forEach(card=>{
-   if(card.parentElement.matches('details.job-category-folder'))return;
-   const heading=card.querySelector('h3');if(!heading)return;
-   const folder=document.createElement('details');folder.className='job-category-folder';
-   const summary=document.createElement('summary');summary.textContent=heading.textContent.trim();heading.remove();
-   while(card.firstChild)folder.appendChild(card.firstChild);card.replaceWith(folder);folder.insertBefore(summary,folder.firstChild);
-  });
- }
- const hero=document.querySelector('section.hero');
- if(hero&&!hero.parentElement.matches('details.page-folder')){
-  const folder=document.createElement('details');folder.className='content-folder page-folder';
-  const summary=document.createElement('summary');summary.textContent='🏠 Welcome & Career Dashboard';
-  hero.parentNode.insertBefore(folder,hero);folder.append(summary,hero);
- }
- const toolkit=document.querySelector('section.career-tools');
- if(toolkit&&!toolkit.parentElement.matches('details.page-folder')){
-  const folder=document.createElement('details');folder.className='content-folder page-folder';
-  const summary=document.createElement('summary');summary.textContent='🚀 Career Toolkit & Practice Tools';
-  if(toolkit.id)folder.id=toolkit.id;toolkit.removeAttribute('id');toolkit.parentNode.insertBefore(folder,toolkit);folder.append(summary,toolkit);
- }
- document.querySelectorAll('.interview-library-grid>.interview-category').forEach(card=>{
-  if(card.parentElement.matches('details.interview-category-folder'))return;
-  const heading=card.querySelector('h3');if(!heading)return;
-  const folder=document.createElement('details');folder.className='interview-category-folder';
-  const summary=document.createElement('summary');summary.textContent=heading.textContent.trim();
-  card.parentNode.insertBefore(folder,card);folder.append(summary,card);
- });
- document.querySelectorAll('details.content-folder,details.job-category-folder,details.interview-category-folder').forEach(folder=>folder.open=false);
- document.querySelectorAll('.site-nav a[href^="#"]').forEach(link=>link.addEventListener('click',function(){
-  const target=document.getElementById(this.getAttribute('href').slice(1));
-  const folder=target?.matches('details')?target:target?.closest('details');if(folder)folder.open=true;
- }));
-});
-</script>
+
 
 </body>
 </html>
