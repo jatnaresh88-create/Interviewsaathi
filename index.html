@@ -1043,56 +1043,8 @@ img,svg,video,iframe{max-width:100%}
 </footer>
 
 
-<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
 <script>
-const PAYMENT_API_BASE = "https://interviewsaathi-web.vercel.app";
-async function trial(category){
-  if (!window.Razorpay) {
-    alert("Payment window load nahi hua. Page refresh karke dobara try karein.");
-    return;
-  }
-  try {
-    const orderResponse = await fetch(`${PAYMENT_API_BASE}/api/create-order`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ category })
-    });
-    const order = await orderResponse.json();
-    if (!orderResponse.ok) throw new Error(order.error || "Order create nahi hua");
-
-    const options = {
-      key: order.keyId,
-      amount: order.amount,
-      currency: order.currency,
-      name: "InterviewSaathi",
-      description: category + " - 1 Day Trial",
-      order_id: order.orderId,
-      handler: async function (response) {
-        const verifyResponse = await fetch(`${PAYMENT_API_BASE}/api/verify-payment`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(response)
-        });
-        const verification = await verifyResponse.json();
-        if (verifyResponse.ok && verification.verified) {
-          alert("Payment successful! Aapka ₹5 trial payment verify ho gaya.");
-        } else {
-          alert("Payment verify nahi ho paya. Support se sampark karein.");
-        }
-      },
-      theme: { color: "#2459bd" },
-      modal: { ondismiss: function () { console.log("Checkout closed"); } }
-    };
-    const checkout = new window.Razorpay(options);
-    checkout.on("payment.failed", function () {
-      alert("Payment fail hua. Aap dobara try kar sakte hain.");
-    });
-    checkout.open();
-  } catch (error) {
-    alert("Payment setup abhi complete nahi hai: " + error.message);
-  }
-}
-
 document.getElementById("siteSearch")?.addEventListener("input",function(){
   const term=this.value.trim().toLowerCase();
   document.querySelectorAll(".job-grid .card,.interview-library-grid .card").forEach(card=>{
