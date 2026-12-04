@@ -576,6 +576,54 @@ img,svg,video,iframe{max-width:100%}
 .revenue-section{scroll-margin-top:24px}
 @media(max-width:680px){.site-nav .premium-nav-link{padding:7px 10px}.hero-ctas .premium-hero-cta{width:100%}}
 </style>
+
+<style id="header-overlap-fix">
+/* Keep the brand and navigation on separate rows so desktop links never collide with the logo. */
+.site-header{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"brand actions" "navigation navigation";
+  align-items:center;
+  column-gap:20px;
+  row-gap:8px;
+  min-width:0;
+  padding:12px 3%;
+}
+.site-header .brand-lockup{grid-area:brand;min-width:0;width:auto;max-width:100%;flex:none}
+.site-header .brand-logo{min-width:0;width:min(100%,390px);max-width:100%}
+.site-header .brand-logo img{display:block;width:100%;height:auto;max-width:390px}
+.site-header .header-actions{grid-area:actions;justify-self:end;margin:0;min-width:max-content}
+.site-header > .site-nav{
+  grid-area:navigation;
+  order:initial;
+  display:flex;
+  width:100%;
+  min-width:0;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px 12px;
+  padding:8px 0 2px;
+  border-top:1px solid var(--ref-line);
+  overflow:visible;
+}
+.site-header > .site-nav a{white-space:normal;text-align:center;line-height:1.3}
+@media(max-width:760px){
+  .site-header{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"brand" "actions" "navigation";
+    justify-items:center;
+    row-gap:7px;
+    padding:10px 12px;
+  }
+  .site-header .brand-lockup{justify-self:center}
+  .site-header .brand-logo{width:min(100%,340px)}
+  .site-header .header-actions{justify-self:center;min-width:0}
+  .site-header > .site-nav{justify-content:center;gap:4px 7px;padding-top:7px}
+  .site-header > .site-nav a{font-size:12px;padding:7px 8px}
+}
+</style>
+
 </head>
 <body>
 
