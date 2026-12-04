@@ -1,5 +1,12 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Detailed Interview Preparation | InterviewSaathi</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#26346f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="assets/app-icon.svg">
+<link rel="apple-touch-icon" href="assets/app-icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Detailed Interview Preparation | InterviewSaathi</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fc;color:#17233d;font-family:Arial,sans-serif;line-height:1.65}header{background:#142b55;color:white;padding:24px 16px;text-align:center}header h1{margin:0}header p{margin:6px 0;color:#dbe5ff}.wrap{max-width:950px;margin:auto;padding:18px}.intro,.category,.qa{background:white;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 3px 14px #142b5510}.category h2{color:#183c78;margin:0 0 8px}.qa{border:1px solid #e3eaf5;box-shadow:none;padding:16px}.qa h3{font-size:17px;margin:0 0 12px}.lang{font-weight:bold;color:#2459bd;margin:14px 0 4px}.answer{margin:0 0 10px;white-space:pre-line}.tip{background:#eef4ff;padding:12px;border-radius:9px;margin-top:10px}.back{display:inline-block;background:#2459bd;color:white;padding:10px 14px;border-radius:8px;text-decoration:none}footer{text-align:center;background:#142b55;color:white;padding:20px;margin-top:30px}
 </style></head><body>
@@ -50,4 +57,11 @@ document.getElementById('status').textContent= cats.length+' categories loaded Â
 }catch(e){document.getElementById('status').textContent='Could not load questions. Please return to the home page and refresh.';console.error(e)}
 }
 load();
-</script></body></html>
+</script><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(error => console.log("App offline setup:", error));
+  });
+}
+</script>
+</body></html>
