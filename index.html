@@ -201,6 +201,16 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
  .brand-tagline{text-align:center;font-size:12px}
 }
 
+
+/* Founder profile */
+.owner-card{display:grid;grid-template-columns:1fr 2fr;gap:22px;align-items:center}
+.owner-label{display:inline-block;padding:6px 12px;border-radius:999px;background:#eef0ff;color:#46358f;font-size:12px;font-weight:700}
+.owner-name{font-size:25px!important;margin:8px 0;color:#26346f!important}
+.owner-meta{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.owner-meta span{background:#f4f6ff;border:1px solid #e2e6f5;border-radius:8px;padding:7px 10px;font-size:13px;color:#34436a}
+.owner-email{color:#3156c8;font-weight:700;overflow-wrap:anywhere}
+@media(max-width:600px){.owner-card{grid-template-columns:1fr;gap:10px}}
+
 </style>
 </head>
 <body>
@@ -318,6 +328,26 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
 
 <button class="ai" onclick="practice()">Check My Answer</button>
 <div id="result"></div>
+</div>
+
+
+<h2 class="section-title" id="about-founder">👤 About the Founder | संस्थापक परिचय</h2>
+<div class="card owner-card">
+  <div>
+    <span class="owner-label">FOUNDER &amp; OWNER</span>
+    <h3 class="owner-name">Naresh Sanwal</h3>
+    <p><strong>Business Development Manager</strong></p>
+    <div class="owner-meta">
+      <span>🎓 B.A.</span>
+      <span>🎓 B.Ed.</span>
+      <span>📜 CTET</span>
+    </div>
+    <p class="owner-email"><a href="mailto:jatnaresh88@gmail.com">jatnaresh88@gmail.com</a></p>
+  </div>
+  <div>
+    <p>Naresh Sanwal is a business development and retail professional with around 10 years of experience across luggage, premium retail and fashion. His experience includes business development, channel and trade sales, dealer and distributor relationship management, customer service, market development and retail operations.</p>
+    <p>Through InterviewSaathi, the aim is to make career guidance, job-category discovery and Hindi &amp; English interview preparation easier and more accessible for job seekers.</p>
+  </div>
 </div>
 
 <h2 class="section-title">Why InterviewSaathi?</h2>
