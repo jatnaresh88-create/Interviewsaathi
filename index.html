@@ -251,6 +251,14 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
 .performance-history{padding-left:20px;margin-bottom:0}
 @media(max-width:650px){.performance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+.app-action-bar{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:20px auto 8px;max-width:760px}
+.app-action{min-height:46px;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:700;box-shadow:0 5px 14px #273b8020}
+.install-action{background:linear-gradient(110deg,#4b35b5,#286fd0);color:#fff}
+.share-action{background:#fff;color:#3f3599;border:1px solid #d9ddf4}
+.app-action-status{flex-basis:100%;margin:0!important;font-size:12px!important;color:#52617d!important}
+@media(max-width:480px){.app-action{flex:1 1 145px;padding:11px 10px;font-size:13px}}
+
 </style>
 </head>
 <body>
@@ -267,6 +275,11 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
 <section class="hero">
 <h2>Your Career. Your Success.</h2>
 <p>Hindi & English Interview Preparation — explore jobs, practise answers and move towards your dream career.</p>
+<div class="app-action-bar" aria-label="Install and share InterviewSaathi">
+ <button type="button" id="installAppBtn" class="app-action install-action">⬇️ Download / Install App</button>
+ <button type="button" id="shareAppBtn" class="app-action share-action">↗️ Share Website</button>
+ <p id="appActionStatus" class="app-action-status" role="status" aria-live="polite">Install InterviewSaathi on your phone or share it with friends.</p>
+</div>
 <div class="hero-search"><input id="siteSearch" type="search" placeholder="Search jobs or interview categories..." aria-label="Search categories"><button type="button" onclick="document.getElementById('jobs').scrollIntoView({behavior:'smooth'})">Explore Categories</button></div>
 </section>
 
@@ -625,5 +638,59 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+
+<script>
+(() => {
+ let installPrompt = null;
+ const installBtn = document.getElementById("installAppBtn");
+ const shareBtn = document.getElementById("shareAppBtn");
+ const status = document.getElementById("appActionStatus");
+ const appUrl = "https://jatnaresh88-create.github.io/Interviewsaathi/";
+ window.addEventListener("beforeinstallprompt", event => {
+   event.preventDefault();
+   installPrompt = event;
+   if (installBtn) installBtn.textContent = "⬇️ Install InterviewSaathi";
+ });
+ window.addEventListener("appinstalled", () => {
+   installPrompt = null;
+   if (installBtn) installBtn.textContent = "✓ App Installed";
+   if (status) status.textContent = "InterviewSaathi आपके फोन में install हो गया है।";
+ });
+ installBtn?.addEventListener("click", async () => {
+   if (installPrompt) {
+     installPrompt.prompt();
+     const choice = await installPrompt.userChoice;
+     if (status) status.textContent = choice.outcome === "accepted" ? "Install शुरू हो गया है।" : "आप बाद में भी ऐप install कर सकते हैं।";
+     installPrompt = null;
+     return;
+   }
+   const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+   if (standalone) {
+     if (status) status.textContent = "InterviewSaathi पहले से आपके फोन में ऐप की तरह खुला है।";
+   } else if (status) {
+     status.textContent = /iphone|ipad|ipod/i.test(navigator.userAgent)
+       ? "Safari में Share बटन दबाएँ, फिर Add to Home Screen चुनें।"
+       : "Chrome के ⋮ मेन्यू में जाकर Install app या Add to Home screen चुनें।";
+   }
+ });
+ shareBtn?.addEventListener("click", async () => {
+   const shareData = {title:"InterviewSaathi - Your Career Partner", text:"Jobs, daily news, exam results और Hindi-English interview preparation के लिए InterviewSaathi देखें।", url:appUrl};
+   try {
+     if (navigator.share) {
+       await navigator.share(shareData);
+       if (status) status.textContent = "Share menu खुल गया।";
+     } else if (navigator.clipboard?.writeText) {
+       await navigator.clipboard.writeText(appUrl);
+       if (status) status.textContent = "Website link copy हो गया। अब WhatsApp या किसी भी app में paste करें।";
+     } else {
+       window.prompt("इस लिंक को copy करके share करें:", appUrl);
+     }
+   } catch (error) {
+     if (error.name !== "AbortError" && status) status.textContent = "Share नहीं हो पाया। कृपया link copy करके share करें।";
+   }
+ });
+})();
+</script>
+
 <script src="./assets/jobs.js" defer></script>\n</body>
 </html>
