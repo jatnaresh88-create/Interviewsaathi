@@ -430,12 +430,23 @@ img,svg,video,iframe{max-width:100%}
 @media(min-width:1000px){.job-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.interview-library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.job-grid,.interview-library-grid{grid-template-columns:1fr}}
 
+
+/* Official InterviewSaathi header wordmark */
+.site-header .brand-lockup{align-items:center;justify-content:space-between}
+.site-header .brand-logo{display:block;width:min(100%,390px);flex:0 1 390px;line-height:0}
+.site-header .brand-logo img{display:block;width:100%;height:auto;max-height:82px;object-fit:contain}
+@media(max-width:680px){
+ .site-header .brand-lockup{flex-direction:column;gap:12px}
+ .site-header .brand-logo{width:min(100%,340px);flex:0 1 auto}
+ .site-header .header-actions{justify-content:center;flex-wrap:wrap}
+}
+
 </style>
 </head>
 <body>
 
 <header class="site-header"><div class="brand-lockup">
-<a class="brand-logo" href="index.html" aria-label="InterviewSaathi Home"><span class="brand-mark">IS</span><span class="brand-name">Interview<span>Saathi</span><small>Jobs • Interview • Career Growth</small></span></a>
+<a class="brand-logo" href="index.html" aria-label="InterviewSaathi Home"><img src="./assets/interviewsaathi-header-logo.svg" alt="InterviewSaathi — Jobs, Interview, Career Growth" width="390" height="81"></a>
 <div class="header-actions"><button type="button" id="authOpen" class="auth-entry">Login / Sign Up</button><button type="button" id="headerShareBtn" class="header-share-btn" aria-label="Share InterviewSaathi">↗ Share</button></div>
 </div></header>
 <nav class="site-nav"><a href="#top">Home</a><a href="#jobs">Jobs⌄</a><a href="#interview-library">Interview⌄</a><a href="#career-tools">Preparation⌄</a><a href="#daily-news">News & Updates</a><a href="#pricing">Pricing</a></nav>
