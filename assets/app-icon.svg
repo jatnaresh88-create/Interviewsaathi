@@ -1,12 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#153b83"/><stop offset="1" stop-color="#2879c8"/></linearGradient></defs>
-<rect width="512" height="512" rx="112" fill="url(#g)"/>
-<path d="M105 286V175q0-30 30-30h242q30 0 30 30v111" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
-<path d="M145 285h222l-26 92H171z" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/>
-<path d="M147 123l109-58 109 58-109 58z" fill="#ff9a2e"/>
-<path d="M365 123v62" stroke="#ff9a2e" stroke-width="17" stroke-linecap="round"/><circle cx="365" cy="200" r="17" fill="#ff9a2e"/>
-<path d="M155 231q0-42 48-42h112q48 0 48 42v11q0 42-48 42h-54l-44 32v-34q-62-6-62-51z" fill="#ff9a2e"/>
-<circle cx="218" cy="237" r="10" fill="#fff"/><circle cx="256" cy="237" r="10" fill="#fff"/><circle cx="294" cy="237" r="10" fill="#fff"/>
-<path d="M185 405h142" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
-<text x="256" y="466" text-anchor="middle" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#fff">IS</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="n" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#123b82"/><stop offset="1" stop-color="#071d4d"/></linearGradient><linearGradient id="o" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffad19"/><stop offset="1" stop-color="#ef5b16"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="#fff"/><circle cx="256" cy="256" r="224" fill="none" stroke="url(#n)" stroke-width="22"/><path d="m145 166 111-59 111 59-111 59z" fill="url(#n)"/><path d="M352 174v60" stroke="#ff8a21" stroke-width="16" stroke-linecap="round"/><circle cx="352" cy="246" r="15" fill="#ff8a21"/><rect x="139" y="236" width="234" height="135" rx="24" fill="url(#n)"/><path d="M204 236v-21q0-27 27-27h50q27 0 27 27v21" fill="none" stroke="#fff" stroke-width="16"/><path d="M139 284h234" stroke="#fff" stroke-width="12"/><rect x="232" y="271" width="48" height="28" rx="8" fill="#ff8a21"/><path d="M125 403 340 304l-20 56 71-88" fill="none" stroke="url(#o)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg>
