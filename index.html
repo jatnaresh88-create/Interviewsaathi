@@ -204,8 +204,8 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
 
 /* Founder profile */
 .owner-card{display:grid;grid-template-columns:220px 1fr 2fr;gap:22px;align-items:center}
-.owner-photo-wrap{width:210px;height:210px;margin:auto;display:flex;justify-content:center;align-items:flex-start;overflow:hidden;border-radius:18px;border:4px solid #eef2ff;box-shadow:0 5px 18px #142b5522}
-.owner-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;transform:scale(2.4);transform-origin:50% 0%;border:0;border-radius:0}
+.owner-photo-wrap{width:210px;height:150px;margin:auto;display:flex;justify-content:center;align-items:center;overflow:hidden;border-radius:18px;border:1px solid #eef2ff;background:#fff;box-shadow:0 5px 18px #142b5522}
+.owner-photo{display:block;width:100%;height:100%;object-fit:contain;object-position:center;transform:none;border:0;border-radius:0;padding:12px}
 @media(max-width:600px){.owner-photo-wrap{width:170px;height:170px}}
 .owner-label{display:inline-block;padding:6px 12px;border-radius:999px;background:#eef0ff;color:#46358f;font-size:12px;font-weight:700}
 .owner-name{font-size:25px!important;margin:8px 0;color:#26346f!important}
@@ -496,7 +496,7 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
 
 <h2 class="section-title" id="about-founder">👤 About the Founder | संस्थापक परिचय</h2>
 <div class="card owner-card">
-  <div class="owner-photo-wrap"><img id="ownerPhoto" class="owner-photo" alt="UDAAN CareerSaathi founder profile photo" loading="lazy"></div>
+  <div class="owner-photo-wrap"><img class="owner-photo" src="assets/interviewsaathi-logo.svg?v=20261204" alt="UDAAN CareerSaathi logo" loading="lazy"></div>
   <div>
     <span class="owner-label">FOUNDER &amp; OWNER</span>
     <h3 class="owner-name">Naresh Sanwal</h3>
@@ -743,7 +743,7 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
 <p class="small">© 2026 UDAAN CareerSaathi. All Rights Reserved.</p>
 </footer>
 
-<script>fetch("assets/owner-photo.b64").then(r=>r.text()).then(b=>{const p=document.getElementById("ownerPhoto");if(p)p.src="data:image/jpeg;base64,"+b.trim()}).catch(()=>{});</script>
+
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script>
 async function trial(category){
