@@ -1,0 +1,32 @@
+name: Refresh InterviewSaathi Daily News
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 2 * * *"
+  push:
+    paths:
+      - "scripts/fetch_news.py"
+      - ".github/workflows/refresh-daily-news.yml"
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Fetch daily RSS headlines
+        run: python scripts/fetch_news.py
+      - name: Publish news feed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh daily news headlines"
+            git push
+          else
+            echo "No news feed changes."
+          fi
