@@ -10,7 +10,8 @@ from pathlib import Path
 FEEDS = [
     {"name": "Indian Government Jobs (RSS aggregator)", "url": "https://www.indgovtjobs.in/feeds/posts/default?alt=rss", "kind": "aggregator"},
 ]
-OUT = Path("jobs.json")\nNEW_OUT = Path("new_jobs.json")
+OUT = Path("jobs.json")
+NEW_OUT = Path("new_jobs.json")
 now = datetime.now(timezone.utc)
 items = []
 
