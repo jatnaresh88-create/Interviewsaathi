@@ -568,6 +568,14 @@ img,svg,video,iframe{max-width:100%}
 }
 
 </style>
+
+<style>
+.site-nav .premium-nav-link{background:linear-gradient(100deg,#ff8a32,#ffb15b);color:#18264b!important;border-radius:999px;padding:9px 15px;box-shadow:0 4px 12px #ff8a3233;font-weight:900}
+.site-nav .premium-nav-link:hover{background:#ffc17f;color:#18264b!important}
+.hero-ctas .premium-hero-cta{background:linear-gradient(100deg,#ff8a32,#f05c48);color:#fff;box-shadow:0 6px 18px #f0785540}
+.revenue-section{scroll-margin-top:24px}
+@media(max-width:680px){.site-nav .premium-nav-link{padding:7px 10px}.hero-ctas .premium-hero-cta{width:100%}}
+</style>
 </head>
 <body>
 
@@ -580,13 +588,13 @@ img,svg,video,iframe{max-width:100%}
 </div></div>
 <div class="header-actions"><button type="button" id="authOpen" class="auth-entry">Login / Sign Up</button><button type="button" id="headerShareBtn" class="header-share-btn" aria-label="Share InterviewSaathi">↗ Share</button></div>
 </div></header>
-<nav class="site-nav" aria-label="Main navigation"><a class="dashboard-nav-link" href="#dashboard">⌂ Dashboard</a><a href="#top">Home</a><a href="#jobs">Jobs⌄</a><a href="#interview-library">Interview⌄</a><a href="#career-toolkit">Preparation⌄</a><a href="#daily-news">News & Updates</a><a href="#jobs">Free Access</a><a href="#earn-with-us">Earn with us</a></nav>
+<nav class="site-nav" aria-label="Main navigation"><a class="dashboard-nav-link" href="#dashboard">⌂ Dashboard</a><a href="#top">Home</a><a href="#jobs">Jobs⌄</a><a href="#interview-library">Interview⌄</a><a href="#career-toolkit">Preparation⌄</a><a href="#daily-news">News & Updates</a><a href="#jobs">Free Access</a><a class="premium-nav-link" href="#earn-with-us">💎 Premium ₹149</a></nav>
 <a class="ai-orbit-button" href="#ai-assistant" aria-label="Open AI interview practice" title="Go to Interview Answer Practice"><span class="ai-orbit-ring" aria-hidden="true"></span><span class="ai-orbit-core">AI</span><span class="ai-orbit-label">Practice</span></a>
 
 <section class="hero" id="top"><div class="hero-inner">
 <div class="hero-copy"><span class="hero-kicker">Jobs + Interview + Career — All in One Platform</span><h2>Best Job & Interview Platform to Start <em>Your Career</em></h2>
 <p>Latest job openings, company-wise interview questions, Hindi & English answers, preparation tips and career guidance — all in one place.</p>
-<div class="hero-ctas"><button type="button" onclick="document.getElementById('jobs').scrollIntoView({behavior:'smooth'})">▣ Explore Jobs →</button><button type="button" class="outline-cta" onclick="document.getElementById('interview-library').scrollIntoView({behavior:'smooth'})">▶ Interview Questions</button></div>
+<div class="hero-ctas"><button type="button" onclick="document.getElementById('jobs').scrollIntoView({behavior:'smooth'})">▣ Explore Jobs →</button><button type="button" class="outline-cta" onclick="document.getElementById('interview-library').scrollIntoView({behavior:'smooth'})">▶ Interview Questions</button><button type="button" class="premium-hero-cta" onclick="document.getElementById('earn-with-us').scrollIntoView({behavior:'smooth'})">💎 Get Premium ₹149</button></div>
 <div class="hero-trust"><span>✓ Job Source Links</span><span>✦ Expert Answers</span><span>♟ Career Support</span></div></div>
 <div class="hero-3d-scene" aria-label="3D career illustration">
   <div class="float-card float-job"><span>💼</span><b>Job Updates</b></div>
