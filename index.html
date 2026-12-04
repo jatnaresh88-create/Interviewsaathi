@@ -809,7 +809,7 @@ img,svg,video,iframe{max-width:100%}
 
 <h2 class="section-title" id="ai-assistant">Interview Answer Practice</h2>
 <div class="card">
-<p>Practice your interview questions with InterviewSaathi.</p>
+<p>Practice your interview questions with InterviewSaathi. This tool currently gives guided, rule-based feedback — it is not a live AI evaluation.</p>
 
 <label>Your Job Position</label>
 <input id="position" placeholder="Example: Business Development Manager">
@@ -826,7 +826,7 @@ img,svg,video,iframe{max-width:100%}
 <label>Your Answer</label>
 <textarea id="answer" rows="4" placeholder="Write your interview answer here..."></textarea>
 
-<button class="ai" onclick="practice()">Check My Answer</button>
+<button class="ai" onclick="practice()">Get Practice Feedback</button>
 <div id="result"></div>
 </div>
 
@@ -1081,7 +1081,7 @@ result.innerHTML="<b>Practice Feedback</b><br><br>"+
 (answer.length>100?
 "Good attempt! Make your answer more specific and include real examples from your work experience.":
 "Try giving a more detailed answer with examples, achievements and measurable results.")+
-"<br><br><b>Note:</b> This is basic demo feedback. Real AI evaluation will be connected separately.";
+"<br><br><b>Note:</b> This is guided, length-based feedback — not an AI assessment. Live AI requires a secure server-side AI connection.";
 }
 </script>
 
@@ -1407,13 +1407,13 @@ document.addEventListener('DOMContentLoaded',function(){
  const heroInner=document.querySelector('.hero-inner');
  if(heroInner&&!heroInner.querySelector('.hero-ai-panel')){
   const panel=document.createElement('aside');panel.className='hero-ai-panel';panel.id='ai-assistant';
-  panel.innerHTML='<span class="live">● LIVE</span><div class="bot" aria-hidden="true">🤖</div><h3>AI Interview Assistant</h3><p>Get instant interview questions, model answers and real-time practice.</p><a href="interview-preparation.html">✦ Try AI Now →</a>';
+  panel.innerHTML='<span class="live">● GUIDED PRACTICE</span><div class="bot" aria-hidden="true">🤖</div><h3>Interview Practice Assistant</h3><p>Explore role-based questions and detailed model answers. Live AI-generated replies need a secure AI service connection, which is not enabled yet.</p><a href="interview-preparation.html">✦ Open Practice Library →</a>';
   heroInner.appendChild(panel);
  }
  const jobs=document.querySelector('.job-grid');
  if(jobs&&!document.querySelector('.premium-reference-bar')){
   const bar=document.createElement('section');bar.className='premium-reference-bar';
-  bar.innerHTML='<strong>👑 Go Premium</strong><span>Detailed answers · AI mock interviews · Resume builder · Career tools · Ad-free experience</span><a href="#premium">Upgrade to Premium →</a>';
+  bar.innerHTML='<strong>👑 Go Premium</strong><span>Detailed answers · Guided mock practice · Resume builder · Career tools · Ad-free experience</span><a href="#premium">Upgrade to Premium →</a>';
   jobs.insertAdjacentElement('afterend',bar);
  }
 });
