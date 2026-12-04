@@ -344,6 +344,23 @@ footer{background:#211d4d}
 .content-folder#jobs>.folder-content:first-of-type{margin-top:18px}
 .content-folder#jobs .job-grid{padding:0 18px 18px}
 
+
+/* Closed category folders for a clean desktop and mobile homepage */
+.content-folder,.job-category-folder,.interview-category-folder{display:block;border:1px solid #dce5f1;border-radius:16px;background:#fff;margin:16px 0;overflow:hidden;box-shadow:0 7px 22px #102b580a}
+.content-folder>summary,.job-category-folder>summary,.interview-category-folder>summary{list-style:none;cursor:pointer;padding:17px 20px;background:linear-gradient(100deg,#eef4ff,#fff4eb);color:#102b58;font-size:17px;font-weight:850}
+.content-folder>summary::-webkit-details-marker,.job-category-folder>summary::-webkit-details-marker,.interview-category-folder>summary::-webkit-details-marker{display:none}
+.content-folder>summary:after,.job-category-folder>summary:after,.interview-category-folder>summary:after{content:"＋";float:right;color:#ed6419;font-size:20px}
+.content-folder[open]>summary:after,.job-category-folder[open]>summary:after,.interview-category-folder[open]>summary:after{content:"−"}
+.content-folder>.folder-heading{display:none}
+.content-folder>.job-grid,.content-folder>.card,.content-folder>.interview-library-grid{margin:16px}
+.job-category-folder{margin:10px 16px}
+.job-category-folder>p,.job-category-folder>button{margin:12px 16px}
+.interview-category-folder{margin:10px 0;border:0;box-shadow:none;background:transparent}
+.interview-category-folder>summary{border:1px solid #dce5f1;border-radius:12px;background:#f5f7ff;padding:14px 16px;font-size:15px}
+.interview-category-folder[open]>.interview-category{margin:10px 0}
+.page-folder{max-width:1440px;margin:12px auto}
+.page-folder>section.hero,.page-folder>section.career-tools{margin:0;border-radius:0}
+
 </style>
 </head>
 <body>
@@ -1149,51 +1166,51 @@ if ("serviceWorker" in navigator) {
 
 <script src="./assets/jobs.js" defer></script>\n
 <script>
-/* Organise homepage sections into closed, folder-style categories */
 document.addEventListener('DOMContentLoaded',function(){
  const root=document.querySelector('.container');
- if(!root)return;
- const markers=[...root.children].filter(el=>el.matches('h2.section-title')||el.matches('section.career-tools'));
- markers.forEach((marker,index)=>{
-   const next=markers[index+1]||null;
-   const folder=document.createElement('details');
-   folder.className='content-folder';
-   let label='',anchor='';
-   if(marker.matches('h2.section-title')){
-     label=marker.textContent.trim();
-     anchor=marker.id||'';
-     if(anchor)folder.id=anchor;
-     const heading=marker;
-     heading.classList.add('folder-heading');
-     let node=marker.nextElementSibling;
-     folder.appendChild(heading);
-     while(node&&node!==next){
-       const following=node.nextElementSibling;
-       node.classList.add('folder-content');
-       folder.appendChild(node);
-       node=following;
-     }
-   }else{
-     label=marker.querySelector('h2')?.textContent.trim()||'Career Toolkit';
-     anchor=marker.id||'';
-     if(anchor)folder.id=anchor;
-     marker.removeAttribute('id');
-     marker.querySelector('h2')?.classList.add('folder-heading');
-     marker.classList.add('folder-content');
-     folder.appendChild(marker);
-   }
-   const summary=document.createElement('summary');
-   summary.textContent=label;
-   folder.insertBefore(summary,folder.firstChild);
-   root.insertBefore(folder,next);
+ if(root){
+  const markers=[...root.children].filter(el=>el.matches('h2.section-title'));
+  markers.forEach((marker,index)=>{
+   if(marker.parentElement.matches('details.content-folder'))return;
+   const next=markers[index+1]||null,folder=document.createElement('details');
+   folder.className='content-folder';if(marker.id)folder.id=marker.id;
+   const label=marker.textContent.trim();marker.classList.add('folder-heading');
+   let node=marker.nextElementSibling;folder.appendChild(marker);
+   while(node&&node!==next){const following=node.nextElementSibling;folder.appendChild(node);node=following;}
+   const summary=document.createElement('summary');summary.textContent=label;folder.insertBefore(summary,folder.firstChild);root.insertBefore(folder,next);
+  });
+  root.querySelectorAll('.job-grid>.card').forEach(card=>{
+   if(card.parentElement.matches('details.job-category-folder'))return;
+   const heading=card.querySelector('h3');if(!heading)return;
+   const folder=document.createElement('details');folder.className='job-category-folder';
+   const summary=document.createElement('summary');summary.textContent=heading.textContent.trim();heading.remove();
+   while(card.firstChild)folder.appendChild(card.firstChild);card.replaceWith(folder);folder.insertBefore(summary,folder.firstChild);
+  });
+ }
+ const hero=document.querySelector('section.hero');
+ if(hero&&!hero.parentElement.matches('details.page-folder')){
+  const folder=document.createElement('details');folder.className='content-folder page-folder';
+  const summary=document.createElement('summary');summary.textContent='🏠 Welcome & Career Dashboard';
+  hero.parentNode.insertBefore(folder,hero);folder.append(summary,hero);
+ }
+ const toolkit=document.querySelector('section.career-tools');
+ if(toolkit&&!toolkit.parentElement.matches('details.page-folder')){
+  const folder=document.createElement('details');folder.className='content-folder page-folder';
+  const summary=document.createElement('summary');summary.textContent='🚀 Career Toolkit & Practice Tools';
+  if(toolkit.id)folder.id=toolkit.id;toolkit.removeAttribute('id');toolkit.parentNode.insertBefore(folder,toolkit);folder.append(summary,toolkit);
+ }
+ document.querySelectorAll('.interview-library-grid>.interview-category').forEach(card=>{
+  if(card.parentElement.matches('details.interview-category-folder'))return;
+  const heading=card.querySelector('h3');if(!heading)return;
+  const folder=document.createElement('details');folder.className='interview-category-folder';
+  const summary=document.createElement('summary');summary.textContent=heading.textContent.trim();
+  card.parentNode.insertBefore(folder,card);folder.append(summary,card);
  });
- document.querySelectorAll('.site-nav a[href^="#"]').forEach(link=>{
-   link.addEventListener('click',function(){
-     const target=document.getElementById(this.getAttribute('href').slice(1));
-     const folder=target?.matches('details.content-folder')?target:target?.closest('details.content-folder');
-     if(folder)folder.open=true;
-   });
- });
+ document.querySelectorAll('details.content-folder,details.job-category-folder,details.interview-category-folder').forEach(folder=>folder.open=false);
+ document.querySelectorAll('.site-nav a[href^="#"]').forEach(link=>link.addEventListener('click',function(){
+  const target=document.getElementById(this.getAttribute('href').slice(1));
+  const folder=target?.matches('details')?target:target?.closest('details');if(folder)folder.open=true;
+ }));
 });
 </script>
 
