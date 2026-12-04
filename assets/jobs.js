@@ -153,5 +153,35 @@
   });
   renderPerformance();
 
+
+  // India exam results: searchable directory of official result portals.
+  const resultList = document.getElementById("examResultsList");
+  if (resultList) {
+    const resultPortals = [
+      {name:"UPSC",detail:"Civil Services, NDA, CDS और अन्य परीक्षाएँ",url:"https://upsc.gov.in/whats-new",tags:"upsc civil services nda cds"},
+      {name:"SSC",detail:"CGL, CHSL, MTS, GD और अन्य भर्ती परीक्षाएँ",url:"https://ssc.gov.in/",tags:"ssc cgl chsl mts gd"},
+      {name:"Railway Recruitment Boards (RRB)",detail:"NTPC, Group D, ALP और Railway भर्ती परिणाम",url:"https://www.rrbcdg.gov.in/",tags:"railway rrb ntpc group d alp"},
+      {name:"IBPS",detail:"Bank PO, Clerk, SO और RRB परीक्षा परिणाम",url:"https://www.ibps.in/",tags:"ibps bank po clerk so"},
+      {name:"SBI Careers",detail:"SBI PO, Clerk और अन्य भर्ती परिणाम",url:"https://sbi.co.in/web/careers",tags:"sbi bank po clerk"},
+      {name:"NTA Exam Results",detail:"JEE Main, NEET, CUET और अन्य NTA परीक्षाएँ",url:"https://exams.nta.ac.in/",tags:"nta jee neet cuet entrance"},
+      {name:"CBSE Results",detail:"Class 10 और Class 12 बोर्ड परिणाम",url:"https://results.cbse.nic.in/",tags:"cbse class 10 12 board"},
+      {name:"CISCE",detail:"ICSE और ISC बोर्ड परिणाम",url:"https://cisce.org/",tags:"cisce icse isc board"},
+      {name:"Haryana Board (BSEH)",detail:"HBSE Class 10 और 12 परिणाम",url:"https://bseh.org.in/",tags:"haryana hbse bseh class 10 12"},
+      {name:"HSSC",detail:"Haryana Staff Selection Commission भर्ती परिणाम",url:"https://hssc.gov.in/",tags:"hssc haryana recruitment"},
+      {name:"HPSC",detail:"Haryana Public Service Commission परीक्षा परिणाम",url:"https://hpsc.gov.in/",tags:"hpsc haryana civil service"},
+      {name:"India.gov.in",detail:"केंद्र और राज्य सरकार की आधिकारिक सेवाएँ",url:"https://www.india.gov.in/",tags:"state board government india"}
+    ];
+    const searchBox = document.getElementById("examResultSearch");
+    const count = document.getElementById("examResultCount");
+    const renderResults = () => {
+      const q = (searchBox?.value || "").trim().toLowerCase();
+      const matches = resultPortals.filter(item => (item.name+" "+item.detail+" "+item.tags).toLowerCase().includes(q));
+      resultList.innerHTML = matches.length ? matches.map(item => '<article class="job-item"><span class="job-tag">OFFICIAL PORTAL</span><h4>'+item.name+'</h4><p>'+item.detail+'</p><p><a href="'+item.url+'" target="_blank" rel="noopener noreferrer">Open official website ↗</a></p></article>').join("") : '<p>इस नाम से कोई पोर्टल नहीं मिला। परीक्षा का नाम बदलकर खोजें।</p>';
+      if (count) count.textContent = matches.length+" पोर्टल मिले";
+    };
+    searchBox?.addEventListener("input", renderResults);
+    renderResults();
+  }
+
   loadJobs();
 })();
