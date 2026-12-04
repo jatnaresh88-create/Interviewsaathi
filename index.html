@@ -441,6 +441,62 @@ img,svg,video,iframe{max-width:100%}
  .site-header .header-actions{justify-content:center;flex-wrap:wrap}
 }
 
+
+/* InterviewSaathi 3D premium homepage refresh */
+:root{--is-navy:#071b3d;--is-blue:#315bff;--is-purple:#743bff;--is-orange:#ff861d}
+.site-header{background:linear-gradient(110deg,#071b3d,#102b62 72%,#24145c);border:0;padding:13px 4%;box-shadow:0 8px 30px #06153630}
+.brand-name{color:#fff}.brand-name small{color:#d9e4ff}.brand-mark{background:linear-gradient(145deg,#ff8b21,#ff5b12);box-shadow:0 8px 22px #ff791c55}
+.site-nav{background:#0b2049;border:0;box-shadow:0 8px 22px #06153624}
+.site-nav a{color:#f3f6ff;border-radius:12px;padding:9px 14px}
+.site-nav a:hover{background:#ffffff1c;color:#ffb36d}
+.auth-entry{background:linear-gradient(110deg,#ff9a25,#ff650d);border:0;color:#fff;box-shadow:0 7px 18px #ff711d44}
+.header-share-btn{background:#ffffff12;border-color:#8e9fff;color:#fff}
+.hero{background:radial-gradient(ellipse at 76% 36%,#5435c8 0%,#1b3484 34%,#081b40 75%);padding:48px 4% 42px;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
+.hero:before{width:360px;height:360px;right:-110px;top:-170px;background:#6e40ff55}
+.hero:after{width:260px;height:260px;left:-150px;bottom:-180px;background:#0aa8e955}
+.hero-inner{position:relative;z-index:1;grid-template-columns:minmax(300px,.9fr) minmax(400px,1.1fr);gap:24px}
+.hero h2{font-size:clamp(36px,4.2vw,60px);text-shadow:0 5px 22px #0004}
+.hero h2 em{background:linear-gradient(90deg,#ffb044,#ff6b22);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-kicker{background:#ffffff16;border-color:#ffffff38;color:#ffd6b2}
+.hero-ctas button{background:linear-gradient(110deg,#ffad31,#ff650d);box-shadow:0 12px 28px #ff741d55}
+.hero-ctas .outline-cta{background:#ffffff12;border:1px solid #b7c4ff}
+.dashboard-preview{display:none!important}
+.hero-3d-scene{height:420px;min-width:0;position:relative;perspective:900px;isolation:isolate}
+.orbit{position:absolute;border:2px solid #8d9dff55;border-radius:50%;left:50%;top:47%;transform:translate(-50%,-50%) rotate(-18deg);width:390px;height:300px;box-shadow:0 0 35px #644cff33,inset 0 0 28px #654bff22}
+.orbit-two{width:320px;height:380px;transform:translate(-50%,-50%) rotate(62deg);border-color:#2dd7ff55}
+.hero-platform{position:absolute;bottom:13px;left:8%;width:84%;height:48px;border-radius:50%;background:linear-gradient(180deg,#eaf2ff,#839ee9 45%,#354b9e);box-shadow:0 24px 38px #020c2d88,0 0 40px #65baff55;transform:rotateX(62deg)}
+.hero-person{position:absolute;z-index:3;left:50%;top:26px;transform:translateX(-50%);width:220px;height:330px;filter:drop-shadow(0 18px 20px #020b3266)}
+.person-head{position:absolute;top:22px;left:67px;width:90px;height:104px;border-radius:46% 46% 48% 48%;background:linear-gradient(135deg,#ffd9b6,#d88b65);border:4px solid #6b382d;box-shadow:inset -8px -6px 0 #bd7258}
+.person-hair{position:absolute;z-index:2;top:10px;left:61px;width:104px;height:52px;border-radius:70% 55% 28% 28%;background:linear-gradient(145deg,#211a35,#58406a 65%,#17172c);transform:rotate(-5deg)}
+.person-eyes{position:absolute;top:43px;left:22px;font-size:12px;color:#25213a;letter-spacing:4px}
+.person-smile{position:absolute;top:63px;left:36px;color:#7b2834;font-size:28px;font-weight:900}
+.person-neck{position:absolute;top:113px;left:99px;width:30px;height:36px;background:#d9906d}
+.person-body{position:absolute;top:135px;left:22px;width:180px;height:170px;border-radius:58px 58px 16px 16px;background:linear-gradient(110deg,#2738a4,#6041c9 55%,#172c79);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);box-shadow:inset -16px 0 0 #17266c}
+.person-shirt{position:absolute;top:0;left:66px;width:50px;height:130px;background:linear-gradient(90deg,#fff,#dce7ff);clip-path:polygon(0 0,100% 0,72% 100%,28% 100%)}
+.person-tie{position:absolute;top:5px;left:87px;width:15px;height:80px;background:linear-gradient(90deg,#ff9a30,#ff5d19);clip-path:polygon(30% 0,70% 0,100% 18%,60% 100%,0 18%)}
+.hero-laptop{position:absolute;z-index:5;left:50%;bottom:40px;transform:translateX(-50%) rotateX(7deg);width:240px;height:120px;border-radius:14px 14px 8px 8px;background:linear-gradient(145deg,#aab9ff,#4656b5 60%,#202d76);border:4px solid #d6e1ff;box-shadow:0 18px 25px #050d3766;display:grid;place-items:center;color:#fff}
+.hero-laptop:after{content:"";position:absolute;width:275px;height:13px;bottom:-17px;left:-21px;border-radius:3px 3px 12px 12px;background:linear-gradient(#e9efff,#8296d8);box-shadow:0 8px 15px #07153666}
+.hero-laptop b{font-size:38px;letter-spacing:-3px}.hero-laptop span{position:absolute;top:14px;left:16px;color:#c8d6ff}
+.float-card{position:absolute;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:138px;height:108px;border:1px solid #ffffff80;border-radius:20px;color:white;background:linear-gradient(145deg,#ffffff38,#ffffff0d);box-shadow:0 16px 28px #020b3c66,inset 0 1px 0 #ffffff99;backdrop-filter:blur(10px);transform:rotateY(-13deg) rotateX(5deg)}
+.float-card span{font-size:34px;filter:drop-shadow(0 5px 5px #0004)}.float-card b{font-size:14px;text-align:center;text-shadow:0 2px 5px #0005}
+.float-job{left:3%;top:38px;background:linear-gradient(145deg,#7359ffcc,#3826a9cc);transform:rotate(-8deg)}
+.float-interview{left:0;bottom:82px;background:linear-gradient(145deg,#159deacc,#1747b9dd);transform:rotate(7deg)}
+.float-career{right:1%;top:35px;background:linear-gradient(145deg,#13bca9dd,#087e9add);transform:rotate(8deg)}
+.float-skill{right:0;bottom:78px;background:linear-gradient(145deg,#ec62b5dd,#a52c92dd);transform:rotate(-7deg)}
+.hero-spark{position:absolute;color:#ffcf58;font-size:38px;text-shadow:0 0 18px #ffc34e}.spark-one{top:12px;right:28%}.spark-two{bottom:100px;left:28%;color:#65eaff}
+.container{max-width:1440px}
+.section-title{color:#111f52}
+.job-grid .card,.interview-category{border-radius:20px;box-shadow:0 12px 28px #273b8020,0 3px 7px #263b8010;transition:transform .25s,box-shadow .25s}
+.job-grid .card:hover,.interview-category:hover{transform:translateY(-7px);box-shadow:0 20px 35px #273b8030}
+.job-grid .card:nth-child(5n+1){background:linear-gradient(145deg,#fff,#f1edff)}
+.job-grid .card:nth-child(5n+2){background:linear-gradient(145deg,#fff,#e9fbff)}
+.job-grid .card:nth-child(5n+3){background:linear-gradient(145deg,#fff,#fff3e9)}
+.job-grid .card:nth-child(5n+4){background:linear-gradient(145deg,#fff,#fff0f7)}
+.job-grid .card:nth-child(5n){background:linear-gradient(145deg,#fff,#edf4ff)}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:8px}.hero-copy{text-align:center}.hero-copy>p{margin-left:auto;margin-right:auto}.hero-ctas,.hero-trust{justify-content:center}.hero-3d-scene{height:390px;max-width:650px;width:100%;margin:auto}}
+@media(max-width:560px){.hero{padding:34px 16px 24px}.hero h2{font-size:36px}.hero-3d-scene{height:330px;transform:scale(.94);transform-origin:top center;margin-bottom:-12px}.hero-person{transform:translateX(-50%) scale(.83);transform-origin:top center}.float-card{width:108px;height:88px;border-radius:15px}.float-card span{font-size:27px}.float-card b{font-size:11px}.orbit{width:290px;height:230px}.orbit-two{width:250px;height:290px}.hero-laptop{width:200px;height:98px}.hero-platform{bottom:10px}}
+
 </style>
 </head>
 <body>
@@ -456,7 +512,17 @@ img,svg,video,iframe{max-width:100%}
 <p>Latest job openings, company-wise interview questions, Hindi & English answers, preparation tips and career guidance — all in one place.</p>
 <div class="hero-ctas"><button type="button" onclick="document.getElementById('jobs').scrollIntoView({behavior:'smooth'})">▣ Explore Jobs →</button><button type="button" class="outline-cta" onclick="document.getElementById('interview-library').scrollIntoView({behavior:'smooth'})">▶ Interview Questions</button></div>
 <div class="hero-trust"><span>✓ Verified Job Updates</span><span>✦ Expert Answers</span><span>♟ Career Support</span></div></div>
-<div class="dashboard-preview" aria-label="InterviewSaathi dashboard preview"><aside class="dash-side"><div class="dash-logo"><b>IS</b><strong>InterviewSaathi</strong></div><span class="active">⌂ &nbsp; Dashboard</span><span>▤ &nbsp; My Plan</span><span>♡ &nbsp; Saved Jobs</span><span>▣ &nbsp; My Interviews</span><span>⇩ &nbsp; Downloads</span><span>⚙ &nbsp; Settings</span></aside>
+<div class="hero-3d-scene" aria-label="3D career illustration">
+  <div class="float-card float-job"><span>💼</span><b>Job Updates</b></div>
+  <div class="float-card float-interview"><span>🎙️</span><b>Interview Questions</b></div>
+  <div class="float-card float-career"><span>📈</span><b>Career Growth</b></div>
+  <div class="float-card float-skill"><span>🎓</span><b>Skills & Practice</b></div>
+  <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+  <div class="hero-person"><div class="person-hair"></div><div class="person-head"><span class="person-eyes">●　●</span><span class="person-smile">⌣</span></div><div class="person-neck"></div><div class="person-body"><span class="person-shirt"></span><span class="person-tie"></span></div></div>
+  <div class="hero-laptop"><span>✦</span><b>IS</b></div>
+  <div class="hero-platform"></div>
+  <div class="hero-spark spark-one">✦</div><div class="hero-spark spark-two">✧</div>
+</div><div class="dashboard-preview" aria-label="InterviewSaathi dashboard preview"><aside class="dash-side"><div class="dash-logo"><b>IS</b><strong>InterviewSaathi</strong></div><span class="active">⌂ &nbsp; Dashboard</span><span>▤ &nbsp; My Plan</span><span>♡ &nbsp; Saved Jobs</span><span>▣ &nbsp; My Interviews</span><span>⇩ &nbsp; Downloads</span><span>⚙ &nbsp; Settings</span></aside>
 <div class="dash-main"><div class="dash-top"><b>InterviewSaathi Dashboard</b><span>♧　●</span></div><h3>Hello, Candidate 👋</h3><p>Ready to boost your career?</p><div class="dash-search">Search jobs, interview topics, companies... <b>⌕</b></div>
 <div class="dash-stats"><div><b>2,450+</b><small>Job Openings</small></div><div><b>500+</b><small>Interview Q&A</small></div><div><b>100+</b><small>Companies</small></div><div><b>50+</b><small>Career Guides</small></div></div>
 <div class="dash-bottom"><div class="dash-progress"><b>Your Preparation</b><div class="progress-ring">75%<small>Ready</small></div><small>✓ Interview Questions<br>✓ Practice Test<br>○ Resume Guide</small></div><div class="dash-chart"><b>Weekly Activity</b><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Mon　Tue　Wed　Thu　Fri　Sat　Sun</small></div></div></div></div></div>
