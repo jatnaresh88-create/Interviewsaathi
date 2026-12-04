@@ -412,6 +412,24 @@ img,svg,video,iframe{max-width:100%}
  .owner-card{grid-template-columns:1fr}
 }
 
+
+/* Collapsible category folders with consistent spacing */
+.content-folder,.job-category-folder,.interview-category-folder{display:block;min-width:0;border:1px solid #e1e6f0;border-radius:16px;background:#fff;margin:18px 0;overflow:hidden;box-shadow:0 6px 20px #172b4d0b}
+.content-folder>summary,.job-category-folder>summary,.interview-category-folder>summary{display:block;list-style:none;cursor:pointer;padding:16px 20px;background:linear-gradient(100deg,#f0efff,#fff5ef);color:#29245f;font-size:16px;font-weight:800}
+.content-folder>summary::-webkit-details-marker,.job-category-folder>summary::-webkit-details-marker,.interview-category-folder>summary::-webkit-details-marker{display:none}
+.content-folder>summary:after,.job-category-folder>summary:after,.interview-category-folder>summary:after{content:"＋";float:right;color:#f07855;font-size:20px}
+.content-folder[open]>summary:after,.job-category-folder[open]>summary:after,.interview-category-folder[open]>summary:after{content:"−"}
+.content-folder>.folder-heading{display:none}
+.content-folder>.job-grid,.content-folder>.card,.content-folder>.interview-library-grid,.content-folder>section{margin:16px}
+.job-grid>.job-category-folder{margin:0}
+.job-category-folder>.card-content{padding:0 16px 16px}
+.job-category-folder>p,.job-category-folder>button{margin:12px 16px}
+.interview-library-grid>.interview-category-folder{margin:0}
+.interview-category-folder>.interview-category{margin:0;border:0;box-shadow:none;border-radius:0}
+.interview-category-folder .qa-layout{display:grid;grid-template-columns:1fr;gap:9px}
+@media(min-width:1000px){.job-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.interview-library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.job-grid,.interview-library-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -1032,6 +1050,57 @@ if ("serviceWorker" in navigator) {
 <script src="./assets/js/jobs.js" defer></script>
 
 
+
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ const root=document.querySelector('.container');
+ if(root){
+  const headings=[...root.children].filter(el=>el.matches('h2.section-title'));
+  headings.forEach((heading,index)=>{
+   if(heading.parentElement.matches('details.content-folder'))return;
+   const next=headings[index+1]||null;
+   const folder=document.createElement('details');folder.className='content-folder';if(heading.id)folder.id=heading.id;
+   const summary=document.createElement('summary');summary.textContent=heading.textContent.trim();
+   heading.classList.add('folder-heading');
+   let node=heading.nextElementSibling;folder.appendChild(summary);folder.appendChild(heading);
+   while(node&&node!==next){const following=node.nextElementSibling;folder.appendChild(node);node=following;}
+   root.insertBefore(folder,next);
+  });
+  root.querySelectorAll('.job-grid>.card').forEach(card=>{
+   if(card.parentElement.matches('details.job-category-folder'))return;
+   const heading=card.querySelector('h3');if(!heading)return;
+   const folder=document.createElement('details');folder.className='job-category-folder';
+   const summary=document.createElement('summary');summary.textContent=heading.textContent.trim();heading.remove();
+   folder.appendChild(summary);
+   const content=document.createElement('div');content.className='card-content';
+   while(card.firstChild)content.appendChild(card.firstChild);
+   folder.appendChild(content);card.replaceWith(folder);
+  });
+  root.querySelectorAll('.interview-library-grid>.interview-category').forEach(card=>{
+   if(card.parentElement.matches('details.interview-category-folder'))return;
+   const heading=card.querySelector('h3');if(!heading)return;
+   const folder=document.createElement('details');folder.className='interview-category-folder';
+   const summary=document.createElement('summary');summary.textContent=heading.textContent.trim();heading.remove();
+   card.parentNode.insertBefore(folder,card);folder.appendChild(summary);folder.appendChild(card);
+  });
+ }
+ const wrapSection=(selector,label,id)=>{
+  const section=document.querySelector(selector);
+  if(!section||section.parentElement.matches('details.page-folder'))return;
+  const folder=document.createElement('details');folder.className='content-folder page-folder';if(id)folder.id=id;
+  const summary=document.createElement('summary');summary.textContent=label;
+  section.parentNode.insertBefore(folder,section);folder.append(summary,section);
+ };
+ wrapSection('section.hero','🏠 Home & Career Dashboard','top');
+ wrapSection('section.career-tools','🚀 Career Toolkit & Practice Tools','career-tools');
+ document.querySelectorAll('details.content-folder,details.job-category-folder,details.interview-category-folder').forEach(folder=>folder.open=false);
+ document.querySelectorAll('.site-nav a[href^="#"]').forEach(link=>link.addEventListener('click',function(){
+  const target=document.getElementById(this.getAttribute('href').slice(1));
+  const folder=target?.matches('details')?target:target?.closest('details');if(folder)folder.open=true;
+ }));
+});
+</script>
 
 </body>
 </html>
