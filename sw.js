@@ -1,4 +1,4 @@
-const CACHE_NAME = "udaancareersaathi-shell-v8";
+const CACHE_NAME = "interviewsaathi-shell-v9";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -7,6 +7,8 @@ const APP_SHELL = [
   "./jobs.json",
   "./news.json",
   "./assets/jobs.js",
+  "./assets/js/tools.js",
+  "./assets/js/jobs.js",
   "./assets/news.js",
   "./assets/interviewsaathi-logo.svg",
   "./assets/app-icon.svg"
@@ -26,12 +28,15 @@ self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
   event.respondWith(
-    caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
-      if (response.ok) {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
-      }
-      return response;
-    }).catch(() => caches.match("./index.html")))
+    caches.match(event.request).then(cached => {
+      if (cached) return cached;
+      return fetch(event.request).then(response => {
+        if (response.ok && response.type === "basic") {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+        }
+        return response;
+      });
+    })
   );
 });
