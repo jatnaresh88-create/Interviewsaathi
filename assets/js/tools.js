@@ -27,143 +27,21 @@
   if(!name||!role){alert('कृपया नाम और Job Role भरें।');return}
   const fields=[['Professional Summary',$('cv-summary').value],['Education',$('cv-education').value],['Work Experience',$('cv-experience').value],['Skills',$('cv-skills').value]];
   const body=fields.filter(x=>x[1].trim()).map(x=>'<h2>'+safe(x[0])+'</h2><p>'+safe(x[1]).replace(/\n/g,'<br>')+'</p>').join('');
-  const doc='<!doctype html><html><head><meta charset="utf-8"><title>Resume - '+safe(name)+'</title><style>body{font:14px Arial,sans-serif;color:#17233d;max-width:800px;margin:35px auto;padding:20px;line-height:1.6}h1{color:#26346f}h2{font-size:17px;border-bottom:1px solid #ccd5e2;padding-bottom:5px;color:#26346f}@media print{body{margin:12mm}}
-/* Folder-wise content navigation: all folders stay closed until selected */
-.content-folder{margin:18px 0 22px;border:1px solid #dedff4;border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 8px 24px #35427b0d}
-.content-folder>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:19px 21px;background:linear-gradient(110deg,#f4f1ff,#eef7ff);color:#30377f;font-size:18px;font-weight:800}
-.content-folder>summary::-webkit-details-marker{display:none}
-.content-folder>summary:before{content:"📁";font-size:25px}
-.content-folder[open]>summary:before{content:"📂"}
-.content-folder>summary:after{content:"＋";margin-left:auto;font-size:23px;color:#5545b5}
-.content-folder[open]>summary:after{content:"−"}
-.content-folder>.folder-content{padding:8px 20px 20px}
-.content-folder .folder-heading{display:none}
-.content-folder .section-title{margin:8px 0 14px}
-.content-folder .interview-category:first-child{margin-top:10px}
-@media(max-width:600px){.content-folder>summary{padding:16px;font-size:16px}.content-folder>.folder-content{padding:6px 12px 14px}}
+  const doc=`<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resume - ${safe(name)}</title>
+<style>
+*{box-sizing:border-box}body{font:14px Arial,sans-serif;color:#17233d;max-width:800px;margin:35px auto;padding:24px;line-height:1.6}
+h1{color:#26346f;margin-bottom:4px}h2{font-size:17px;border-bottom:1px solid #ccd5e2;padding-bottom:5px;color:#26346f;margin-top:22px}
+p{white-space:normal;overflow-wrap:anywhere}.contact{color:#52617b}.print{position:fixed;right:20px;top:20px}
+@media print{body{margin:12mm;padding:0}.print{display:none}}
+</style></head><body>
+<button class="print" onclick="window.print()">Print / Save PDF</button>
+<h1>${safe(name)}</h1>
+<p class="contact">${safe($('cv-phone').value)} | ${safe($('cv-email').value)} | ${safe($('cv-city').value)}</p>
+<h2>Applying For</h2><p>${safe(role)}</p>${body}
+</body></html>`;
 
-
-/* InterviewSaathi refreshed desktop-first visual identity — Dec 2026 */
-:root{--navy:#20234f;--blue:#6256d9;--orange:#f06b55;--ink:#202544;--muted:#68708a;--line:#e6e7f2;--bg:#f7f7fc}
-body{background:#f7f7fc;color:#202544}
-.site-header{background:#fff;border-bottom:1px solid #e8e8f2;padding:16px 4%;box-shadow:0 4px 18px #25245408}
-.brand-mark{background:linear-gradient(145deg,#29265f,#7165e8);border-radius:15px}
-.brand-name{color:#24234f}
-.brand-name>span{color:#f06b55}
-.site-nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e9e8f2;box-shadow:0 5px 18px #2624540a}
-.site-nav a{color:#34336c}
-.site-nav a:hover{background:#f1efff;color:#5b50c9}
-.hero{background:radial-gradient(circle at 82% 15%,#5149a6 0,#302e70 38%,#20234f 78%);padding:58px 4% 46px}
-.hero-kicker{background:#ffffff18;border-color:#ffffff38;color:#ffd8cc}
-.hero h2 em{color:#ff9a7d}
-.hero p{color:#e0e2f4}
-.hero-ctas button{background:linear-gradient(100deg,#f0785e,#e95b63);box-shadow:0 9px 22px #e95b6338}
-.hero-ctas .outline-cta{background:#ffffff12;border-color:#ffffff70}
-.dashboard-preview{border-color:#dcdaf7;box-shadow:0 25px 60px #10102d66}
-.dash-side{background:#29265f}
-.section-title{color:#29265f}
-.card,.interview-category{border-color:#e7e6f2;box-shadow:0 8px 26px #28265c0a;border-radius:17px}
-.card h3,.interview-category h3{color:#35316f}
-.interview-category{border-left-color:#7165e8}
-.interview-category details{background:#fbfaff;border-color:#e9e7f4}
-.interview-category details[open]{background:#f3f1ff;border-color:#d8d3ff}
-.category-jump a{background:#f0efff;color:#4e45a8;border-color:#e1defd}
-button,.jobs-btn{background:linear-gradient(100deg,#5b50c9,#796de8);box-shadow:0 5px 14px #5b50c91c}
-.trial{background:linear-gradient(100deg,#f5a04b,#ed6b57)}
-.ai{background:linear-gradient(100deg,#302e70,#6256d9)}
-.auth-entry{background:#f06b55;border-color:#f06b55;color:white}
-.performance-wrap{background:linear-gradient(135deg,#f1efff,#f1f8ff);border-color:#e2defa}
-.performance-stat strong{color:#5148ae}
-.readiness-progress>span{background:linear-gradient(90deg,#6256d9,#f0785e)}
-footer{background:linear-gradient(110deg,#20234f,#353178);color:#fff}
-.content-folder{border:1px solid #e6e5f1;background:#fff;border-radius:16px;padding:0 18px;margin:14px 0;box-shadow:0 5px 18px #29265f08}
-.content-folder>summary{list-style:none;cursor:pointer;padding:17px 38px 17px 4px;font-weight:800;color:#302d69;position:relative}
-.content-folder>summary::-webkit-details-marker{display:none}
-.content-folder>summary:after{content:"＋";position:absolute;right:5px;top:13px;color:#665bd0;font-size:23px}
-.content-folder[open]>summary:after{content:"−"}
-.content-folder[open]>summary{border-bottom:1px solid #eeedf5;margin-bottom:16px}
-.content-folder .folder-content{margin-bottom:18px}
-@media(min-width:1000px){.hero{padding-top:68px;padding-bottom:58px}.container{max-width:1440px;padding:30px 4%}.job-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.interview-category .qa-layout{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.hero{padding:38px 18px 30px}.content-folder{padding:0 13px}.site-nav{position:static}}
-
-</style></head><body><h1>'+safe(name)+'</h1><p>'+safe($('cv-phone').value)+' | '+safe($('cv-email').value)+' | '+safe($('cv-city').value)+'</p><h2>Applying For</h2><p>'+safe(role)+'</p>'+body+'<script>window.onload=()=>window.print()<\/script>
-<script type="module">
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-/* Add your Supabase Project URL and anon/public key here after project setup.
-   Do NOT put a service_role or secret key in this public website file. */
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_PUBLIC_KEY";
-const authBackdrop = document.getElementById("authBackdrop");
-const authMessage = document.getElementById("authMessage");
-const authIdentity = document.getElementById("authIdentity");
-const authOtp = document.getElementById("authOtp");
-const authSendOtp = document.getElementById("authSendOtp");
-const authVerifyOtp = document.getElementById("authVerifyOtp");
-const authInputLabel = document.getElementById("authInputLabel");
-let authMethod = "phone";
-let supabase = null;
-let otpSent = false;
-if (SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_")) {
-  supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-}
-document.getElementById("authOpen")?.addEventListener("click",()=>{authBackdrop.classList.add("show");});
-document.getElementById("authClose")?.addEventListener("click",()=>authBackdrop.classList.remove("show"));
-authBackdrop?.addEventListener("click",e=>{if(e.target===authBackdrop)authBackdrop.classList.remove("show")});
-document.querySelectorAll("[data-auth-method]").forEach(btn=>btn.addEventListener("click",()=>{
- authMethod=btn.dataset.authMethod;otpSent=false;
- document.querySelectorAll("[data-auth-method]").forEach(b=>b.classList.toggle("active",b===btn));
- authInputLabel.textContent=authMethod==="phone"?"Mobile number with country code":"Gmail address";
- authIdentity.type=authMethod==="phone"?"tel":"email";
- authIdentity.autocomplete=authMethod==="phone"?"tel":"email";
- authIdentity.placeholder=authMethod==="phone"?"+91 9876543210":"you@gmail.com";
- authIdentity.value="";authOtp.value="";authOtp.hidden=true;
- document.getElementById("authOtpLabel").hidden=true;authVerifyOtp.hidden=true;authSendOtp.hidden=false;
- authMessage.textContent=authMethod==="phone"?"Enter your mobile number with +91.":"Enter your Gmail address.";
-}));
-authSendOtp.addEventListener("click",async()=>{
- const identity=authIdentity.value.trim();
- if(!identity){authMessage.textContent="Please enter your "+(authMethod==="phone"?"mobile number.":"email address.");return;}
- if(!supabase){authMessage.textContent="OTP setup pending: Supabase project URL and public anon key are not configured yet.";return;}
- try{
-  authSendOtp.disabled=true;authMessage.textContent="Sending OTP...";
-  const result=authMethod==="phone"
-   ? await supabase.auth.signInWithOtp({phone:identity})
-   : await supabase.auth.signInWithOtp({email:identity,options:{shouldCreateUser:true}});
-  if(result.error)throw result.error;
-  otpSent=true;authOtp.hidden=false;document.getElementById("authOtpLabel").hidden=false;
-  authVerifyOtp.hidden=false;authSendOtp.hidden=true;authMessage.textContent="OTP sent. Please check your "+(authMethod==="phone"?"SMS inbox.":"email inbox.");
- }catch(err){authMessage.textContent=err.message||"OTP send nahi ho paya. Details check karein.";}
- finally{authSendOtp.disabled=false;}
-});
-authVerifyOtp.addEventListener("click",async()=>{
- const token=authOtp.value.trim(),identity=authIdentity.value.trim();
- if(!otpSent||token.length!==6){authMessage.textContent="Please enter the 6-digit OTP.";return;}
- try{
-  authVerifyOtp.disabled=true;authMessage.textContent="Verifying OTP...";
-  const result=authMethod==="phone"
-   ? await supabase.auth.verifyOtp({phone:identity,token,type:"sms"})
-   : await supabase.auth.verifyOtp({email:identity,token,type:"email"});
-  if(result.error)throw result.error;
-  authMessage.textContent="Login successful! Welcome to InterviewSaathi.";
-  document.getElementById("authTitle").textContent="You’re signed in!";
-  authVerifyOtp.hidden=true;authOtp.hidden=true;document.getElementById("authOtpLabel").hidden=true;
-  authSendOtp.hidden=true;
- }catch(err){authMessage.textContent=err.message||"OTP verify nahi hua. Dobara try karein.";}
- finally{authVerifyOtp.disabled=false;}
-});
-if(supabase){
- supabase.auth.getSession().then(({data})=>{
-  const user=data.session?.user;
-  if(user){const btn=document.getElementById("authOpen");if(btn)btn.textContent="✓ My Account";}
- });
- supabase.auth.onAuthStateChange((_event,session)=>{
-  const btn=document.getElementById("authOpen");
-  if(btn)btn.textContent=session?.user?"✓ My Account":"Sign Up / Login";
- });
-}
-<\/script>
-
-</body></html>';
   const w=window.open('','_blank');if(!w){alert('Resume खोलने के लिए browser में pop-ups allow करें।');return}w.document.open();w.document.write(doc);w.document.close();
   $('cv-output').textContent='Resume preview खुल गया है। Print window में Save as PDF चुनें।';$('cv-output').style.display='block';
  });
