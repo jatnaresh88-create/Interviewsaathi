@@ -290,7 +290,14 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
   <div id="governmentJobsList" class="job-list" aria-live="polite">
     <p>सरकारी नौकरी अपडेट लोड हो रहे हैं…</p>
   </div>
-  <p class="jobs-email-note"><strong>📧 Email Alerts:</strong> Email subscription का backend और verified sender अभी configure करना बाकी है। इसे जोड़ने के बाद उम्मीदवार नई भर्ती के email alerts subscribe कर सकेंगे।</p>
+  <div class="jobs-email-note">
+    <strong>📧 Get job alerts by email</strong>
+    <form id="jobAlertSubscribeForm" class="jobs-tools">
+      <input id="jobAlertEmail" type="email" placeholder="Enter your email address" required style="flex:1;min-width:190px;padding:11px;border:1px solid #ccd5e5;border-radius:8px">
+      <button class="jobs-btn" type="submit">Subscribe</button>
+    </form>
+    <span id="jobAlertSubscribeStatus" role="status">Email alerts start after the secure Vercel API and email sender are configured.</span>
+  </div>
 </div>
 <div class="card">
   <h3>Official Government Recruitment Portals</h3>
