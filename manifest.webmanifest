@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "InterviewSaathi - Career & Interview Preparation",
+  "short_name": "InterviewSaathi",
+  "description": "Hindi and English interview preparation, job categories and career learning.",
+  "lang": "en-IN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f7ff",
+  "theme_color": "#26346f",
+  "categories": ["education", "business"],
+  "icons": [
+    {
+      "src": "assets/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
