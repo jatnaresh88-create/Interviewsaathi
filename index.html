@@ -770,6 +770,50 @@ button{background:var(--blue);border-radius:10px}button:hover{filter:brightness(
 .content-folder .interview-category:first-child{margin-top:10px}
 @media(max-width:600px){.content-folder>summary{padding:16px;font-size:16px}.content-folder>.folder-content{padding:6px 12px 14px}}
 
+
+/* InterviewSaathi refreshed desktop-first visual identity — Dec 2026 */
+:root{--navy:#20234f;--blue:#6256d9;--orange:#f06b55;--ink:#202544;--muted:#68708a;--line:#e6e7f2;--bg:#f7f7fc}
+body{background:#f7f7fc;color:#202544}
+.site-header{background:#fff;border-bottom:1px solid #e8e8f2;padding:16px 4%;box-shadow:0 4px 18px #25245408}
+.brand-mark{background:linear-gradient(145deg,#29265f,#7165e8);border-radius:15px}
+.brand-name{color:#24234f}
+.brand-name>span{color:#f06b55}
+.site-nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e9e8f2;box-shadow:0 5px 18px #2624540a}
+.site-nav a{color:#34336c}
+.site-nav a:hover{background:#f1efff;color:#5b50c9}
+.hero{background:radial-gradient(circle at 82% 15%,#5149a6 0,#302e70 38%,#20234f 78%);padding:58px 4% 46px}
+.hero-kicker{background:#ffffff18;border-color:#ffffff38;color:#ffd8cc}
+.hero h2 em{color:#ff9a7d}
+.hero p{color:#e0e2f4}
+.hero-ctas button{background:linear-gradient(100deg,#f0785e,#e95b63);box-shadow:0 9px 22px #e95b6338}
+.hero-ctas .outline-cta{background:#ffffff12;border-color:#ffffff70}
+.dashboard-preview{border-color:#dcdaf7;box-shadow:0 25px 60px #10102d66}
+.dash-side{background:#29265f}
+.section-title{color:#29265f}
+.card,.interview-category{border-color:#e7e6f2;box-shadow:0 8px 26px #28265c0a;border-radius:17px}
+.card h3,.interview-category h3{color:#35316f}
+.interview-category{border-left-color:#7165e8}
+.interview-category details{background:#fbfaff;border-color:#e9e7f4}
+.interview-category details[open]{background:#f3f1ff;border-color:#d8d3ff}
+.category-jump a{background:#f0efff;color:#4e45a8;border-color:#e1defd}
+button,.jobs-btn{background:linear-gradient(100deg,#5b50c9,#796de8);box-shadow:0 5px 14px #5b50c91c}
+.trial{background:linear-gradient(100deg,#f5a04b,#ed6b57)}
+.ai{background:linear-gradient(100deg,#302e70,#6256d9)}
+.auth-entry{background:#f06b55;border-color:#f06b55;color:white}
+.performance-wrap{background:linear-gradient(135deg,#f1efff,#f1f8ff);border-color:#e2defa}
+.performance-stat strong{color:#5148ae}
+.readiness-progress>span{background:linear-gradient(90deg,#6256d9,#f0785e)}
+footer{background:linear-gradient(110deg,#20234f,#353178);color:#fff}
+.content-folder{border:1px solid #e6e5f1;background:#fff;border-radius:16px;padding:0 18px;margin:14px 0;box-shadow:0 5px 18px #29265f08}
+.content-folder>summary{list-style:none;cursor:pointer;padding:17px 38px 17px 4px;font-weight:800;color:#302d69;position:relative}
+.content-folder>summary::-webkit-details-marker{display:none}
+.content-folder>summary:after{content:"＋";position:absolute;right:5px;top:13px;color:#665bd0;font-size:23px}
+.content-folder[open]>summary:after{content:"−"}
+.content-folder[open]>summary{border-bottom:1px solid #eeedf5;margin-bottom:16px}
+.content-folder .folder-content{margin-bottom:18px}
+@media(min-width:1000px){.hero{padding-top:68px;padding-bottom:58px}.container{max-width:1440px;padding:30px 4%}.job-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.interview-category .qa-layout{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.hero{padding:38px 18px 30px}.content-folder{padding:0 13px}.site-nav{position:static}}
+
 </style></head><body><h1>'+safe(name)+'</h1><p>'+safe($('cv-phone').value)+' | '+safe($('cv-email').value)+' | '+safe($('cv-city').value)+'</p><h2>Applying For</h2><p>'+safe(role)+'</p>'+body+'<script>window.onload=()=>window.print()<\/script>
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
