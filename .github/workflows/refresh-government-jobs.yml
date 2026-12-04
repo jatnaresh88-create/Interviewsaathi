@@ -1,0 +1,32 @@
+name: Refresh InterviewSaathi Government Jobs
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+  push:
+    paths:
+      - "scripts/fetch_jobs.py"
+      - ".github/workflows/refresh-government-jobs.yml"
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Fetch public RSS headlines
+        run: python scripts/fetch_jobs.py
+      - name: Publish updated feed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add jobs.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh government job headlines"
+            git push
+          else
+            echo "No feed changes."
+          fi
