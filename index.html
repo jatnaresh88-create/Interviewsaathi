@@ -714,7 +714,22 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
   if(!name||!role){alert('कृपया नाम और Job Role भरें।');return}
   const fields=[['Professional Summary',$('cv-summary').value],['Education',$('cv-education').value],['Work Experience',$('cv-experience').value],['Skills',$('cv-skills').value]];
   const body=fields.filter(x=>x[1].trim()).map(x=>'<h2>'+safe(x[0])+'</h2><p>'+safe(x[1]).replace(/\n/g,'<br>')+'</p>').join('');
-  const doc='<!doctype html><html><head><meta charset="utf-8"><title>Resume - '+safe(name)+'</title><style>body{font:14px Arial,sans-serif;color:#17233d;max-width:800px;margin:35px auto;padding:20px;line-height:1.6}h1{color:#26346f}h2{font-size:17px;border-bottom:1px solid #ccd5e2;padding-bottom:5px;color:#26346f}@media print{body{margin:12mm}}</style></head><body><h1>'+safe(name)+'</h1><p>'+safe($('cv-phone').value)+' | '+safe($('cv-email').value)+' | '+safe($('cv-city').value)+'</p><h2>Applying For</h2><p>'+safe(role)+'</p>'+body+'<script>window.onload=()=>window.print()<\/script></body></html>';
+  const doc='<!doctype html><html><head><meta charset="utf-8"><title>Resume - '+safe(name)+'</title><style>body{font:14px Arial,sans-serif;color:#17233d;max-width:800px;margin:35px auto;padding:20px;line-height:1.6}h1{color:#26346f}h2{font-size:17px;border-bottom:1px solid #ccd5e2;padding-bottom:5px;color:#26346f}@media print{body{margin:12mm}}
+/* Folder-wise content navigation: all folders stay closed until selected */
+.content-folder{margin:18px 0 22px;border:1px solid #dedff4;border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 8px 24px #35427b0d}
+.content-folder>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:19px 21px;background:linear-gradient(110deg,#f4f1ff,#eef7ff);color:#30377f;font-size:18px;font-weight:800}
+.content-folder>summary::-webkit-details-marker{display:none}
+.content-folder>summary:before{content:"📁";font-size:25px}
+.content-folder[open]>summary:before{content:"📂"}
+.content-folder>summary:after{content:"＋";margin-left:auto;font-size:23px;color:#5545b5}
+.content-folder[open]>summary:after{content:"−"}
+.content-folder>.folder-content{padding:8px 20px 20px}
+.content-folder .folder-heading{display:none}
+.content-folder .section-title{margin:8px 0 14px}
+.content-folder .interview-category:first-child{margin-top:10px}
+@media(max-width:600px){.content-folder>summary{padding:16px;font-size:16px}.content-folder>.folder-content{padding:6px 12px 14px}}
+
+</style></head><body><h1>'+safe(name)+'</h1><p>'+safe($('cv-phone').value)+' | '+safe($('cv-email').value)+' | '+safe($('cv-city').value)+'</p><h2>Applying For</h2><p>'+safe(role)+'</p>'+body+'<script>window.onload=()=>window.print()<\/script></body></html>';
   const w=window.open('','_blank');if(!w){alert('Resume खोलने के लिए browser में pop-ups allow करें।');return}w.document.open();w.document.write(doc);w.document.close();
   $('cv-output').textContent='Resume preview खुल गया है। Print window में Save as PDF चुनें।';$('cv-output').style.display='block';
  });
@@ -911,5 +926,55 @@ if ("serviceWorker" in navigator) {
 })();
 </script>
 
-<script src="./assets/jobs.js" defer></script>\n</body>
+<script src="./assets/jobs.js" defer></script>\n
+<script>
+/* Organise homepage sections into closed, folder-style categories */
+document.addEventListener('DOMContentLoaded',function(){
+ const root=document.querySelector('.container');
+ if(!root)return;
+ const markers=[...root.children].filter(el=>el.matches('h2.section-title')||el.matches('section.career-tools'));
+ markers.forEach((marker,index)=>{
+   const next=markers[index+1]||null;
+   const folder=document.createElement('details');
+   folder.className='content-folder';
+   let label='',anchor='';
+   if(marker.matches('h2.section-title')){
+     label=marker.textContent.trim();
+     anchor=marker.id||'';
+     if(anchor)folder.id=anchor;
+     const heading=marker;
+     heading.classList.add('folder-heading');
+     let node=marker.nextElementSibling;
+     folder.appendChild(heading);
+     while(node&&node!==next){
+       const following=node.nextElementSibling;
+       node.classList.add('folder-content');
+       folder.appendChild(node);
+       node=following;
+     }
+   }else{
+     label=marker.querySelector('h2')?.textContent.trim()||'Career Toolkit';
+     anchor=marker.id||'';
+     if(anchor)folder.id=anchor;
+     marker.removeAttribute('id');
+     marker.querySelector('h2')?.classList.add('folder-heading');
+     marker.classList.add('folder-content');
+     folder.appendChild(marker);
+   }
+   const summary=document.createElement('summary');
+   summary.textContent=label;
+   folder.insertBefore(summary,folder.firstChild);
+   root.insertBefore(folder,next);
+ });
+ document.querySelectorAll('.site-nav a[href^="#"]').forEach(link=>{
+   link.addEventListener('click',function(){
+     const target=document.getElementById(this.getAttribute('href').slice(1));
+     const folder=target?.matches('details.content-folder')?target:target?.closest('details.content-folder');
+     if(folder)folder.open=true;
+   });
+ });
+});
+</script>
+
+</body>
 </html>
