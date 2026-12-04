@@ -58,5 +58,33 @@
       status.textContent = error.message || "Could not subscribe. Please try again later.";
     }
   });
+
+  // Interview readiness planner: persist checklist progress on this device.
+  const taskBoxes = [...document.querySelectorAll("#readiness-tasks input[data-task]")];
+  const progressKey = "interviewsaathi_readiness_v1";
+  const updateReadiness = () => {
+    const done = taskBoxes.filter(box => box.checked).length;
+    const total = taskBoxes.length;
+    const percent = total ? Math.round(done / total * 100) : 0;
+    const count = document.getElementById("readiness-count");
+    const pct = document.getElementById("readiness-percent");
+    const bar = document.getElementById("readiness-bar");
+    if (count) count.textContent = done + " / " + total + " पूरे";
+    if (pct) pct.textContent = percent + "%";
+    if (bar) bar.style.width = percent + "%";
+    localStorage.setItem(progressKey, JSON.stringify(taskBoxes.filter(box => box.checked).map(box => box.dataset.task)));
+  };
+  try {
+    const saved = JSON.parse(localStorage.getItem(progressKey) || "[]");
+    taskBoxes.forEach(box => { box.checked = saved.includes(box.dataset.task); });
+  } catch (_) {}
+  taskBoxes.forEach(box => box.addEventListener("change", updateReadiness));
+  document.getElementById("readiness-reset")?.addEventListener("click", () => {
+    if (!confirm("क्या आप अपनी पूरी Interview तैयारी की progress reset करना चाहते हैं?")) return;
+    taskBoxes.forEach(box => { box.checked = false; });
+    updateReadiness();
+  });
+  updateReadiness();
+
   loadJobs();
 })();
