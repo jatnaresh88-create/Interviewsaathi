@@ -1,4 +1,4 @@
-const CACHE_NAME = "udaancareersaathi-shell-v6";
+const CACHE_NAME = "udaancareersaathi-shell-v7";
 const APP_SHELL = [
   "./",
   "./index.html",
