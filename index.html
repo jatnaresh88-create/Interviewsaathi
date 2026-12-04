@@ -97,6 +97,17 @@ summary{color:#3e398c}
 footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
 @media(max-width:680px){.hero{background:linear-gradient(145deg,#e8e4ff,#e2f5ff,#fff0e7)}.card{border-radius:14px}}
 
+ 
+.hero{padding:54px 18px 48px}
+.hero-search{max-width:650px;margin:22px auto 0;display:flex;gap:10px;align-items:center}
+.hero-search input{flex:1;margin:0;background:#fff;border:1px solid #d8d7f3;box-shadow:0 7px 22px #473aa51a}
+.hero-search button{white-space:nowrap}
+.job-grid .card{min-height:150px;display:flex;flex-direction:column;justify-content:center}
+.job-grid .card h3{font-size:20px}
+.job-grid .card p{flex:1}
+.site-nav a{padding:7px 9px;border-radius:8px}
+.site-nav a:hover{background:#eeeaff;text-decoration:none}
+@media(max-width:520px){.hero-search{display:block}.hero-search button{width:100%;margin-top:10px}.hero-search input{margin:0}}
 </style>
 </head>
 <body>
@@ -109,41 +120,41 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
 <nav class="site-nav"><a href="#jobs">Job Categories</a><a href="#government-jobs">Government Updates</a><a href="#interview-library">Interview Preparation</a><a href="#ai-assistant">AI Practice</a></nav>
 
 <section class="hero">
-<h2>Find Your Dream Job</h2>
-<p>Search jobs, prepare for interviews and build your career.</p>
-<button onclick="document.getElementById('jobs').scrollIntoView()">Explore Jobs</button>
+<h2>Your Career. Your Success.</h2>
+<p>Hindi & English Interview Preparation — explore jobs, practise answers and move towards your dream career.</p>
+<div class="hero-search"><input id="siteSearch" type="search" placeholder="Search jobs or interview categories..." aria-label="Search categories"><button type="button" onclick="document.getElementById('jobs').scrollIntoView({behavior:'smooth'})">Explore Categories</button></div>
 </section>
 
 <div class="container">
 
-<h2 class="section-title" id="jobs">Job Categories</h2>
+<h2 class="section-title" id="jobs">✨ Explore Job Categories</h2>
 <div class="job-grid">
 <div class="card">
-<h3>Private Jobs</h3>
+<h3>💼 Private Jobs</h3>
 <p>Private companies and corporate job vacancies.</p>
 <button class="trial" onclick="trial('Private Jobs')">Start ₹5 / 1 Day Trial</button>
 </div>
 
 <div class="card">
-<h3>Retail & Store Manager</h3>
+<h3>🛍️ Retail & Store Manager</h3>
 <p>Store Manager, Retail Manager, Area Manager and Operations.</p>
 <button class="trial" onclick="trial('Retail & Store Manager')">Start ₹5 / 1 Day Trial</button>
 </div>
 
 <div class="card">
-<h3>Sales & BDM</h3>
+<h3>📈 Sales & BDM</h3>
 <p>Business Development Manager, Sales Executive and Key Account Manager.</p>
 <button class="trial" onclick="trial('Sales & BDM')">Start ₹5 / 1 Day Trial</button>
 </div>
 
 <div class="card">
-<h3>Banking & Finance</h3>
+<h3>🏦 Banking & Finance</h3>
 <p>Banking, Finance, Relationship Manager and Insurance jobs.</p>
 <button class="trial" onclick="trial('Banking & Finance')">Start ₹5 / 1 Day Trial</button>
 </div>
 
 <div class="card">
-<h3>IT Jobs</h3>
+<h3>💻 IT Jobs</h3>
 <p>Software, IT Support, Developer and Technical jobs.</p>
 <button class="trial" onclick="trial('IT Jobs')">Start ₹5 / 1 Day Trial</button>
 </div>
@@ -151,7 +162,7 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
 
 <h2 class="section-title" id="government-jobs">Government Job Updates | सरकारी नौकरी अपडेट</h2>
 <div class="card">
-  <h3>Latest Government Recruitment Notifications</h3>
+  <h3>🏛️ Latest Government Recruitment Notifications</h3>
   <p>केंद्र सरकार, हरियाणा सरकार, बैंक, रेलवे और अन्य विभागों की भर्ती सूचना देखने के लिए नीचे दिए गए आधिकारिक पोर्टल खोलें। नई भर्ती, आवेदन की अंतिम तारीख, योग्यता और नोटिफिकेशन की पुष्टि संबंधित विभाग की वेबसाइट पर ही करें।</p>
   <p><a href="https://www.ncs.gov.in/pages/govt-job-vacancies.aspx" target="_blank" rel="noopener">National Career Service – Government Vacancies</a></p>
   <p><a href="https://upsc.gov.in/examinations/active-exams" target="_blank" rel="noopener">UPSC – Active Examinations</a></p>
@@ -164,7 +175,7 @@ footer{background:linear-gradient(110deg,#30206f,#164c8e,#087eae)}
   <p class="small">सुरक्षा सूचना: किसी भी भर्ती के लिए आवेदन शुल्क, तारीख और पात्रता आधिकारिक नोटिफिकेशन से जाँचें। WhatsApp या अनजान वेबसाइट के लिंक पर भुगतान न करें। InterviewSaathi अभी इन पोर्टलों के लिंक देता है; यह अपने-आप सरकारी आवेदन या व्यक्तिगत SMS/WhatsApp अलर्ट नहीं भेजता।</p>
 </div>
 
-<h2 class="section-title" id="interview-library">Complete Interview Preparation – Hindi & English</h2>
+<h2 class="section-title" id="interview-library">📚 Complete Interview Preparation – Hindi & English</h2>
 <div class="card"><p>Explore detailed Hindi and English answers for all interview categories.</p><a href="interview-preparation.html" style="display:inline-block;background:#2459bd;color:white;padding:11px 16px;border-radius:8px;text-decoration:none;font-weight:bold">Open Full Interview Preparation</a></div>
 <p>हर कैटेगरी में 10 महत्वपूर्ण सवाल और उनके नमूना जवाब दिए गए हैं। जवाबों को अपने अनुभव और नौकरी के अनुसार बदलें।</p>
 <div class="interview-library-grid">
@@ -279,6 +290,13 @@ async function trial(category){
     alert("Payment setup abhi complete nahi hai: " + error.message);
   }
 }
+
+document.getElementById("siteSearch")?.addEventListener("input",function(){
+  const term=this.value.trim().toLowerCase();
+  document.querySelectorAll(".job-grid .card,.interview-library-grid .card").forEach(card=>{
+    card.style.display=card.textContent.toLowerCase().includes(term)?"":"none";
+  });
+});
 
 function practice(){
 let position=document.getElementById("position").value.trim();
