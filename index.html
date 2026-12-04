@@ -1072,7 +1072,7 @@ document.addEventListener('DOMContentLoaded',function(){
    const heading=cat.querySelector('h3');
    const id='interview-category-'+(i+1);cat.id=id;
    const link=document.createElement('a');link.href='#'+id;link.textContent=heading?heading.textContent.replace(/^\\d+\\.\\s*/,''):'Category '+(i+1);jump.appendChild(link);
-   const questions=[...cat.querySelectorAll(':scope > details')];
+   const questions=[...cat.querySelectorAll('.qa-layout > details, :scope > details')];
    if(questions.length){
      const grid=document.createElement('div');grid.className='qa-layout';
      questions.forEach(q=>grid.appendChild(q));
