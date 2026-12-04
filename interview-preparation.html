@@ -14,22 +14,83 @@
 <main class="wrap"><section class="intro"><h2>Complete Interview Preparation</h2><p>इस लाइब्रेरी में हर कैटेगरी के प्रश्नों के विस्तृत, समझने योग्य और बोलने योग्य नमूना उत्तर दिए गए हैं। उत्तर सामान्य उम्मीदवारों के लिए हैं। किसी भी व्यक्तिगत नाम, कंपनी या निजी अनुभव को शामिल नहीं किया गया है। उम्मीदवार अपने वास्तविक कौशल और परिस्थितियों के अनुसार उत्तरों को अनुकूलित कर सकते हैं।</p><p><a class="back" href="index.html">← Back to Home</a></p><p id="status">Interview categories are loading…</p></section><div id="library"></div></main>
 <footer>InterviewSaathi · Your Career, Our Mission.</footer>
 <script>
-const extraEnglish = [
-"Explain the reason behind your approach, not just the action. Show that you understand the expected result, the people affected and the standards or policies that must be followed.",
-"Describe the process in a clear sequence: understand the situation, collect the relevant facts, decide the priority, take action and check whether the result has solved the problem.",
-"Where appropriate, mention how you would communicate with colleagues or customers, keep a record of important information and ask for guidance when a decision is outside your authority.",
-"Use a practical, truthful example from study, a project, volunteering, training or work. Explain your own contribution clearly and avoid claiming results or experience you do not have.",
-"Close by connecting your approach to a business outcome such as better service, accuracy, teamwork, productivity, customer satisfaction or timely completion."
-];
-const extraHindi = [
-"अपने तरीके का कारण भी समझाएँ, केवल काम का नाम न बताएँ। बताइए कि अपेक्षित परिणाम क्या है, किन लोगों पर इसका असर पड़ेगा और किन नियमों या मानकों का पालन करना जरूरी है।",
-"प्रक्रिया को सही क्रम में बताइए: स्थिति समझना, जरूरी जानकारी जुटाना, प्राथमिकता तय करना, कदम उठाना और फिर जाँचना कि समस्या का समाधान हुआ या नहीं।",
-"जहाँ जरूरी हो, यह भी बताएँ कि आप सहकर्मियों या ग्राहकों से कैसे बातचीत करेंगे, महत्वपूर्ण जानकारी का रिकॉर्ड कैसे रखेंगे और अधिकार से बाहर का निर्णय होने पर मार्गदर्शन कैसे लेंगे।",
-"उचित हो तो पढ़ाई, प्रोजेक्ट, प्रशिक्षण, स्वयंसेवा या नौकरी से जुड़ा सच्चा उदाहरण दें। उसमें अपनी भूमिका स्पष्ट रखें और ऐसा अनुभव या परिणाम न बताएँ जो वास्तव में आपका न हो।",
-"अंत में अपने तरीके को बेहतर सेवा, सही काम, टीमवर्क, उत्पादकता, ग्राहक संतुष्टि या समय पर काम पूरा होने जैसे परिणाम से जोड़ें।"
-];
-function expand(text, extras, idx){return text.trim()+"\n\n"+extras[idx%extras.length]+"\n\n"+"Interview tip: Keep the answer structured, relevant to the role and honest. Speak naturally instead of memorising it word for word."}
-function expandHi(text,idx){return text.trim()+"\n\n"+extraHindi[idx%extraHindi.length]+"\n\n"+"इंटरव्यू टिप: जवाब को पद के अनुसार, क्रमबद्ध और ईमानदार रखें। इसे रटने के बजाय अपने शब्दों में स्वाभाविक तरीके से बोलने का अभ्यास करें।"}
+function roleLens(category){
+ const c=category.toLowerCase();
+ if(c.includes('retail')||c.includes('store')) return {
+ en:"In a retail environment, connect your answer with customer experience, sales performance, store standards, stock accuracy and team productivity. A professional store employee first checks the facts, follows the SOP, coordinates with the team and measures the outcome through relevant KPIs.",
+ hi:"रिटेल और स्टोर के काम में अपने जवाब को ग्राहक अनुभव, बिक्री, स्टोर के मानकों, सही स्टॉक और टीम की उत्पादकता से जोड़ें। एक प्रोफेशनल कर्मचारी पहले तथ्यों की जाँच करता है, SOP का पालन करता है, टीम से समन्वय रखता है और KPI के माध्यम से परिणाम देखता है।",
+ example:"For example, review the daily sales and stock report, identify the main gap, brief the team and check the improvement at the end of the shift.",
+ exampleHi:"उदाहरण के लिए, दैनिक बिक्री और स्टॉक रिपोर्ट देखें, मुख्य कमी पहचानें, टीम को स्पष्ट निर्देश दें और शिफ्ट के अंत में सुधार की जाँच करें।"
+ };
+ if(c.includes('sales')||c.includes('business development')) return {
+ en:"A strong sales answer demonstrates customer understanding, disciplined prospecting, value-based communication, follow-up and pipeline management. Explain how you would set measurable activity goals, qualify opportunities, handle objections honestly and convert business without making unrealistic commitments.",
+ hi:"एक मजबूत सेल्स जवाब में ग्राहक की जरूरत समझना, नियमित लीड बनाना, लाभ के आधार पर बात करना, फॉलो-अप और पाइपलाइन मैनेजमेंट दिखना चाहिए। बताइए कि आप मापने योग्य लक्ष्य कैसे तय करेंगे, सही अवसर कैसे चुनेंगे, ईमानदारी से आपत्तियाँ कैसे दूर करेंगे और अवास्तविक वादे किए बिना बिजनेस कैसे बढ़ाएँगे।",
+ example:"For example, segment prospects by need and potential, schedule calls and visits, record every next step in a tracker and review conversion weekly.",
+ exampleHi:"उदाहरण के लिए, जरूरत और संभावना के आधार पर ग्राहकों को बाँटें, कॉल और विजिट तय करें, हर अगले कदम को ट्रैकर में लिखें और साप्ताहिक कन्वर्जन की समीक्षा करें।"
+ };
+ if(c.includes('banking')||c.includes('finance')) return {
+ en:"In banking and finance, emphasise accuracy, confidentiality, customer suitability, regulatory compliance and clear documentation. Explain the applicable process, verify information through authorised sources and never promise approval, returns or outcomes that you cannot control.",
+ hi:"बैंकिंग और फाइनेंस में सटीकता, गोपनीयता, ग्राहक के लिए उपयुक्त उत्पाद, नियमों का पालन और स्पष्ट दस्तावेजीकरण महत्वपूर्ण हैं। लागू प्रक्रिया समझाएँ, अधिकृत स्रोत से जानकारी सत्यापित करें और ऐसी मंजूरी, रिटर्न या परिणाम का वादा न करें जो आपके नियंत्रण में नहीं है।",
+ example:"For example, verify the customer's documents using the approved checklist, explain charges and conditions, record consent and escalate exceptions through the official process.",
+ exampleHi:"उदाहरण के लिए, स्वीकृत चेकलिस्ट से ग्राहक के दस्तावेज जाँचें, शुल्क और शर्तें समझाएँ, सहमति दर्ज करें और अपवाद को आधिकारिक प्रक्रिया से आगे बढ़ाएँ।"
+ };
+ if(c.includes('government')) return {
+ en:"For public-sector roles, frame your answer around constitutional values, impartiality, integrity, citizen service, confidentiality and procedural fairness. Refer to rules and verified facts, maintain records and escalate matters that are outside your authority.",
+ hi:"सरकारी पदों के लिए जवाब को संवैधानिक मूल्यों, निष्पक्षता, ईमानदारी, नागरिक सेवा, गोपनीयता और उचित प्रक्रिया से जोड़ें। नियमों और सत्यापित तथ्यों के आधार पर काम करें, रिकॉर्ड रखें और अधिकार से बाहर के मामलों को उचित अधिकारी तक पहुँचाएँ।",
+ example:"For example, listen to the citizen, record the grievance accurately, explain the official process and provide a reference or follow-up route without promising an unauthorised outcome.",
+ exampleHi:"उदाहरण के लिए, नागरिक की बात सुनें, शिकायत सही दर्ज करें, आधिकारिक प्रक्रिया समझाएँ और बिना अधिकार के परिणाम का वादा किए शिकायत संदर्भ या फॉलो-अप का तरीका बताएँ।"
+ };
+ if(c.includes('it')||c.includes('technical')) return {
+ en:"For technical roles, show a structured problem-solving method: reproduce the issue, gather logs or evidence, isolate the cause, assess impact, apply a tested fix and document the learning. Mention security, testing, reliability and communication with stakeholders where relevant.",
+ hi:"टेक्निकल पदों के लिए समस्या सुलझाने का क्रम बताएँ: समस्या दोबारा जाँचें, लॉग या प्रमाण जुटाएँ, कारण अलग करें, प्रभाव समझें, परीक्षण किया हुआ समाधान लागू करें और सीख को दस्तावेज में रखें। जरूरत के अनुसार सुरक्षा, टेस्टिंग, विश्वसनीयता और संबंधित टीम से संवाद का उल्लेख करें।",
+ example:"For example, reproduce the error in a safe environment, check recent changes, test the proposed fix and monitor the system after release.",
+ exampleHi:"उदाहरण के लिए, सुरक्षित वातावरण में त्रुटि दोहराएँ, हाल के बदलाव जाँचें, समाधान का परीक्षण करें और जारी करने के बाद सिस्टम पर नजर रखें।"
+ };
+ if(c.includes('hotel')||c.includes('hospitality')) return {
+ en:"Hospitality answers should demonstrate guest-first service, hygiene, safety, teamwork, speed and attention to detail. Explain how you would listen carefully, confirm the guest's requirement, coordinate with the right department and follow up until the issue is resolved.",
+ hi:"हॉस्पिटैलिटी के जवाब में अतिथि की प्राथमिकता, स्वच्छता, सुरक्षा, टीमवर्क, तत्परता और छोटी बातों पर ध्यान दिखना चाहिए। समझाएँ कि आप अतिथि की बात कैसे सुनेंगे, जरूरत की पुष्टि कैसे करेंगे, संबंधित विभाग से समन्वय कैसे करेंगे और समाधान होने तक फॉलो-अप कैसे करेंगे।",
+ example:"For example, acknowledge a guest's concern, confirm the details, inform the responsible team and update the guest within a realistic time.",
+ exampleHi:"उदाहरण के लिए, अतिथि की परेशानी स्वीकार करें, विवरण की पुष्टि करें, जिम्मेदार टीम को सूचित करें और उचित समय में अतिथि को अपडेट दें।"
+ };
+ if(c.includes('management')||c.includes('leadership')) return {
+ en:"Leadership answers should show clear goals, delegation, coaching, accountability, decision-making and measurable follow-through. Explain how you align people around priorities, remove blockers, give constructive feedback and review performance fairly.",
+ hi:"मैनेजमेंट और लीडरशिप के जवाब में स्पष्ट लक्ष्य, जिम्मेदारी बाँटना, कोचिंग, जवाबदेही, निर्णय क्षमता और परिणाम की समीक्षा दिखनी चाहिए। बताएँ कि आप टीम को प्राथमिकताओं पर कैसे एकजुट करेंगे, रुकावटें कैसे दूर करेंगे, उपयोगी फीडबैक कैसे देंगे और निष्पक्ष तरीके से प्रदर्शन कैसे देखेंगे।",
+ example:"For example, agree on weekly deliverables, assign an owner to each task, hold short progress reviews and coach team members where performance is below expectation.",
+ exampleHi:"उदाहरण के लिए, साप्ताहिक लक्ष्य तय करें, हर काम का जिम्मेदार व्यक्ति निर्धारित करें, छोटी प्रगति बैठक करें और जहाँ प्रदर्शन कम हो वहाँ टीम सदस्य को कोचिंग दें।"
+ };
+ if(c.includes('fresher')) return {
+ en:"As a fresher, be confident without overstating experience. Use examples from education, projects, internships, volunteering or self-learning. Explain what you did personally, what you learned and how that learning applies to this role.",
+ hi:"फ्रेशर के रूप में आत्मविश्वास रखें, लेकिन अनुभव बढ़ा-चढ़ाकर न बताएँ। पढ़ाई, प्रोजेक्ट, इंटर्नशिप, स्वयंसेवा या खुद से सीखी गई चीजों के उदाहरण दें। आपने व्यक्तिगत रूप से क्या किया, क्या सीखा और वह सीख इस पद में कैसे काम आएगी—यह स्पष्ट करें।",
+ example:"For example, describe a college project by stating its objective, your responsibility, the steps you took, the result and one lesson you would apply next time.",
+ exampleHi:"उदाहरण के लिए, कॉलेज प्रोजेक्ट का उद्देश्य, आपकी जिम्मेदारी, उठाए गए कदम, परिणाम और अगली बार लागू की जाने वाली एक सीख बताएँ।"
+ };
+ return {
+ en:"A professional response should explain your reasoning, the steps you would take, how you would communicate with the people involved and how you would confirm the result. Keep the answer relevant to the job description and support it with a truthful example.",
+ hi:"एक प्रोफेशनल जवाब में अपने निर्णय का कारण, उठाए जाने वाले कदम, संबंधित लोगों से संवाद और परिणाम की पुष्टि करने का तरीका समझाएँ। जवाब को नौकरी की जिम्मेदारियों से जोड़ें और सच्चे उदाहरण से समर्थन दें।",
+ example:"For example, explain the situation briefly, state your responsibility, describe the action you took and close with the verified result or lesson.",
+ exampleHi:"उदाहरण के लिए, स्थिति संक्षेप में बताएँ, अपनी जिम्मेदारी स्पष्ट करें, उठाया गया कदम समझाएँ और सत्यापित परिणाम या सीख के साथ जवाब पूरा करें।"
+ };
+}
+function answerDetail(question,category,language){
+ const q=question.toLowerCase(), lens=roleLens(category), hi=language==='hi';
+ let methodEn="Start by clarifying the objective and relevant facts. Prioritise the most important action, follow the organisation's process, communicate progress and review the outcome.";
+ let methodHi="सबसे पहले उद्देश्य और जरूरी तथ्यों को स्पष्ट करें। सबसे महत्वपूर्ण कदम को प्राथमिकता दें, संस्था की प्रक्रिया का पालन करें, प्रगति की जानकारी दें और परिणाम की समीक्षा करें।";
+ if(/target|टारगेट|sales|बिक्री|revenue|लीड|lead|conversion|कन्वर्जन/.test(q)){methodEn="Break the goal into daily and weekly activities. Track leads or customer visits, conversion, average transaction value and pending follow-ups. Identify the gap early, coach the team and adjust the plan using actual performance data.";methodHi="लक्ष्य को दैनिक और साप्ताहिक गतिविधियों में बाँटें। लीड या ग्राहक विजिट, कन्वर्जन, औसत बिल और लंबित फॉलो-अप ट्रैक करें। कमी जल्दी पहचानें, टीम को मार्गदर्शन दें और वास्तविक प्रदर्शन के आधार पर योजना सुधारें।";}
+ else if(/customer|ग्राहक|guest|अतिथि|complaint|शिकायत|angry|नाराज/.test(q)){methodEn="Listen without interrupting, acknowledge the concern, verify the facts and explain the available options. Resolve the matter within policy, keep the person updated and record recurring issues so the root cause can be addressed.";methodHi="बिना बीच में टोके बात सुनें, परेशानी को स्वीकार करें, तथ्यों की पुष्टि करें और उपलब्ध विकल्प समझाएँ। नीति के अनुसार समाधान दें, संबंधित व्यक्ति को अपडेट रखें और बार-बार होने वाली समस्या का रिकॉर्ड रखें ताकि मूल कारण दूर किया जा सके।";}
+ else if(/team|टीम|staff|स्टाफ|leadership|नेतृत्व|motivat|प्रेरित/.test(q)){methodEn="Set clear expectations, match responsibilities to each person's capability, provide the required tools and coaching, and review progress at agreed intervals. Recognise good work and address performance gaps privately and constructively.";methodHi="स्पष्ट अपेक्षाएँ तय करें, व्यक्ति की क्षमता के अनुसार जिम्मेदारी दें, जरूरी साधन और कोचिंग उपलब्ध कराएँ तथा तय समय पर प्रगति देखें। अच्छे काम की सराहना करें और प्रदर्शन की कमी पर निजी तौर पर रचनात्मक बातचीत करें।";}
+ else if(/stock|inventory|इन्वेंटरी|स्टॉक|warehouse|गोदाम|loss|नुकसान/.test(q)){methodEn="Maintain accurate inward, outward and transfer records, use regular cycle counts, investigate variances and monitor ageing or damaged items. Reconcile physical stock with the system and assign ownership for corrective action.";methodHi="माल की आवक, जावक और ट्रांसफर का सही रिकॉर्ड रखें, नियमित स्टॉक गिनती करें, अंतर का कारण जाँचें और पुराने या खराब माल पर नजर रखें। वास्तविक स्टॉक का सिस्टम से मिलान करें और सुधार की जिम्मेदारी तय करें।";}
+ else if(/pressure|दबाव|challenge|चुनौती|problem|समस्या|weakness|कमजोरी/.test(q)){methodEn="Stay calm, separate urgent work from important work, assess the risk and divide the issue into manageable steps. Communicate early if support is needed, then review what caused the issue and how to prevent a repeat.";methodHi="शांत रहें, जरूरी और महत्वपूर्ण काम में अंतर करें, जोखिम समझें और समस्या को छोटे चरणों में बाँटें। मदद की जरूरत हो तो समय रहते बताएँ, फिर समस्या के कारण और दोबारा रोकने के उपाय की समीक्षा करें।";}
+ else if(/why|क्यों|hire|नौकरी पर|join|जुड़ना|strength|खूबी|five years|पाँच साल|salary|वेतन/.test(q)){methodEn="Connect your answer to the role's requirements. Mention relevant skills, the value you can contribute and your willingness to learn. Keep expectations realistic and support claims with a brief, genuine example.";methodHi="अपने जवाब को पद की जरूरतों से जोड़ें। संबंधित कौशल, आप क्या योगदान दे सकते हैं और सीखने की इच्छा बताएँ। अपेक्षाएँ व्यावहारिक रखें और अपनी बात को छोटे, सच्चे उदाहरण से स्पष्ट करें।";}
+ return hi ? methodHi : methodEn;
+}
+function expand(text,category,question){
+ const lens=roleLens(category);
+ return text.trim()+"\n\nProfessional explanation: "+lens.en+"\n\nHow to apply: "+answerDetail(question,category,'en')+"\n\nPractical example: "+lens.example+"\n\nInterview tip: Use a genuine example, explain your personal contribution and mention a measurable result where one is available.";
+}
+function expandHi(text,category,question){
+ const lens=roleLens(category);
+ return text.trim()+"\n\nप्रोफेशनल तरीके से समझें: "+lens.hi+"\n\nजवाब को व्यवहार में कैसे लागू करें: "+answerDetail(question,category,'hi')+"\n\nव्यावहारिक उदाहरण: "+lens.exampleHi+"\n\nइंटरव्यू टिप: अपना सच्चा उदाहरण दें, उसमें अपनी भूमिका स्पष्ट करें और जहाँ संभव हो वहाँ मापने योग्य परिणाम बताएँ।";
+}
 async function load(){
 try{
 const response=await fetch('index.html'); if(!response.ok) throw new Error('Could not load category data');
@@ -38,16 +99,16 @@ const cats=[...doc.querySelectorAll('.interview-category')]; const root=document
 let total=0;
 cats.forEach((cat,ci)=>{
 const section=document.createElement('section'); section.className='category';
-const heading=document.createElement('h2'); heading.textContent=cat.querySelector('h3')?.textContent||('Category '+(ci+1)); section.appendChild(heading);
+const categoryName=cat.querySelector('h3')?.textContent||('Category '+(ci+1)); const heading=document.createElement('h2'); heading.textContent=categoryName; section.appendChild(heading);
 [...cat.querySelectorAll('details')].forEach((item,qi)=>{
 const card=document.createElement('article'); card.className='qa';
 const q=document.createElement('h3'); q.textContent=item.querySelector('summary')?.textContent||('Question '+(qi+1)); card.appendChild(q);
 const ps=[...item.querySelectorAll('p')]; let en='',hi='';
 ps.forEach(p=>{const b=p.querySelector('b');const label=(b?.textContent||'').toLowerCase();const content=p.textContent.replace(b?.textContent||'','').trim();if(label.includes('english'))en=content;else if(label.includes('हिंदी'))hi=content;});
 const eLabel=document.createElement('div');eLabel.className='lang';eLabel.textContent='Detailed Answer in English';card.appendChild(eLabel);
-const e=document.createElement('p');e.className='answer';e.textContent=expand(en,extraEnglish,qi+ci);card.appendChild(e);
+const e=document.createElement('p');e.className='answer';e.textContent=expand(en,categoryName,q.textContent);card.appendChild(e);
 const hLabel=document.createElement('div');hLabel.className='lang';hLabel.textContent='हिंदी में विस्तृत उत्तर';card.appendChild(hLabel);
-const h=document.createElement('p');h.className='answer';h.textContent=expandHi(hi,qi+ci);card.appendChild(h);
+const h=document.createElement('p');h.className='answer';h.textContent=expandHi(hi,categoryName,q.textContent);card.appendChild(h);
 const tip=document.createElement('div');tip.className='tip';tip.textContent='Practice: Answer in your own words, add one genuine example, and finish with the positive result you want to achieve.';card.appendChild(tip);
 section.appendChild(card);total++;
 });
