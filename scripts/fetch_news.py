@@ -15,7 +15,7 @@ FEEDS = [
 now=datetime.now(timezone.utc)
 items=[]
 def clean(v):
-    return re.sub(r"\\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",v or ""))).strip()
+    return re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",v or ""))).strip()
 for feed in FEEDS:
     try:
         req=urllib.request.Request(feed["url"],headers={"User-Agent":"Mozilla/5.0 InterviewSaathiDailyNews/1.0"})
