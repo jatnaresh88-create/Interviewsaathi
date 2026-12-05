@@ -1207,7 +1207,7 @@ img,svg,video,iframe{max-width:100%}
 
 
 <section id="youtube-search" class="container" aria-labelledby="youtube-search-title">
-  <h2 class="section-title" id="youtube-search-title">YouTube Video Search</h2>
+  <h2 class="section-title youtube-section-title" id="youtube-search-title"><svg class="youtube-brand-icon" viewBox="0 0 48 34" role="img" aria-label="YouTube" focusable="false"><rect x="1" y="1" width="46" height="32" rx="9" fill="#FF0033"/><path d="M20 10.5L32 17L20 23.5V10.5Z" fill="#fff"/></svg><span>YouTube Video Search</span></h2>
   <div class="card youtube-search-card">
     <p>Search educational videos on YouTube. Results will open securely in a new tab.</p>
     <form id="youtubeSearchForm" class="youtube-search-form">
@@ -1225,6 +1225,7 @@ img,svg,video,iframe{max-width:100%}
 </section>
 <style>
 .youtube-search-card{max-width:100%;}.youtube-search-form{display:flex;gap:10px;align-items:center}.youtube-search-form input{flex:1;min-width:0}.youtube-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}.youtube-result{border:1px solid #e2e9f3;border-radius:12px;overflow:hidden;background:#fff}.youtube-result button{display:block;width:100%;padding:0;text-align:left;background:#fff;color:#17233d;box-shadow:none}.youtube-result img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.youtube-result strong{display:block;padding:10px 12px 3px;font-size:14px}.youtube-result small{display:block;padding:0 12px 12px;color:#64748b}.youtube-player-wrap{margin-top:22px}.youtube-player-frame{position:relative;width:100%;aspect-ratio:16/9;background:#081b34;border-radius:12px;overflow:hidden}.youtube-player-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}@media(max-width:560px){.youtube-search-form{display:block}.youtube-search-form button{width:100%}}
+.youtube-section-title{display:flex;align-items:center;gap:10px}.youtube-brand-icon{display:inline-block;width:32px;height:23px;flex:0 0 auto;vertical-align:middle}
 </style>
 <script>
 (function(){
