@@ -1,4 +1,17 @@
 (function(){
+ const cssHref="./assets/professional-mobile.css";
+ function loadProfessionalStyles(){
+  if(document.querySelector('link[data-interviewsaathi-professional]'))return;
+  const link=document.createElement("link");
+  link.rel="stylesheet";
+  link.href=cssHref;
+  link.setAttribute("data-interviewsaathi-professional","true");
+  document.head.appendChild(link);
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",loadProfessionalStyles,{once:true});
+ else loadProfessionalStyles();
+})();
+(function(){
  const list=document.getElementById("dailyNewsList");
  const updated=document.getElementById("dailyNewsUpdated");
  const search=document.getElementById("dailyNewsSearch");
