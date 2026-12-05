@@ -691,6 +691,15 @@ img,svg,video,iframe{max-width:100%}
 </style>
 
 
+
+<style id="job-category-resource-links">
+.job-category-card .job-resource-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.job-category-card .job-resource-links a{display:inline-flex;align-items:center;padding:8px 10px;border:1px solid #dce5f2;border-radius:9px;background:#fff;color:#1756a5;font-size:12px;font-weight:800;text-decoration:none;line-height:1.3}
+.job-category-card .job-resource-links a:hover{background:#edf5ff;border-color:#9dbbe5;text-decoration:underline}
+.job-category-card{height:100%}
+@media(max-width:650px){.job-category-card .job-resource-links a{font-size:12px;padding:8px 9px}}
+</style>
+
 </head>
 <body>
 
@@ -743,15 +752,51 @@ img,svg,video,iframe{max-width:100%}
   <div class="job-popular-searches"><strong>Popular:</strong><button type="button" data-job-quick="Retail">Retail</button><button type="button" data-job-quick="Sales">Sales</button><button type="button" data-job-quick="Banking">Banking</button><button type="button" data-job-quick="Government">Government</button><button type="button" data-job-quick="Fresher">Fresher</button></div>
   <div class="job-results-heading"><div><h3>Explore job categories</h3><p>Choose a field to find relevant openings and resources.</p></div><span id="jobCategoryCount" aria-live="polite">9 categories</span></div>
   <div class="job-category-grid" id="jobCategoryGrid">
-    <article class="job-category-card" data-job-card data-category="private"><div class="job-category-icon purple">▣</div><div class="job-card-top"><span>PRIVATE SECTOR</span><span class="job-card-arrow">↗</span></div><h3>Private Jobs</h3><p>Corporate roles, company vacancies and professional opportunities.</p><a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">Explore opportunities <b>→</b></a></article>
-    <article class="job-category-card" data-job-card data-category="retail"><div class="job-category-icon orange">▤</div><div class="job-card-top"><span>RETAIL & OPERATIONS</span><span class="job-card-arrow">↗</span></div><h3>Retail & Store Manager</h3><p>Store Manager, Retail Manager, Area Manager, inventory and operations roles.</p><a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">Explore opportunities <b>→</b></a></article>
-    <article class="job-category-card" data-job-card data-category="sales"><div class="job-category-icon blue">↗</div><div class="job-card-top"><span>SALES & BUSINESS</span><span class="job-card-arrow">↗</span></div><h3>Sales & BDM</h3><p>Business Development, field sales, channel sales and key account roles.</p><a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">Explore opportunities <b>→</b></a></article>
-    <article class="job-category-card" data-job-card data-category="banking"><div class="job-category-icon green">₹</div><div class="job-card-top"><span>FINANCE</span><span class="job-card-arrow">↗</span></div><h3>Banking & Finance</h3><p>Banking, finance, relationship management and insurance careers.</p><a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">Explore opportunities <b>→</b></a></article>
-    <article class="job-category-card" data-job-card data-category="it"><div class="job-category-icon cyan">⌘</div><div class="job-card-top"><span>TECHNOLOGY</span><span class="job-card-arrow">↗</span></div><h3>IT & Technical</h3><p>Software, IT support, developer, helpdesk and technical roles.</p><a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">Explore opportunities <b>→</b></a></article>
-    <article class="job-category-card" data-job-card data-category="government"><div class="job-category-icon navy">▥</div><div class="job-card-top"><span>PUBLIC SECTOR</span><span class="job-card-arrow">↗</span></div><h3>Government Jobs</h3><p>Central and State recruitment notifications and official application links.</p><a href="#government-jobs">View latest updates <b>→</b></a></article>
-    <article class="job-category-card" data-job-card data-category="hospitality"><div class="job-category-icon pink">✦</div><div class="job-card-top"><span>HOSPITALITY</span><span class="job-card-arrow">↗</span></div><h3>Hotel & Hospitality</h3><p>Hotel operations, front office, guest relations and food service roles.</p><a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">Explore opportunities <b>→</b></a></article>
-    <article class="job-category-card" data-job-card data-category="fresher"><div class="job-category-icon yellow">★</div><div class="job-card-top"><span>START YOUR CAREER</span><span class="job-card-arrow">↗</span></div><h3>Freshers & Entry Level</h3><p>Graduate roles, traineeships, internships and first-job opportunities.</p><a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">Explore opportunities <b>→</b></a></article>
-    <article class="job-category-card" data-job-card data-category="management"><div class="job-category-icon teal">♙</div><div class="job-card-top"><span>LEADERSHIP</span><span class="job-card-arrow">↗</span></div><h3>Management & Leadership</h3><p>Team leader, supervisor, operations and people-management roles.</p><a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">Explore opportunities <b>→</b></a></article>
+    <article class="job-category-card" data-job-card data-category="private">
+      <div class="job-category-icon purple">▣</div><div class="job-card-top"><span>PRIVATE SECTOR</span><span class="job-card-arrow">↗</span></div>
+      <h3>Private Jobs</h3><p>Private companies, corporate vacancies and professional job platforms.</p>
+      <div class="job-resource-links"><a href="https://www.naukri.com/" target="_blank" rel="noopener">Naukri.com ↗</a><a href="https://in.indeed.com/" target="_blank" rel="noopener">Indeed ↗</a><a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener">LinkedIn Jobs ↗</a><a href="https://www.foundit.in/" target="_blank" rel="noopener">Foundit ↗</a><a href="https://apna.co/" target="_blank" rel="noopener">Apna ↗</a><a href="https://www.workindia.in/" target="_blank" rel="noopener">WorkIndia ↗</a></div>
+    </article>
+    <article class="job-category-card" data-job-card data-category="retail">
+      <div class="job-category-icon orange">▤</div><div class="job-card-top"><span>RETAIL & OPERATIONS</span><span class="job-card-arrow">↗</span></div>
+      <h3>Retail & Store Manager</h3><p>Store, area and retail managers, warehouse, inventory and operations roles.</p>
+      <div class="job-resource-links"><a href="https://www.naukri.com/retail-jobs" target="_blank" rel="noopener">Naukri Retail Jobs ↗</a><a href="https://in.indeed.com/q-retail-jobs.html" target="_blank" rel="noopener">Indeed Retail ↗</a><a href="https://apna.co/" target="_blank" rel="noopener">Apna ↗</a><a href="https://www.workindia.in/" target="_blank" rel="noopener">WorkIndia ↗</a><a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener">LinkedIn Jobs ↗</a></div>
+    </article>
+    <article class="job-category-card" data-job-card data-category="sales">
+      <div class="job-category-icon blue">↗</div><div class="job-card-top"><span>SALES & BUSINESS</span><span class="job-card-arrow">↗</span></div>
+      <h3>Sales & BDM</h3><p>Sales executive, business development, channel sales, ASM and RSM careers.</p>
+      <div class="job-resource-links"><a href="https://www.naukri.com/sales-jobs" target="_blank" rel="noopener">Naukri Sales ↗</a><a href="https://in.indeed.com/q-sales-jobs.html" target="_blank" rel="noopener">Indeed Sales ↗</a><a href="https://apna.co/" target="_blank" rel="noopener">Apna Sales Jobs ↗</a><a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener">LinkedIn Jobs ↗</a><a href="https://www.foundit.in/" target="_blank" rel="noopener">Foundit ↗</a></div>
+    </article>
+    <article class="job-category-card" data-job-card data-category="banking">
+      <div class="job-category-icon green">₹</div><div class="job-card-top"><span>FINANCE</span><span class="job-card-arrow">↗</span></div>
+      <h3>Banking & Finance</h3><p>Government and private bank recruitment, finance, insurance and NBFC roles.</p>
+      <div class="job-resource-links"><a href="https://www.ibps.in/" target="_blank" rel="noopener">IBPS ↗</a><a href="https://sbi.co.in/web/careers" target="_blank" rel="noopener">SBI Careers ↗</a><a href="https://opportunities.rbi.org.in/" target="_blank" rel="noopener">RBI Opportunities ↗</a><a href="https://www.nabard.org/careers.aspx" target="_blank" rel="noopener">NABARD ↗</a><a href="https://www.icicicareers.com/" target="_blank" rel="noopener">ICICI Careers ↗</a><a href="https://www.axisbank.com/careers" target="_blank" rel="noopener">Axis Careers ↗</a><a href="https://www.hdfcbank.com/personal/about-us/careers" target="_blank" rel="noopener">HDFC Careers ↗</a></div>
+    </article>
+    <article class="job-category-card" data-job-card data-category="it">
+      <div class="job-category-icon cyan">⌘</div><div class="job-card-top"><span>TECHNOLOGY</span><span class="job-card-arrow">↗</span></div>
+      <h3>IT & Technical</h3><p>Software, developer, IT support, networking, technical and startup roles.</p>
+      <div class="job-resource-links"><a href="https://www.hirist.tech/" target="_blank" rel="noopener">Hirist ↗</a><a href="https://www.instahyre.com/" target="_blank" rel="noopener">Instahyre ↗</a><a href="https://cutshort.io/" target="_blank" rel="noopener">Cutshort ↗</a><a href="https://wellfound.com/" target="_blank" rel="noopener">Wellfound ↗</a><a href="https://www.naukri.com/it-jobs" target="_blank" rel="noopener">Naukri IT Jobs ↗</a><a href="https://www.tcs.com/careers" target="_blank" rel="noopener">TCS Careers ↗</a><a href="https://www.infosys.com/careers/" target="_blank" rel="noopener">Infosys Careers ↗</a></div>
+    </article>
+    <article class="job-category-card" data-job-card data-category="government">
+      <div class="job-category-icon navy">▥</div><div class="job-card-top"><span>PUBLIC SECTOR</span><span class="job-card-arrow">↗</span></div>
+      <h3>Government Jobs</h3><p>Official Central and State recruitment portals, exams and notifications.</p>
+      <div class="job-resource-links"><a href="https://upsc.gov.in/" target="_blank" rel="noopener">UPSC ↗</a><a href="https://ssc.gov.in/" target="_blank" rel="noopener">SSC ↗</a><a href="https://www.rrbapply.gov.in/" target="_blank" rel="noopener">Railway RRB ↗</a><a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">National Career Service ↗</a><a href="https://rsmssb.rajasthan.gov.in/" target="_blank" rel="noopener">Rajasthan RSSB ↗</a><a href="https://rpsc.rajasthan.gov.in/" target="_blank" rel="noopener">RPSC ↗</a><a href="https://employmentnews.gov.in/" target="_blank" rel="noopener">Employment News ↗</a></div>
+    </article>
+    <article class="job-category-card" data-job-card data-category="hospitality">
+      <div class="job-category-icon pink">✦</div><div class="job-card-top"><span>HOSPITALITY</span><span class="job-card-arrow">↗</span></div>
+      <h3>Hotel & Hospitality</h3><p>Hotels, restaurants, front office, guest relations, tourism and food service.</p>
+      <div class="job-resource-links"><a href="https://www.hozpitality.com/jobs/india" target="_blank" rel="noopener">Hozpitality ↗</a><a href="https://www.hosco.com/" target="_blank" rel="noopener">Hosco ↗</a><a href="https://careers.marriott.com/" target="_blank" rel="noopener">Marriott Careers ↗</a><a href="https://www.tajhotels.com/en-in/careers/" target="_blank" rel="noopener">Taj Hotels Careers ↗</a><a href="https://www.ihcltata.com/careers/" target="_blank" rel="noopener">IHCL Careers ↗</a><a href="https://in.indeed.com/q-hotel-jobs.html" target="_blank" rel="noopener">Indeed Hotel Jobs ↗</a></div>
+    </article>
+    <article class="job-category-card" data-job-card data-category="fresher">
+      <div class="job-category-icon yellow">★</div><div class="job-card-top"><span>START YOUR CAREER</span><span class="job-card-arrow">↗</span></div>
+      <h3>Freshers & Entry Level</h3><p>First jobs, graduate opportunities, internships, traineeships and entry-level roles.</p>
+      <div class="job-resource-links"><a href="https://www.freshersworld.com/" target="_blank" rel="noopener">Freshersworld ↗</a><a href="https://internshala.com/" target="_blank" rel="noopener">Internshala ↗</a><a href="https://apna.co/" target="_blank" rel="noopener">Apna ↗</a><a href="https://www.naukri.com/" target="_blank" rel="noopener">Naukri ↗</a><a href="https://in.indeed.com/" target="_blank" rel="noopener">Indeed ↗</a><a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener">LinkedIn Jobs ↗</a></div>
+    </article>
+    <article class="job-category-card" data-job-card data-category="management">
+      <div class="job-category-icon teal">♙</div><div class="job-card-top"><span>LEADERSHIP</span><span class="job-card-arrow">↗</span></div>
+      <h3>Management & Leadership</h3><p>Manager, team leader, supervisor, operations head and senior leadership roles.</p>
+      <div class="job-resource-links"><a href="https://www.iimjobs.com/" target="_blank" rel="noopener">IIMJobs ↗</a><a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener">LinkedIn Jobs ↗</a><a href="https://www.naukri.com/" target="_blank" rel="noopener">Naukri Manager Jobs ↗</a><a href="https://www.foundit.in/" target="_blank" rel="noopener">Foundit ↗</a><a href="https://www.glassdoor.co.in/Job/index.htm" target="_blank" rel="noopener">Glassdoor ↗</a></div>
+    </article>
   </div>
   <p class="job-search-note" id="jobCategorySearchNote" role="status">Vacancy details are shown in the recruitment updates below. Always verify eligibility and deadlines on the official employer website.</p>
 </section>
