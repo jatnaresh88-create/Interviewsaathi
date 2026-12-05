@@ -957,16 +957,16 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
 
 <h2 class="section-title" id="daily-news">📰 Daily News | आज की ताज़ा खबरें</h2>
 <div class="card">
- <h3>India News & Current Affairs</h3>
+ <h3>भारत की ताज़ा खबरें — हिंदी में</h3>
  <p>भारत, सरकारी घोषणाएँ, बिज़नेस, शिक्षा और रोजगार से जुड़ी खबरों के शीर्षक उपलब्ध RSS स्रोतों से दिखाए जाते हैं। खबर का पूरा विवरण मूल प्रकाशक की वेबसाइट पर पढ़ें।</p>
  <div class="jobs-tools">
   <input id="dailyNewsSearch" type="search" placeholder="खबर खोजें..." aria-label="Search daily news" style="flex:1;min-width:180px">
   <select id="dailyNewsCategory" aria-label="Filter news category" style="flex:1;min-width:170px">
-   <option value="all">सभी खबरें</option><option value="India">देश</option><option value="Government">सरकारी समाचार</option><option value="सरकारी समाचार">सरकारी समाचार (हिंदी)</option><option value="Business">बिज़नेस</option><option value="Education & Jobs">शिक्षा और रोजगार</option>
+   <option value="all">सभी खबरें</option><option value="देश">देश</option><option value="सरकारी समाचार">सरकारी समाचार</option><option value="बिज़नेस">बिज़नेस</option><option value="शिक्षा और रोजगार">शिक्षा और रोजगार</option><option value="तकनीक">तकनीक</option>
   </select>
   <span id="dailyNewsUpdated" class="jobs-status" aria-live="polite">आज की खबरें लोड हो रही हैं…</span>
  </div>
- <div id="dailyNewsList" class="job-list" aria-live="polite"><p>Daily news लोड हो रही है…</p></div>
+ <div id="dailyNewsList" class="job-list" aria-live="polite"><p>हिंदी समाचार लोड हो रहे हैं…</p></div>
  <p class="small">नोट: खबरों के शीर्षक और लिंक RSS स्रोतों से लिए जाते हैं। यह समाचार प्रकाशक नहीं है; पूरी खबर, संदर्भ और अपडेट के लिए मूल स्रोत देखें। Feed रोज़ाना लगभग सुबह 8 बजे (IST) refresh होती है।</p>
 </div>
 
@@ -1942,5 +1942,40 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>
 
+
+<script id="hindi-news-feed-script">
+document.addEventListener('DOMContentLoaded',function(){
+ const list=document.getElementById('dailyNewsList'),status=document.getElementById('dailyNewsUpdated'),search=document.getElementById('dailyNewsSearch'),filter=document.getElementById('dailyNewsCategory');
+ if(!list||list.dataset.hindiFeedReady)return;list.dataset.hindiFeedReady='1';
+ const feeds=[
+  {name:'देश',q:'भारत when:7d'},
+  {name:'सरकारी समाचार',q:'सरकारी योजना OR सरकारी नौकरी OR सरकारी घोषणा भारत when:7d'},
+  {name:'बिज़नेस',q:'भारत व्यापार अर्थव्यवस्था कंपनी when:7d'},
+  {name:'शिक्षा और रोजगार',q:'भारत शिक्षा परीक्षा भर्ती रोजगार when:7d'},
+  {name:'तकनीक',q:'भारत तकनीक विज्ञान डिजिटल when:7d'}
+ ];
+ let articles=[];
+ const esc=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function render(){
+  const term=(search?.value||'').trim().toLocaleLowerCase('hi');
+  const cat=filter?.value||'all';
+  const rows=articles.filter(a=>(cat==='all'||a.category===cat)&&(!term||(a.title+' '+a.description+' '+a.category).toLocaleLowerCase('hi').includes(term))).slice(0,30);
+  if(!rows.length){list.innerHTML='<p>इस श्रेणी में अभी खबरें उपलब्ध नहीं हैं। कृपया बाद में फिर प्रयास करें।</p>';return;}
+  list.innerHTML=rows.map(a=>'<article class="job-list-item" style="padding:12px 14px;border-bottom:1px solid #e6edf5"><div style="font-size:12px;color:#1769df;font-weight:800;margin-bottom:5px">'+esc(a.category)+' · '+esc(a.source)+'</div><h3 style="font-size:16px;margin:0 0 6px;line-height:1.45">'+esc(a.title)+'</h3><p style="font-size:13px;margin:0 0 8px;color:#58677d">'+esc(a.description)+'</p><a href="'+esc(a.link)+'" target="_blank" rel="noopener noreferrer" style="font-weight:800;color:#1769df">पूरी खबर पढ़ें ↗</a></article>').join('');
+ }
+ async function load(){
+  list.innerHTML='<p>हिंदी समाचार लोड हो रहे हैं…</p>';status.textContent='हिंदी समाचार अपडेट हो रहे हैं…';
+  const results=await Promise.all(feeds.map(async f=>{
+   const rss='https://news.google.com/rss/search?q='+encodeURIComponent(f.q)+'&hl=hi&gl=IN&ceid=IN:hi';
+   const api='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss);
+   try{const res=await fetch(api);if(!res.ok)throw Error('feed');const data=await res.json();if(data.status!=='ok')throw Error('feed');return (data.items||[]).map(x=>({category:f.name,title:x.title||'',description:(x.description||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').slice(0,260),link:x.link||'',source:data.feed?.title||'Google समाचार'})).filter(x=>x.title&&x.link);}catch(e){return [];}
+  }));
+  articles=results.flat().filter((a,i,arr)=>arr.findIndex(x=>x.link===a.link)===i).sort((a,b)=>0);
+  if(!articles.length){list.innerHTML='<p>अभी हिंदी समाचार सेवा से खबरें नहीं मिल पाईं। इंटरनेट कनेक्शन जाँचें या थोड़ी देर बाद Refresh करें।</p>';status.textContent='समाचार सेवा अस्थायी रूप से उपलब्ध नहीं';return;}
+  render();status.textContent='हिंदी समाचार · अपडेट: '+new Date().toLocaleString('hi-IN',{dateStyle:'medium',timeStyle:'short'});
+ }
+ search?.addEventListener('input',render);filter?.addEventListener('change',render);load();
+});
+</script>
 </body>
 </html>
