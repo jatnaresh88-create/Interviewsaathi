@@ -712,7 +712,41 @@ img,svg,video,iframe{max-width:100%}
 @media(max-width:650px){.job-category-card .job-resource-links a{font-size:12px;padding:8px 9px}}
 </style>
 
-</head>
+
+<style id="compact-dashboard-layout">
+/* Compact dashboard / home hero */
+#dashboard.page-folder{margin:8px auto;border-radius:14px}
+#dashboard.page-folder>summary{padding:11px 16px;font-size:14px}
+#dashboard.page-folder>section.hero{padding:20px clamp(14px,2.5vw,32px)!important}
+#dashboard .hero-inner{max-width:1180px;grid-template-columns:minmax(0,1fr) minmax(260px,.72fr)!important;gap:18px!important;align-items:center}
+#dashboard .hero-copy{padding:0;max-width:620px}
+#dashboard .hero-kicker{font-size:11px;padding:6px 11px}
+#dashboard .hero h2{font-size:clamp(27px,3vw,40px)!important;line-height:1.12;margin:10px 0}
+#dashboard .hero-copy>p{font-size:13px;margin:0 0 12px;line-height:1.55}
+#dashboard .hero-ctas{gap:8px}
+#dashboard .hero-ctas button{padding:9px 13px;font-size:12px}
+#dashboard .hero-trust{margin-top:12px;gap:10px;font-size:11px}
+#dashboard .hero-3d-scene{height:245px!important;max-height:245px;transform:scale(.76);transform-origin:center;margin:-12px 0}
+#dashboard .hero-tools{margin:8px auto 0}
+#dashboard .hero-tools .app-action{min-height:38px;padding:9px 13px;font-size:12px}
+#dashboard .hero-tools .app-action-status{font-size:10px!important}
+@media(max-width:1000px){
+ #dashboard .hero-inner{grid-template-columns:minmax(0,1fr) minmax(230px,.7fr)!important;gap:10px!important}
+ #dashboard .hero-3d-scene{height:210px!important;transform:scale(.66)}
+}
+@media(max-width:680px){
+ #dashboard.page-folder>summary{padding:10px 13px}
+ #dashboard.page-folder>section.hero{padding:16px 13px!important}
+ #dashboard .hero-inner{grid-template-columns:1fr!important;gap:0!important}
+ #dashboard .hero h2{font-size:29px!important;max-width:100%}
+ #dashboard .hero-copy>p{font-size:12px}
+ #dashboard .hero-3d-scene{height:150px!important;max-height:150px;transform:scale(.48);margin:-22px 0 -12px}
+ #dashboard .hero-trust{font-size:10px;margin-top:8px}
+ #dashboard .hero-ctas button{flex:1 1 125px;padding:9px 8px}
+ #dashboard .hero-tools .app-action-status{display:none}
+}
+</style>
+\n</head>
 <body>
 
 <header class="site-header"><div class="brand-lockup">
