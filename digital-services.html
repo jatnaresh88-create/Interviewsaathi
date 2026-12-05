@@ -93,4 +93,35 @@ h2{color:var(--navy);margin:0 0 12px;font-size:22px}.grid{display:grid;grid-temp
 </main><footer>© 2026 InterviewSaathi · <a href="./index.html">Home</a> · <a href="./services.html">Aadhaar / Banking / EPFO Help</a></footer>
 <script>
 (function(){const input=document.getElementById('serviceSearch');const items=[...document.querySelectorAll('.item')];const count=document.getElementById('searchCount');input.addEventListener('input',function(){const q=this.value.trim().toLocaleLowerCase();let shown=0;items.forEach(card=>{const match=card.innerText.toLocaleLowerCase().includes(q);card.hidden=!match;if(match)shown++;});document.querySelectorAll('.section').forEach(section=>{section.hidden=!section.querySelector('.item:not([hidden])')});count.textContent=q?shown+' सेवा/लिंक मिले।':'सभी सेवाएँ दिखाई जा रही हैं।';});})();
-</script></body></html>
+</script>
+<style id="online-service-brand-logos">
+.item{position:relative;padding-top:66px}
+.service-brand-logo{position:absolute;top:13px;left:14px;width:42px;height:42px;display:grid;place-items:center;border:1px solid #e4eaf3;border-radius:11px;background:#fff;overflow:hidden}
+.service-brand-logo img{width:30px;height:30px;object-fit:contain}
+.service-brand-logo span{font-size:10px;font-weight:800;color:#234c91;text-align:center;line-height:1.1}
+</style>
+<script id="online-service-brand-logos">
+(function(){
+ function addServiceLogos(){
+  document.querySelectorAll('.item').forEach(card=>{
+   if(card.querySelector('.service-brand-logo'))return;
+   const link=card.querySelector('a.btn[href]');
+   if(!link)return;
+   let host;
+   try{host=new URL(link.href).hostname.replace(/^www\\./,'')}catch(e){return}
+   const box=document.createElement('div');box.className='service-brand-logo';
+   box.setAttribute('aria-label',(card.querySelector('h3')?.textContent||'Service')+' logo');
+   const img=document.createElement('img');
+   img.src='https://www.google.com/s2/favicons?domain='+encodeURIComponent(host)+'&sz=128';
+   img.alt=(card.querySelector('h3')?.textContent||'Service')+' logo';
+   img.loading='lazy';
+   const fallback=document.createElement('span');
+   fallback.textContent=(card.querySelector('h3')?.textContent||host).split(/[ /&-]/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+   img.addEventListener('error',()=>img.replaceWith(fallback),{once:true});
+   box.appendChild(img);card.insertBefore(box,card.firstChild);
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addServiceLogos,{once:true});else addServiceLogos();
+})();
+</script>
+\n</body></html>
