@@ -1739,5 +1739,43 @@ document.addEventListener('DOMContentLoaded',function(){
 <script>
 document.addEventListener('DOMContentLoaded',function(){const nav=document.querySelector('.site-nav');if(nav&&!nav.querySelector('a[href="./digital-services.html"]')){const a=document.createElement('a');a.href='./digital-services.html';a.textContent='All Online Services';a.style.cssText='background:#fff0e8;color:#b94c0b;border-radius:10px;padding:8px 11px;font-weight:800';nav.appendChild(a);}});
 </script>
+
+<style id="brand-logo-category-upgrade">
+.job-brand-strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px;padding:10px 11px;background:#fff;border:1px solid #e8edf5;border-radius:12px}
+.job-brand-logo{width:54px;height:42px;display:flex;align-items:center;justify-content:center;padding:5px;background:#fff;border:1px solid #edf0f5;border-radius:9px;overflow:hidden}
+.job-brand-logo img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.job-brand-logo span{font-size:10px;font-weight:800;color:#33466b;text-align:center}
+.job-brand-caption{width:100%;font-size:10px;color:#718097;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:0 0 1px}
+@media(max-width:650px){.job-brand-logo{width:48px;height:38px}.job-brand-strip{gap:7px;padding:8px}}
+</style>
+<script id="brand-logo-category-upgrade">
+document.addEventListener('DOMContentLoaded',function(){
+ const brands={
+ private:[['Flipkart','flipkart.com'],['Amazon','amazon.in'],['Myntra','myntra.com'],['Meesho','meesho.com'],['Swiggy','swiggy.com'],['Zomato','zomato.com']],
+ retail:[['Reliance Retail','relianceretail.com'],['DMart','dmartindia.com'],['Croma','croma.com'],['Tata CLiQ','tatacliq.com'],['Decathlon','decathlon.in'],['Shoppers Stop','shoppersstop.com']],
+ sales:[['Airtel','airtel.in'],['Asian Paints','asianpaints.com'],['HUL','hul.co.in'],['PepsiCo','pepsico.com'],['Maruti Suzuki','marutisuzuki.com'],['ITC','itcportal.com']],
+ banking:[['SBI','sbi.co.in'],['HDFC Bank','hdfcbank.com'],['ICICI Bank','icicibank.com'],['Axis Bank','axisbank.com'],['RBI','rbi.org.in'],['Kotak','kotak.com']],
+ it:[['TCS','tcs.com'],['Infosys','infosys.com'],['Wipro','wipro.com'],['HCLTech','hcltech.com'],['Tech Mahindra','techmahindra.com'],['Google','google.com']],
+ government:[['UPSC','upsc.gov.in'],['SSC','ssc.gov.in'],['Indian Railways','indianrailways.gov.in'],['India Post','indiapost.gov.in'],['Rajasthan RSSB','rssb.rajasthan.gov.in']],
+ hospitality:[['Taj Hotels','tajhotels.com'],['Marriott','marriott.com'],['ITC Hotels','itchotels.com'],['Hyatt','hyatt.com'],['OYO','oyorooms.com'],['Radisson','radissonhotels.com']],
+ fresher:[['Internshala','internshala.com'],['Apna','apna.co'],['Naukri','naukri.com'],['LinkedIn','linkedin.com'],['Indeed','indeed.com']],
+ management:[['Aditya Birla','adityabirla.com'],['L&T','larsentoubro.com'],['Reliance','ril.com'],['Tata','tata.com'],['Amazon','amazon.in'],['Deloitte','deloitte.com']]
+ };
+ document.querySelectorAll('#jobCategoryGrid [data-job-card]').forEach(card=>{
+  const list=brands[card.dataset.category];if(!list||card.querySelector('.job-brand-strip'))return;
+  const strip=document.createElement('div');strip.className='job-brand-strip';
+  const caption=document.createElement('div');caption.className='job-brand-caption';caption.textContent='Popular companies & brands';strip.appendChild(caption);
+  list.forEach(([name,domain])=>{
+   const item=document.createElement('div');item.className='job-brand-logo';item.title=name;
+   const img=document.createElement('img');img.src='https://logo.clearbit.com/'+domain+'?size=96';img.alt=name+' logo';img.loading='lazy';
+   const fallback=document.createElement('span');fallback.textContent=name;
+   img.addEventListener('error',()=>{img.remove();item.appendChild(fallback)},{once:true});
+   item.appendChild(img);strip.appendChild(item);
+  });
+  const heading=card.querySelector('h3');if(heading)heading.insertAdjacentElement('afterend',strip);else card.appendChild(strip);
+ });
+});
+</script>
+
 </body>
 </html>
