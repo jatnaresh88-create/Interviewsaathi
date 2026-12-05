@@ -649,6 +649,7 @@ img,svg,video,iframe{max-width:100%}
 }
 </style>
 
+<style id="author-section-toggle">#about-author[hidden]{display:none!important}</style>
 </head>
 <body>
 
@@ -1170,7 +1171,7 @@ img,svg,video,iframe{max-width:100%}
 <div class="ad-slot" data-ad-slot="content-inline" hidden aria-label="Advertisement"></div>
 
 
-<section class="container" id="about-author" aria-labelledby="author-title">
+<section class="container" id="about-author" aria-labelledby="author-title" hidden>
   <h2 class="section-title" id="author-title">About the Author</h2>
   <article class="card owner-card">
     <div>
@@ -1552,6 +1553,16 @@ document.addEventListener('DOMContentLoaded',function(){
  const nav=document.querySelector('.site-nav');
  const lockup=header?.querySelector('.brand-lockup');
  if(header&&nav&&lockup&&!header.contains(nav))header.insertBefore(nav,header.querySelector('.header-actions'));
+ const authorSection=document.getElementById('about-author');
+ const authorLink=document.querySelector('.site-nav a[href="#about-author"]');
+ if(authorSection&&authorLink){
+  authorLink.addEventListener('click',function(event){
+   event.preventDefault();
+   authorSection.hidden=false;
+   authorSection.scrollIntoView({behavior:'smooth',block:'start'});
+   history.replaceState(null,'','#about-author');
+  });
+ }
  const jobs=document.querySelector('.job-grid');
  if(jobs&&!document.querySelector('.premium-reference-bar')){
   const bar=document.createElement('section');bar.className='premium-reference-bar';
