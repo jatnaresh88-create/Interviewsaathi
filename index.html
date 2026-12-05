@@ -571,6 +571,18 @@ img,svg,video,iframe{max-width:100%}
 }
 
 .youtube-nav-link{display:inline-flex;align-items:center;gap:6px}.youtube-nav-icon{width:18px;height:13px;flex:0 0 auto;vertical-align:middle}
+
+/* Google web search widget */
+.google-search-panel{max-width:760px;margin:22px auto 18px;padding:20px 18px;background:#fff;border:1px solid #e5e9f2;border-radius:18px;box-shadow:0 8px 26px #26346f12}
+.google-brand{display:flex;justify-content:center;align-items:center;gap:2px;font-size:34px;font-weight:600;letter-spacing:-1.5px;margin-bottom:13px;font-family:Arial,sans-serif}
+.google-brand .g-blue{color:#4285F4}.google-brand .g-red{color:#EA4335}.google-brand .g-yellow{color:#FBBC05}.google-brand .g-green{color:#34A853}
+.google-search-form{display:flex;align-items:center;gap:9px;border:1px solid #dfe3eb;border-radius:30px;padding:5px 7px 5px 16px;box-shadow:0 2px 8px #20212412}
+.google-search-form:focus-within{box-shadow:0 2px 12px #4285f433;border-color:#9bbcf5}
+.google-search-form input{border:0!important;outline:0!important;box-shadow:none!important;margin:0!important;padding:11px 4px!important;flex:1;min-width:0;font-size:16px;background:transparent!important}
+.google-search-form button{border-radius:24px;padding:11px 18px;background:#4285f4;white-space:nowrap}
+.google-search-caption{text-align:center;color:#667085;font-size:12px;margin:9px 0 0}
+@media(max-width:480px){.google-search-panel{margin:16px 0;padding:15px 11px}.google-brand{font-size:30px}.google-search-form{gap:4px;padding-left:12px}.google-search-form button{padding:10px 12px;font-size:13px}}
+
 </style>
 
 <style>
@@ -735,6 +747,16 @@ img,svg,video,iframe{max-width:100%}
 <div class="dash-stats"><div><b>2,450+</b><small>Job Openings</small></div><div><b>500+</b><small>Interview Q&A</small></div><div><b>100+</b><small>Companies</small></div><div><b>50+</b><small>Career Guides</small></div></div>
 <div class="dash-bottom"><div class="dash-progress"><b>Your Preparation</b><div class="progress-ring">75%<small>Ready</small></div><small>✓ Interview Questions<br>✓ Practice Test<br>○ Resume Guide</small></div><div class="dash-chart"><b>Weekly Activity</b><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Mon　Tue　Wed　Thu　Fri　Sat　Sun</small></div></div></div></div></div>
 <div class="hero-tools"><button type="button" id="installAppBtn" class="app-action install-action">↓ Download / Install App</button><button type="button" id="shareAppBtn" class="app-action share-action">↗ Share Website</button><p id="appActionStatus" class="app-action-status" role="status" aria-live="polite">Install InterviewSaathi on your phone or share it with friends.</p></div>
+
+<div class="google-search-panel" aria-label="Google web search">
+ <div class="google-brand" aria-label="Google"><span class="g-blue">G</span><span class="g-red">o</span><span class="g-yellow">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span></div>
+ <form class="google-search-form" action="https://www.google.com/search" method="get" target="_blank" rel="noopener">
+  <input type="search" name="q" placeholder="Google पर कुछ भी खोजें..." aria-label="Google पर खोजें" required>
+  <button type="submit">🔍 Search</button>
+ </form>
+ <p class="google-search-caption">Google Search · इंटरनेट पर वेब, समाचार, चित्र और जानकारी खोजें</p>
+</div>
+
 <div class="hero-search"><input id="siteSearch" type="search" placeholder="Search jobs or interview categories..." aria-label="Search categories"><button type="button" onclick="document.getElementById('jobs').scrollIntoView({behavior:'smooth'})">Search Jobs</button></div></section>
 <div class="container">
 
