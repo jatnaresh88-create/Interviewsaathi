@@ -746,7 +746,38 @@ img,svg,video,iframe{max-width:100%}
  #dashboard .hero-tools .app-action-status{display:none}
 }
 </style>
-\n</head>
+\n
+<style id="professional-dashboard-v2">
+/* Professional, compact dashboard refresh */
+:root{--pd-ink:#102544;--pd-navy:#082b55;--pd-blue:#1769df;--pd-orange:#ff7417;--pd-line:#e3eaf4}
+.pd-quickbar{max-width:1440px;margin:14px auto 0;padding:0 2.5%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:stretch}
+.pd-google{display:flex;gap:9px;align-items:center;padding:9px 12px;background:#fff;border:1px solid var(--pd-line);border-radius:14px;box-shadow:0 5px 18px #17345c0a;min-width:0}
+.pd-google-mark{font-size:22px;font-weight:900;color:#4285f4;padding:0 5px}
+.pd-google input{margin:0;border:0!important;box-shadow:none!important;min-width:0;flex:1;padding:10px 5px;font-size:15px}
+.pd-google button{white-space:nowrap;border-radius:10px;padding:10px 17px}
+.pd-premium{display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:14px;background:linear-gradient(110deg,#102c62,#4432a4);color:#fff;text-decoration:none;box-shadow:0 6px 18px #26346f24}
+.pd-premium b{font-size:15px}.pd-premium span{display:block;color:#e1e8ff;font-size:11px}.pd-premium strong{color:#ffd05a;font-size:20px;white-space:nowrap}
+.pd-section{max-width:1440px;margin:14px auto 0;padding:0 2.5%}
+.pd-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 9px}
+.pd-section-head h3{margin:0;color:var(--pd-ink);font-size:18px}
+.pd-section-head a{font-size:12px;font-weight:800;color:var(--pd-blue);text-decoration:none}
+.pd-company-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px}
+.pd-company{display:flex;min-height:67px;align-items:center;justify-content:center;text-align:center;padding:10px 6px;border:1px solid var(--pd-line);border-radius:12px;background:#fff;color:#17365f;text-decoration:none;font-size:12px;font-weight:800;box-shadow:0 3px 12px #10254408}
+.pd-company:hover,.pd-tool:hover{border-color:#9bbcf0;transform:translateY(-2px)}
+.pd-lower-grid{max-width:1440px;margin:14px auto 0;padding:0 2.5%;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pd-panel{background:#fff;border:1px solid var(--pd-line);border-radius:16px;padding:15px;box-shadow:0 5px 18px #17345c09}
+.pd-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pd-tool{display:flex;min-height:70px;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:9px 5px;border:1px solid var(--pd-line);border-radius:11px;background:#fbfdff;color:#16345b;text-decoration:none;font-size:12px;font-weight:800}
+.pd-tool i{font-style:normal;font-size:22px}
+.pd-feature-row{max-width:1440px;margin:14px auto 20px;padding:0 2.5%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pd-feature{padding:15px 10px;text-align:center;border:1px solid var(--pd-line);border-radius:14px;background:#fff;color:#102b50;text-decoration:none;font-weight:800;box-shadow:0 4px 14px #1025440a}
+.pd-feature span{display:block;font-size:25px;margin-bottom:4px}
+.pd-feature small{display:block;font-size:11px;color:#66768e;font-weight:600}
+@media(max-width:1000px){.pd-company-row{grid-template-columns:repeat(4,minmax(0,1fr))}.pd-quickbar{grid-template-columns:1fr}.pd-premium{justify-content:space-between}}
+@media(max-width:650px){.pd-quickbar,.pd-section,.pd-lower-grid,.pd-feature-row{padding-left:13px;padding-right:13px}.pd-google{gap:4px}.pd-google button{padding:9px 11px;font-size:12px}.pd-company-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.pd-company{min-height:58px;font-size:10px;padding:7px 3px}.pd-lower-grid{grid-template-columns:1fr}.pd-tools{grid-template-columns:repeat(4,minmax(0,1fr))}.pd-tool{font-size:10px;min-height:65px}.pd-feature-row{grid-template-columns:repeat(2,minmax(0,1fr))}.pd-feature:last-child{grid-column:1/-1}.pd-section-head h3{font-size:16px}}
+</style>
+
+</head>
 <body>
 
 <header class="site-header"><div class="brand-lockup">
@@ -1813,6 +1844,35 @@ document.addEventListener('DOMContentLoaded',function(){const nav=document.query
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addBrandLogos,{once:true});else addBrandLogos();
 })();
+</script>
+
+
+<script id="professional-dashboard-v2-script">
+document.addEventListener('DOMContentLoaded',function(){
+ const nav=document.querySelector('.site-nav');
+ if(!nav||document.getElementById('pdQuickbar'))return;
+ const quick=document.createElement('section');quick.className='pd-quickbar';quick.id='pdQuickbar';
+ quick.innerHTML='<form class="pd-google" action="https://www.google.com/search" method="get" target="_blank" role="search"><span class="pd-google-mark" aria-hidden="true">G</span><input type="search" name="q" aria-label="Search Google" placeholder="Search Google or the web..."><button type="submit">Search ↗</button></form><a class="pd-premium" href="#earn-with-us"><span>👑 <b>InterviewSaathi Premium</b><span>Guided practice · Resume · Career tools</span></span><strong>₹149/mo</strong></a>';
+ nav.insertAdjacentElement('afterend',quick);
+ const hero=document.querySelector('.hero');
+ if(hero&&!document.getElementById('pdCompanySection')){
+  const companies=document.createElement('section');companies.className='pd-section';companies.id='pdCompanySection';
+  companies.innerHTML='<div class="pd-section-head"><h3>💼 Popular Company Career Sites</h3><a href="#jobs">Explore job categories →</a></div><div class="pd-company-row"><a class="pd-company" href="https://www.amazon.jobs/" target="_blank" rel="noopener">Amazon Careers</a><a class="pd-company" href="https://www.flipkartcareers.com/" target="_blank" rel="noopener">Flipkart Careers</a><a class="pd-company" href="https://careers.reliance.com/" target="_blank" rel="noopener">Reliance Careers</a><a class="pd-company" href="https://careers.tatacommunications.com/" target="_blank" rel="noopener">Tata Careers</a><a class="pd-company" href="https://careers.sbi.co.in/" target="_blank" rel="noopener">SBI Careers</a><a class="pd-company" href="https://www.hdfcbank.com/personal/about-us/careers" target="_blank" rel="noopener">HDFC Careers</a><a class="pd-company" href="https://www.infosys.com/careers/" target="_blank" rel="noopener">Infosys Careers</a><a class="pd-company" href="https://www.tcs.com/careers" target="_blank" rel="noopener">TCS Careers</a></div>';
+  hero.insertAdjacentElement('afterend',companies);
+ }
+ const jobs=document.querySelector('#jobCategoryGrid');
+ if(jobs&&!document.getElementById('pdLowerGrid')){
+  const lower=document.createElement('section');lower.className='pd-lower-grid';lower.id='pdLowerGrid';
+  lower.innerHTML='<div class="pd-panel"><div class="pd-section-head"><h3>⚡ Quick Tools & Services</h3><a href="./digital-services.html">All services →</a></div><div class="pd-tools"><a class="pd-tool" href="./services.html"><i>🪪</i>Aadhaar / PAN</a><a class="pd-tool" href="./services.html"><i>🏦</i>Banking</a><a class="pd-tool" href="./services.html"><i>📄</i>EPFO / PF</a><a class="pd-tool" href="./digital-services.html"><i>🌐</i>All Services</a></div></div><div class="pd-panel"><div class="pd-section-head"><h3>📢 Career & Job Updates</h3><a href="#daily-news">View updates →</a></div><p style="margin:4px 0 0;color:#64748b;font-size:13px">Government notifications, exam updates, private-sector opportunities and career news in one place.</p><a href="#government-jobs" style="display:inline-block;margin-top:9px;color:#1769df;font-weight:800;font-size:13px;text-decoration:none">Government Job Updates →</a></div>';
+  jobs.insertAdjacentElement('afterend',lower);
+ }
+ const lower=document.getElementById('pdLowerGrid');
+ if(lower&&!document.getElementById('pdFeatureRow')){
+  const features=document.createElement('section');features.className='pd-feature-row';features.id='pdFeatureRow';
+  features.innerHTML='<a class="pd-feature" href="#ai-assistant"><span>🤖</span>AI Interview Practice<small>Practice your answers</small></a><a class="pd-feature" href="#career-toolkit"><span>📄</span>Resume & Career Tools<small>Prepare professionally</small></a><a class="pd-feature" href="#interview-library"><span>📚</span>Interview Q&A<small>Hindi and English</small></a><a class="pd-feature" href="#daily-news"><span>📰</span>Daily News<small>Jobs and exams</small></a><a class="pd-feature" href="#quiz"><span>🏆</span>Quiz & Practice<small>Test your skills</small></a>';
+  lower.insertAdjacentElement('afterend',features);
+ }
+});
 </script>
 
 </body>
