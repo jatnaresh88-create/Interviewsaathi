@@ -1,4 +1,6 @@
-const CACHE_NAME = "interviewsaathi-shell-v13";
+
+const CACHE_NAME = "interviewsaathi-shell-v14";
+
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -16,40 +18,80 @@ const APP_SHELL = [
   "./assets/interviewsaathi-logo.svg",
   "./assets/app-icon.svg"
 ];
+
+// Install
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache =>
+      cache.addAll(APP_SHELL)
+    )
+  );
   self.skipWaiting();
 });
+
+// Activate
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
+    caches.keys().then(keys =>
+      Promise.all(
+        keys
+          .filter(key => key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      )
+    )
   );
   self.clients.claim();
 });
+
+// Fetch
 self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
-  const url = new URL(event.request.url);
+  const request = event.request;
+
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
+
   if (url.origin !== self.location.origin) return;
-  const isDocument = event.request.mode === "navigate" ||
-    url.pathname.endsWith(".html") || url.pathname.endsWith(".json");
-  if (isDocument) {
-    event.respondWith(fetch(event.request).then(response => {
-      if (response.ok && response.type === "basic") {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
-      }
-      return response;
-    }).catch(() => caches.match(event.request).then(cached => cached || caches.match("./index.html"))));
+
+  // HTML pages: Network first
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request)
+        .then(response => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(cache =>
+              cache.put(request, copy)
+            );
+          }
+          return response;
+        })
+        .catch(async () => {
+          return (
+            await caches.match(request)
+          ) || (
+            await caches.match("./index.html")
+          );
+        })
+    );
     return;
   }
-  event.respondWith(caches.match(event.request).then(cached => {
-    if (cached) return cached;
-    return fetch(event.request).then(response => {
-      if (response.ok && response.type === "basic") {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
-      }
-      return response;
-    });
-  }));
+
+  // Other files: Cache first
+  event.respondWith(
+    caches.match(request).then(cached => {
+      if (cached) return cached;
+
+      return fetch(request).then(response => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache =>
+            cache.put(request, copy)
+          );
+        }
+        return response;
+      });
+    })
+  );
 });
+
