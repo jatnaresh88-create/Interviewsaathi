@@ -1749,7 +1749,7 @@ document.addEventListener('DOMContentLoaded',function(){const nav=document.query
 @media(max-width:650px){.job-brand-logo{width:48px;height:38px}.job-brand-strip{gap:7px;padding:8px}}
 </style>
 <script id="brand-logo-category-upgrade">
-document.addEventListener('DOMContentLoaded',function(){
+(function(){
  const brands={
  private:[['Flipkart','flipkart.com'],['Amazon','amazon.in'],['Myntra','myntra.com'],['Meesho','meesho.com'],['Swiggy','swiggy.com'],['Zomato','zomato.com']],
  retail:[['Reliance Retail','relianceretail.com'],['DMart','dmartindia.com'],['Croma','croma.com'],['Tata CLiQ','tatacliq.com'],['Decathlon','decathlon.in'],['Shoppers Stop','shoppersstop.com']],
@@ -1761,20 +1761,24 @@ document.addEventListener('DOMContentLoaded',function(){
  fresher:[['Internshala','internshala.com'],['Apna','apna.co'],['Naukri','naukri.com'],['LinkedIn','linkedin.com'],['Indeed','indeed.com']],
  management:[['Aditya Birla','adityabirla.com'],['L&T','larsentoubro.com'],['Reliance','ril.com'],['Tata','tata.com'],['Amazon','amazon.in'],['Deloitte','deloitte.com']]
  };
- document.querySelectorAll('#jobCategoryGrid [data-job-card]').forEach(card=>{
-  const list=brands[card.dataset.category];if(!list||card.querySelector('.job-brand-strip'))return;
-  const strip=document.createElement('div');strip.className='job-brand-strip';
-  const caption=document.createElement('div');caption.className='job-brand-caption';caption.textContent='Popular companies & brands';strip.appendChild(caption);
-  list.forEach(([name,domain])=>{
-   const item=document.createElement('div');item.className='job-brand-logo';item.title=name;
-   const img=document.createElement('img');img.src='https://logo.clearbit.com/'+domain+'?size=96';img.alt=name+' logo';img.loading='lazy';
-   const fallback=document.createElement('span');fallback.textContent=name;
-   img.addEventListener('error',()=>{img.remove();item.appendChild(fallback)},{once:true});
-   item.appendChild(img);strip.appendChild(item);
+ function addBrandLogos(){
+  document.querySelectorAll('#jobCategoryGrid [data-job-card]').forEach(card=>{
+   const list=brands[(card.getAttribute('data-category')||'').toLowerCase()];
+   if(!list||card.querySelector('.job-brand-strip'))return;
+   const strip=document.createElement('div');strip.className='job-brand-strip';
+   const caption=document.createElement('div');caption.className='job-brand-caption';caption.textContent='Popular companies & brands';strip.appendChild(caption);
+   list.forEach(([name,domain])=>{
+    const item=document.createElement('div');item.className='job-brand-logo';item.title=name;
+    const img=document.createElement('img');img.src='https://www.google.com/s2/favicons?domain='+encodeURIComponent(domain)+'&sz=128';img.alt=name+' logo';img.loading='lazy';
+    const fallback=document.createElement('span');fallback.textContent=name;
+    img.addEventListener('error',function(){img.replaceWith(fallback)},{once:true});
+    item.appendChild(img);strip.appendChild(item);
+   });
+   const heading=card.querySelector('h3');if(heading)heading.insertAdjacentElement('afterend',strip);else card.appendChild(strip);
   });
-  const heading=card.querySelector('h3');if(heading)heading.insertAdjacentElement('afterend',strip);else card.appendChild(strip);
- });
-});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addBrandLogos,{once:true});else addBrandLogos();
+})();
 </script>
 
 </body>
