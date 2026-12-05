@@ -689,8 +689,7 @@ img,svg,video,iframe{max-width:100%}
 @media(max-width:600px){.job-explorer{margin:18px 10px 24px;padding:18px 13px;border-radius:17px}.job-explorer-heading{align-items:flex-start}.job-open-tag{display:none}.job-search-panel{grid-template-columns:1fr;padding:9px}.job-search-field,.job-select-field{min-height:44px}.job-search-submit{min-height:46px}.job-category-grid{grid-template-columns:1fr;gap:10px}.job-category-card{padding:15px}.job-category-card p{min-height:0}.job-results-heading h3{font-size:17px}}
 </style>
 
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1884041464137398"
-     crossorigin="anonymous"></script>
+
 </head>
 <body>
 
@@ -1210,7 +1209,7 @@ img,svg,video,iframe{max-width:100%}
 <section id="youtube-search" class="container" aria-labelledby="youtube-search-title">
   <h2 class="section-title" id="youtube-search-title">YouTube Video Search</h2>
   <div class="card youtube-search-card">
-    <p>Search educational videos and watch them here on InterviewSaathi.</p>
+    <p>Search educational videos on YouTube. Results will open securely in a new tab.</p>
     <form id="youtubeSearchForm" class="youtube-search-form">
       <input id="youtubeQuery" type="search" placeholder="Search YouTube videos..." aria-label="Search YouTube videos" required>
       <button type="submit">Search Videos</button>
@@ -1221,7 +1220,7 @@ img,svg,video,iframe{max-width:100%}
       <h3 id="youtubeNowPlaying">Now Playing</h3>
       <div class="youtube-player-frame"><iframe id="youtubePlayer" title="YouTube video player" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
     </div>
-    <p class="small">YouTube videos are provided by YouTube. Availability and playback depend on each video's embed settings.</p>
+    <p class="small">YouTube search opens the official YouTube website. Video availability and playback are controlled by YouTube.</p>
   </div>
 </section>
 <style>
@@ -1229,50 +1228,22 @@ img,svg,video,iframe{max-width:100%}
 </style>
 <script>
 (function(){
- const API_KEY = 'ADD_YOUTUBE_DATA_API_KEY_HERE';
- const form = document.getElementById('youtubeSearchForm');
+ const form=document.getElementById('youtubeSearchForm');
  if(!form || form.dataset.ready) return;
  form.dataset.ready='1';
  const queryInput=document.getElementById('youtubeQuery');
  const status=document.getElementById('youtubeSearchStatus');
  const results=document.getElementById('youtubeResults');
  const playerWrap=document.getElementById('youtubePlayerWrap');
- const player=document.getElementById('youtubePlayer');
- const nowPlaying=document.getElementById('youtubeNowPlaying');
- form.addEventListener('submit',async function(event){
+ form.addEventListener('submit',function(event){
   event.preventDefault();
   const q=queryInput.value.trim();
   if(!q)return;
-  if(API_KEY==='ADD_YOUTUBE_DATA_API_KEY_HERE'){
-   status.textContent='YouTube search is ready, but it needs a YouTube Data API key to show results inside this website. Please add the API key in the website code.';
-   results.innerHTML='';
-   return;
-  }
-  status.textContent='Searching YouTube...';results.innerHTML='';
-  try{
-   const url=new URL('https://www.googleapis.com/youtube/v3/search');
-   url.search=new URLSearchParams({part:'snippet',type:'video',maxResults:'9',q,key:API_KEY}).toString();
-   const response=await fetch(url);
-   const data=await response.json();
-   if(!response.ok)throw new Error(data.error?.message||'YouTube search failed.');
-   if(!data.items?.length){status.textContent='No videos found. Try another search.';return;}
-   status.textContent=data.items.length+' videos found. Select a video to play it here.';
-   data.items.forEach(item=>{
-    const id=item.id?.videoId;if(!id)return;
-    const card=document.createElement('article');card.className='youtube-result';
-    const button=document.createElement('button');button.type='button';
-    const img=document.createElement('img');img.src=item.snippet?.thumbnails?.medium?.url||item.snippet?.thumbnails?.default?.url||'';img.alt='';
-    const title=document.createElement('strong');title.textContent=item.snippet?.title||'YouTube video';
-    const channel=document.createElement('small');channel.textContent=item.snippet?.channelTitle||'YouTube';
-    button.append(img,title,channel);
-    button.addEventListener('click',()=>{
-     player.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0';
-     nowPlaying.textContent=title.textContent;playerWrap.hidden=false;
-     playerWrap.scrollIntoView({behavior:'smooth',block:'start'});
-    });
-    card.append(button);results.append(card);
-   });
-  }catch(error){status.textContent='Search error: '+error.message+'. Check the API key and YouTube API quota.';}
+  const searchUrl='https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+  status.textContent='Opening YouTube search results for: '+q;
+  results.innerHTML='';
+  playerWrap.hidden=true;
+  window.open(searchUrl,'_blank','noopener,noreferrer');
  });
 })();
 </script>
