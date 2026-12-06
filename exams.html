@@ -73,11 +73,10 @@ const count=document.getElementById('count');
 const searchButton=document.getElementById('search');
 
 function normalise(value){
-  return String(value||'')
-    .toLocaleLowerCase('hi')
-    .normalize('NFD')
-    .replace(/[\\u0300-\\u036f]/g,'')
-    .replace(/[^\\p{L}\\p{N}]+/gu,' ')
+  return String(value || '')
+    .toLowerCase()
+    .normalize('NFKC')
+    .replace(/\\s+/g, ' ')
     .trim();
 }
 function filter(){
