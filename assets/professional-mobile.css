@@ -1,16 +1,184 @@
+/* InterviewSaathi professional compact dashboard refresh */
+:root{--is-navy:#09264b;--is-blue:#1769df;--is-orange:#ff7417;--is-line:#e3eaf4}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif!important;background:#f3f6fb!important;color:#102544!important}
+.site-header{min-height:64px!important;padding:8px 3%!important;gap:10px!important}
+.site-header .brand-logo{min-width:0!important}
+.site-header .brand-mark{width:42px!important;height:42px!important;border-radius:13px!important}
+.site-header .brand-name{font-size:22px!important}
+.site-header .brand-name small{font-size:9px!important}
+.site-header .auth-entry{padding:8px 12px!important;font-size:12px!important;border-radius:20px!important}
+.site-nav{gap:5px 10px!important;padding:7px 10px!important;justify-content:center!important;flex-wrap:wrap!important}
+.site-nav a{font-size:12px!important;padding:6px 8px!important;border-radius:8px!important}
+.pd-quickbar{padding:8px 12px!important;gap:8px!important}
+.pd-google{max-width:460px!important;min-height:38px!important}
+.pd-google input{min-height:36px!important;padding:8px 12px!important;font-size:13px!important}
+.pd-google button{padding:8px 13px!important;font-size:12px!important}
+.pd-premium{max-width:460px!important;padding:8px 12px!important;border-radius:12px!important}
+.pd-premium strong{font-size:14px!important}
+.hero{padding:25px 3% 18px!important}
+.hero-inner{gap:16px!important}
+.hero h2{font-size:clamp(27px,3vw,42px)!important;line-height:1.12!important;margin:9px 0!important}
+.hero p{font-size:13px!important;line-height:1.5!important}
+.hero-kicker{font-size:11px!important;padding:6px 11px!important}
+.hero-3d-scene{min-height:210px!important;transform:scale(.82)!important}
+.hero-ai-panel{min-height:170px!important;padding:15px!important}
+.hero-tools{margin:9px auto 0!important}
+.hero-search{margin:11px auto 0!important;max-width:650px!important}
+.hero-search input{padding:10px 14px!important;font-size:13px!important}
+.hero-search button{padding:10px 15px!important}
+.pd-section{padding:12px 3%!important;margin:0!important}
+.pd-section-head{margin-bottom:8px!important}
+.pd-section-head h3{font-size:15px!important}
+.pd-company-row{gap:8px!important}
+.pd-company{min-height:46px!important;padding:9px!important;font-size:11px!important}
+.container{padding:14px 3%!important}
+.section-title{font-size:19px!important;margin:18px 0 10px!important}
+.job-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+.job-grid .card{min-height:0!important;padding:12px 9px!important;border-radius:13px!important}
+.job-grid .card h3{font-size:13px!important;line-height:1.3!important}
+.job-grid .card p{font-size:11px!important;line-height:1.45!important}
+.job-brand-strip{gap:6px!important;padding:7px!important;margin:9px 0 2px!important}
+.job-brand-logo{width:38px!important;height:34px!important;padding:4px!important}
+.job-brand-caption{font-size:9px!important}
+.premium-reference-bar{margin:10px 0 13px!important;padding:10px 13px!important;border-radius:13px!important}
+.premium-reference-bar strong{font-size:16px!important}
+.premium-reference-bar span{font-size:11px!important}
+.premium-reference-bar a{padding:8px 12px!important;font-size:11px!important}
+.pd-lower-grid{gap:10px!important;margin:12px 0!important}
+.pd-panel{padding:13px!important;border-radius:13px!important}
+.pd-feature-row{gap:8px!important;margin:10px 0!important}
+.pd-feature{padding:10px!important;font-size:12px!important;border-radius:12px!important}
+.ai-orbit-button{width:58px!important;height:58px!important;right:12px!important;bottom:82px!important;top:auto!important}
+.ai-orbit-core{font-size:19px!important}
+footer{padding:18px 12px!important}
+@media(max-width:700px){
+ .site-header{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;padding:8px 10px!important}
+ .site-header .brand-lockup{flex:1 1 100%!important;justify-content:center!important}
+ .site-header .header-actions{margin:4px auto 0!important}
+ .site-nav{order:3!important;flex:1 1 100%!important;display:flex!important;gap:4px 6px!important;padding:6px 4px!important}
+ .site-nav a{font-size:10px!important;padding:6px 7px!important}
+ .pd-quickbar{padding:7px 10px!important}
+ .pd-google{width:100%!important}
+ .pd-premium{width:100%!important}
+ .hero{padding:20px 13px 15px!important}
+ .hero-inner{grid-template-columns:1fr!important;gap:8px!important}
+ .hero-copy{text-align:left!important}
+ .hero h2{font-size:29px!important;letter-spacing:-.6px!important}
+ .hero-3d-scene{min-height:155px!important;transform:scale(.7)!important;margin:-18px 0!important}
+ .hero-ai-panel{min-height:130px!important}
+ .hero-search{display:flex!important;gap:7px!important}
+ .hero-search input{min-width:0!important}
+ .hero-search button{width:auto!important;margin:0!important}
+ .pd-company-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .container{padding:12px 10px!important}
+ .job-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .job-grid .card{padding:10px 8px!important}
+ .job-grid .card h3{font-size:12px!important}
+ .job-brand-logo{width:35px!important;height:32px!important}
+ .premium-reference-bar{gap:6px!important}
+ .premium-reference-bar span{flex:1 1 100%!important}
+ .pd-lower-grid{grid-template-columns:1fr!important}
+ .pd-feature-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .section-title{font-size:18px!important}
+}
+@media(max-width:380px){
+ .site-nav a{font-size:9px!important;padding:5px 6px!important}
+ .hero h2{font-size:25px!important}
+ .job-grid .card h3{font-size:11px!important}
+ .job-brand-logo{width:31px!important;height:29px!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 
-/* Rotating NEW badges for Daily News and Daily Job folders */
-#daily-news::after,
-#government-jobs::after{
+/* GoNexa Premium Experience — unified professional visual system */
+:root{--gx-ink:#102544;--gx-navy:#09264b;--gx-blue:#1764c0;--gx-orange:#ff650d;--gx-muted:#68788f;--gx-line:#e5ebf3;--gx-bg:#f4f7fb;--gx-shadow:0 10px 30px rgba(9,38,75,.07);--gx-radius:18px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--gx-bg)!important;color:var(--gx-ink)!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;line-height:1.6}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ff9b61!important;outline-offset:3px}
+.ref-head{position:relative;z-index:30;display:flex;align-items:center;gap:22px;padding:14px clamp(16px,4vw,64px);background:rgba(255,255,255,.98);border-bottom:1px solid var(--gx-line);box-shadow:0 5px 20px rgba(9,38,75,.045)}
+.ref-head .brand-logo img{width:clamp(170px,21vw,285px);max-width:100%;max-height:58px;object-fit:contain}
+.ref-search{max-width:620px;min-height:48px;border:1px solid #dce5f0;border-radius:14px;background:#f8fafd;padding:4px 12px;transition:border-color .2s,box-shadow .2s}
+.ref-search:focus-within{border-color:var(--gx-blue);box-shadow:0 0 0 4px rgba(23,100,192,.1)}
+.ref-search input{font-size:14px;color:var(--gx-ink)}
+.ref-premium{background:linear-gradient(115deg,#102f60,#174f98 75%,#f07825);border:1px solid rgba(255,255,255,.18);border-radius:13px;padding:12px 17px;box-shadow:0 7px 18px rgba(9,38,75,.16);transition:transform .2s,box-shadow .2s}
+.ref-premium:hover{transform:translateY(-2px);box-shadow:0 11px 24px rgba(9,38,75,.2)}
+.ref-nav{position:sticky;top:0;z-index:25;min-height:50px;background:var(--gx-navy);padding:0 clamp(8px,3vw,44px);box-shadow:0 7px 18px rgba(9,38,75,.12);scrollbar-width:thin}
+.ref-nav a{font-size:13px;padding:15px 17px;color:#edf5ff;transition:background .18s,color .18s}
+.ref-nav a:hover{background:#174f91;color:#fff}
+.ref-nav a:first-child{background:var(--gx-orange);color:#fff}
+.ref-dashboard{max-width:1440px;margin:22px auto 34px;padding:0 clamp(12px,2.2vw,30px)}
+.ref-hero-row{gap:18px;grid-template-columns:minmax(0,2.35fr) minmax(245px,.85fr)}
+.ref-hero{min-height:285px;border-radius:22px;padding:clamp(22px,3vw,40px);background:linear-gradient(115deg,#071c38 0%,#103c70 64%,#1764a1 100%);box-shadow:0 16px 34px rgba(9,38,75,.16)}
+.ref-hero:after{opacity:.82;right:4%;font-size:clamp(95px,11vw,150px)}
+.ref-hero h1,.ref-hero h2{font-size:clamp(27px,3vw,42px);line-height:1.15;letter-spacing:-.7px}
+.ref-hero p{color:#dbe8f7;max-width:560px}
+.ref-hero-copy{z-index:1;max-width:700px}
+.ref-panel,.ref-feature,.ref-discovery-grid>a,.pd-panel,.pd-feature,.ref-premium-card{border:1px solid var(--gx-line);border-radius:var(--gx-radius);background:#fff;box-shadow:var(--gx-shadow)}
+.ref-panel{padding:clamp(17px,2.2vw,26px);margin-top:18px!important}
+.ref-title{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--gx-navy);font-size:clamp(18px,2vw,23px);letter-spacing:-.3px}
+.ref-title a{font-size:12px;color:var(--gx-blue);text-decoration:none;white-space:nowrap}
+.discovery-intro{color:var(--gx-muted);font-size:13px;margin:5px 0 16px}
+.ref-discovery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ref-discovery-grid>a{display:flex;min-height:112px;flex-direction:column;justify-content:center;align-items:flex-start;padding:16px;text-decoration:none;color:var(--gx-ink);transition:transform .18s,border-color .18s,box-shadow .18s}
+.ref-discovery-grid>a:hover{transform:translateY(-3px);border-color:#b9cde5;box-shadow:0 14px 26px rgba(9,38,75,.1)}
+.ref-discovery-grid>a>span{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#edf4ff;font-size:20px;margin-bottom:8px}
+.ref-discovery-grid>a b{font-size:14px;color:var(--gx-navy)}
+.ref-discovery-grid>a small{font-size:11px;color:var(--gx-muted);margin-top:3px}
+.pd-quickbar{gap:12px;margin:0 auto 18px;padding:14px;border:1px solid var(--gx-line);border-radius:17px;background:#fff;box-shadow:var(--gx-shadow)}
+.pd-google{border:1px solid #dce5f0;border-radius:13px;background:#f8fafd}
+.pd-premium{border-radius:13px;background:linear-gradient(110deg,#09264b,#174f98);box-shadow:0 6px 16px rgba(9,38,75,.13)}
+.pd-section,.pd-panel{padding:18px;border:1px solid var(--gx-line);border-radius:var(--gx-radius);background:#fff;box-shadow:var(--gx-shadow)}
+.pd-section-head h3{color:var(--gx-navy);font-size:18px}
+.pd-company,.pd-tool,.pd-feature{border:1px solid var(--gx-line);border-radius:13px;background:#fff;color:var(--gx-ink);transition:transform .18s,box-shadow .18s}
+.pd-company:hover,.pd-tool:hover,.pd-feature:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(9,38,75,.09)}
+.section-title{color:var(--gx-navy);font-weight:850;letter-spacing:-.45px}
+.job-search-panel{border:1px solid var(--gx-line);border-radius:16px;box-shadow:var(--gx-shadow)}
+.job-search-submit{background:var(--gx-orange)!important;border-radius:12px}
+.job-grid .card,.interview-category,.tool-card,.revenue-card{border:1px solid var(--gx-line);border-radius:16px;box-shadow:0 7px 22px rgba(9,38,75,.055);transition:transform .18s,box-shadow .18s}
+.job-grid .card:hover,.interview-category:hover,.tool-card:hover,.revenue-card:hover{transform:translateY(-2px);box-shadow:0 13px 28px rgba(9,38,75,.09)}
+.interview-category{border-left:4px solid var(--gx-blue);background:#fff}
+.interview-category h3{color:var(--gx-navy)}
+.interview-category details{border:1px solid #e9eef5;border-radius:11px;background:#fbfcfe;margin:7px 0;padding:12px}
+.interview-category summary{color:#193b68}
+.ref-premium-card{display:flex;flex-wrap:wrap;gap:10px;padding:16px 20px}
+.ref-premium-card p{display:inline-flex;align-items:center;white-space:normal;line-height:1.3}
+.revenue-section{padding:clamp(18px,3vw,30px);background:linear-gradient(140deg,#fff,#f4f8ff);border:1px solid var(--gx-line);box-shadow:var(--gx-shadow)}
+.revenue-card{background:#fff}
+.revenue-cta{background:var(--gx-blue);border-radius:11px}
+@media(max-width:900px){.ref-head{gap:12px;flex-wrap:wrap}.ref-search{order:3;flex-basis:100%;max-width:none}.ref-hero-row{grid-template-columns:1fr}.ref-hero{min-height:245px}.ref-discovery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.ref-head{padding:10px 13px;justify-content:center}.ref-head .brand-logo img{width:190px;max-height:48px}.ref-premium{margin-left:auto;padding:10px 12px;font-size:12px}.ref-search{min-height:44px}.ref-nav{min-height:46px}.ref-nav a{font-size:12px;padding:13px 12px}.ref-dashboard{margin:12px auto 24px;padding:0 11px}.ref-hero{min-height:235px;padding:22px 18px;border-radius:17px}.ref-hero:after{right:-5px;bottom:-12px;font-size:95px;opacity:.35}.ref-title{align-items:flex-start;font-size:18px}.ref-title a{font-size:11px}.ref-panel{padding:15px;margin-top:13px!important;border-radius:15px}.ref-discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ref-discovery-grid>a{min-height:104px;padding:12px;border-radius:13px}.ref-discovery-grid>a b{font-size:13px}.ref-discovery-grid>a small{font-size:10px}.pd-quickbar{padding:10px;gap:9px}.pd-panel{padding:14px;border-radius:15px}.job-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.job-grid .card{min-height:112px!important}.ref-premium-card{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+
+/* Temporary launch mode: hide all paid/premium promotions until monetization is ready */
+.ref-premium,
+.ref-premium-card,
+.pd-premium,
+.premium-reference-bar,
+#earn-with-us,
+.revenue-section,
+#premiumPayBtn,
+#trialPayBtn,
+#paymentStatus{display:none!important}
+.ref-hero-row{grid-template-columns:minmax(0,1fr)!important}
+.ref-hero{width:100%}
+.pd-quickbar{display:block}
+.pd-google{width:100%;max-width:none}
+
+
+/* Rotating NEW badges beside the Daily News and Daily Job folder headings */
+#daily-news.section-title::after,
+#government-jobs.section-title::after{
   content:"NEW";
-  display:inline-grid;
-  place-items:center;
-  width:38px;
-  height:38px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:36px;
+  height:36px;
   margin-left:10px;
   vertical-align:middle;
-  border:2px dashed #ff650d;
+  border:2px solid #ff650d;
   border-radius:50%;
   background:#fff3e9;
   color:#e95708;
@@ -18,7 +186,10 @@
   font-weight:900;
   letter-spacing:.4px;
   box-shadow:0 2px 9px #ff650d26;
-  animation:gonexaNewSpin 5s linear infinite;
+  animation:gonexaNewSpin 4s linear infinite;
 }
 @keyframes gonexaNewSpin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){#daily-news::after,#government-jobs::after{animation:none}}
+@media(prefers-reduced-motion:reduce){
+  #daily-news.section-title::after,
+  #government-jobs.section-title::after{animation:none}
+}
