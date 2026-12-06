@@ -860,7 +860,7 @@ body{background:#f2f6fc!important;color:#102544}
  <div class="ref-discovery-grid">
   <a href="https://www.google.com/search?q=India+cricket+latest+news" target="_blank" rel="noopener"><span>🏏</span><b>क्रिकेट और खेल</b><small>मैच, स्कोर और समाचार</small></a>
   <a href="https://www.imdb.com/" target="_blank" rel="noopener"><span>🎬</span><b>फिल्में और मनोरंजन</b><small>फिल्में, कलाकार, रेटिंग</small></a>
-  <a href="https://www.youtube.com/" target="_blank" rel="noopener"><span>▶️</span><b>YouTube वीडियो</b><small>वीडियो और गाने</small></a>
+  <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube वीडियो खोलें"><span class="gonexa-youtube-mark" aria-hidden="true"><svg viewBox="0 0 48 34" focusable="false"><rect x="1" y="1" width="46" height="32" rx="9" fill="#FF0033"/><path d="M20 10.5L32 17L20 23.5V10.5Z" fill="#fff"/></svg></span><b>YouTube वीडियो</b><small>वीडियो और गाने</small></a>
   <a href="https://www.nseindia.com/" target="_blank" rel="noopener"><span>📈</span><b>शेयर मार्केट</b><small>NSE और बाजार अपडेट</small></a>
   <a href="https://www.google.com/search?q=gold+rate+today+India" target="_blank" rel="noopener"><span>🪙</span><b>सोना-चाँदी भाव</b><small>आज के भाव खोजें</small></a>
   <a href="https://trends.google.com/trends/trendingsearches/daily?geo=IN" target="_blank" rel="noopener"><span>🔎</span><b>आज के ट्रेंड</b><small>भारत में लोकप्रिय सर्च</small></a>
@@ -2175,6 +2175,15 @@ document.addEventListener('DOMContentLoaded',function(){
   }
   .ref-dashboard .ref-cat span { font-size:25px !important; }
 }
+</style>
+
+
+<style id="gonexa-search-cleanup-youtube-icon">
+/* Keep the Google search field in the top header only; remove duplicate lower search bars. */
+.google-search-panel,
+.hero-search { display:none !important; }
+.gonexa-youtube-mark{display:inline-flex!important;align-items:center;justify-content:center;width:42px;height:32px;line-height:1;vertical-align:middle}
+.gonexa-youtube-mark svg{display:block;width:42px;height:30px}
 </style>
 
 </body>
