@@ -2465,7 +2465,7 @@ document.addEventListener('DOMContentLoaded',function(){
  if(!panel||!frame)return;
  panel.addEventListener('toggle',function(){
    if(!panel.open)return;
-   if(!frame.src)frame.src=frame.dataset.src;
+   if(!frame.getAttribute('src'))frame.setAttribute('src',frame.dataset.src);
    const resize=function(){
      try{const h=frame.contentDocument.documentElement.scrollHeight; if(h>0)frame.style.height=(h+24)+'px';}catch(e){}
    };
