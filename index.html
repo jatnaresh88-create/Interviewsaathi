@@ -1470,16 +1470,17 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
     <div>
       <span class="owner-label">Founder &amp; Creator</span>
       <h3 class="owner-name">Naresh Sanwal</h3>
-      <p><strong>GoNexa</strong></p>
+      <p><strong>GoNexa — Jobs, Interview &amp; Career Platform</strong></p>
     </div>
     <div>
       <div class="owner-meta">
-        <span><strong>Education:</strong> B.A., B.Ed., CTET, MBA</span>
+        <span><strong>Education:</strong> Graduate, PGDCA</span>
+        <span><strong>Experience:</strong> Around 10 years in Retail</span>
         <span><strong>Profession:</strong> Business Development Manager</span>
-        <span><strong>Based in:</strong> Bansur, Rajasthan, India</span>
+        <span><strong>Focus Areas:</strong> Retail Operations, Sales, Business Development &amp; Interview Preparation</span>
       </div>
-      <p>Naresh Sanwal is the founder and creator of GoNexa, a career-preparation platform designed to help job seekers prepare with confidence. The platform brings together interview questions, detailed sample answers, job-related resources and practical career guidance in Hindi and English.</p>
-      <p>GoNexa’s mission is to make useful interview preparation and career information easier to access for every job seeker.</p>
+      <p>Naresh Sanwal is the founder and creator of GoNexa. With around 10 years of retail experience and professional exposure to business development, sales and store operations, he understands the practical challenges job seekers face while preparing for interviews and finding career opportunities.</p>
+      <p>He created GoNexa to bring job resources, company-wise interview questions, preparation guidance and useful online services together in one easy-to-use platform, with a focus on making career information accessible in Hindi and English.</p>
     </div>
   </article>
 </section>
@@ -2595,3 +2596,30 @@ document.addEventListener('DOMContentLoaded',function(){
 </style>
 
 <style id="gonexa-about-author-red-nav">.ref-nav a.about-author-nav{margin-left:7px;padding:10px 15px;border-radius:999px;background:linear-gradient(135deg,#ff4545,#c90025);color:#fff!important;font-weight:900;box-shadow:0 3px 12px #ff263b55;border:1px solid #ff8b98}.ref-nav a.about-author-nav:hover{background:linear-gradient(135deg,#ff6666,#a90020);transform:translateY(-1px)}@media(max-width:600px){.ref-nav a.about-author-nav{padding:9px 12px;margin-left:4px}}</style>
+
+
+<script id="gonexa-about-author-navigation-fix">
+document.addEventListener('DOMContentLoaded',function(){
+ const section=document.getElementById('about-author');
+ const links=document.querySelectorAll('.ref-nav a[href="#about-author"],.site-nav a[href="#about-author"]');
+ if(!section)return;
+ links.forEach(function(link){
+  link.addEventListener('click',function(event){
+   event.preventDefault();
+   section.hidden=false;
+   section.scrollIntoView({behavior:'smooth',block:'start'});
+   history.replaceState(null,'','#about-author');
+  });
+ });
+});
+</script>
+<style id="gonexa-about-author-profile-style">
+#about-author{max-width:1180px;margin:24px auto;padding:22px;background:linear-gradient(135deg,#fff,#fff5f5);border:1px solid #ffd0d5;border-radius:18px;scroll-margin-top:18px}
+#about-author .owner-card{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(0,2fr);gap:20px;border:1px solid #f2d7db;box-shadow:0 8px 24px #9f12391a}
+#about-author .owner-label{display:inline-block;background:#ffe3e7;color:#b42336;padding:7px 12px;border-radius:20px;font-weight:800}
+#about-author .owner-name{font-size:26px;color:#a9142b;margin:12px 0 6px}
+#about-author .owner-meta{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+#about-author .owner-meta span{background:#fff0f1;border:1px solid #ffd5da;border-radius:10px;padding:8px 10px;color:#6f1d2b;font-size:13px}
+#about-author p{line-height:1.65;color:#465368}
+@media(max-width:650px){#about-author{padding:12px;margin:14px 8px}#about-author .owner-card{grid-template-columns:1fr;gap:8px}#about-author .owner-name{font-size:22px}}
+</style>
