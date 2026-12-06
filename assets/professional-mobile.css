@@ -149,3 +149,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:900px){.ref-head{gap:12px;flex-wrap:wrap}.ref-search{order:3;flex-basis:100%;max-width:none}.ref-hero-row{grid-template-columns:1fr}.ref-hero{min-height:245px}.ref-discovery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.ref-head{padding:10px 13px;justify-content:center}.ref-head .brand-logo img{width:190px;max-height:48px}.ref-premium{margin-left:auto;padding:10px 12px;font-size:12px}.ref-search{min-height:44px}.ref-nav{min-height:46px}.ref-nav a{font-size:12px;padding:13px 12px}.ref-dashboard{margin:12px auto 24px;padding:0 11px}.ref-hero{min-height:235px;padding:22px 18px;border-radius:17px}.ref-hero:after{right:-5px;bottom:-12px;font-size:95px;opacity:.35}.ref-title{align-items:flex-start;font-size:18px}.ref-title a{font-size:11px}.ref-panel{padding:15px;margin-top:13px!important;border-radius:15px}.ref-discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ref-discovery-grid>a{min-height:104px;padding:12px;border-radius:13px}.ref-discovery-grid>a b{font-size:13px}.ref-discovery-grid>a small{font-size:10px}.pd-quickbar{padding:10px;gap:9px}.pd-panel{padding:14px;border-radius:15px}.job-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.job-grid .card{min-height:112px!important}.ref-premium-card{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+
+/* Temporary launch mode: hide all paid/premium promotions until monetization is ready */
+.ref-premium,
+.ref-premium-card,
+.pd-premium,
+.premium-reference-bar,
+#earn-with-us,
+.revenue-section,
+#premiumPayBtn,
+#trialPayBtn,
+#paymentStatus{display:none!important}
+.ref-hero-row{grid-template-columns:minmax(0,1fr)!important}
+.ref-hero{width:100%}
+.pd-quickbar{display:block}
+.pd-google{width:100%;max-width:none}
