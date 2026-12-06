@@ -2229,6 +2229,58 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>
 
+
+<style id="gonexa-feature-row-mobile-fix">
+/* Five compact feature shortcuts in one horizontal row */
+.ref-features{
+  display:grid !important;
+  grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+  gap:8px !important;
+  align-items:stretch;
+  margin:12px 0 !important;
+  min-width:0;
+}
+.ref-feature{
+  display:flex !important;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-width:0 !important;
+  min-height:92px;
+  padding:10px 5px !important;
+  margin:0 !important;
+  text-align:center;
+  line-height:1.25;
+  overflow-wrap:anywhere;
+  font-size:clamp(9px,1.35vw,12px) !important;
+}
+.ref-feature span{display:block;font-size:23px;line-height:1.1}
+.ref-feature small{display:block;font-size:10px;line-height:1.2;font-weight:500}
+@media(max-width:600px){
+  .ref-features{
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    overflow-x:auto !important;
+    overflow-y:hidden;
+    gap:7px !important;
+    padding:2px 1px 8px;
+    scrollbar-width:thin;
+    -webkit-overflow-scrolling:touch;
+  }
+  .ref-feature{
+    flex:0 0 108px !important;
+    width:108px;
+    min-height:86px;
+    padding:9px 5px !important;
+    font-size:11px !important;
+  }
+  .ref-feature span{font-size:22px}
+  .ref-feature small{font-size:9px}
+  .ref-feature:last-child{grid-column:auto !important}
+}
+</style>
+
 </body>
 </html>
 
