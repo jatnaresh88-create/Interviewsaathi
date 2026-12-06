@@ -1048,20 +1048,19 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
  <p class="small">नोट: खबरों के शीर्षक और लिंक RSS स्रोतों से लिए जाते हैं। यह समाचार प्रकाशक नहीं है; पूरी खबर, संदर्भ और अपडेट के लिए मूल स्रोत देखें। Feed रोज़ाना लगभग सुबह 8 बजे (IST) refresh होती है।</p>
 </div>
 
-<h2 class="section-title" id="government-jobs">🏛️ Government Job Updates | सरकारी नौकरी अपडेट</h2>
+<h2 class="section-title" id="government-jobs">🏛️ सरकारी नौकरी अपडेट</h2>
 <div class="card">
-  <h3>Latest All-India Recruitment Updates</h3>
-  <p>नई भर्ती की सुर्खियाँ RSS से हर 6 घंटे में प्राप्त करने का सिस्टम तैयार है। Aggregator से मिली हर पोस्ट को पहले जाँच के लिए दिखाया जाएगा। आवेदन से पहले विभाग की Official Notification अवश्य खोलें।</p>
+  <div class="gov-intro"><span class="gov-intro-icon">🇮🇳</span><div><h3>भारत की नई सरकारी भर्तियाँ</h3><p>केंद्र और राज्य सरकार की भर्ती सूचनाएँ एक जगह। आवेदन करने से पहले आधिकारिक नोटिफिकेशन जरूर जाँचें।</p></div></div>
   <div class="jobs-tools">
     <button class="jobs-btn" id="refreshGovernmentJobs" type="button">↻ अपडेट रीफ्रेश करें</button>
-    <button class="jobs-btn" id="enableJobNotifications" type="button">🔔 Enable Website Alerts</button>
+    <button class="jobs-btn" id="enableJobNotifications" type="button">🔔 नोटिफिकेशन चालू करें</button>
     <span class="jobs-status" id="jobsLastUpdated" aria-live="polite">Latest updates loading…</span>
   </div>
   <div id="governmentJobsList" class="job-list" aria-live="polite">
     <p>सरकारी नौकरी अपडेट लोड हो रहे हैं…</p>
   </div>
-  <div class="jobs-email-note">
-    <strong>📧 Get job alerts by email</strong>
+  <div class="jobs-email-note" style="display:none">
+    <strong>📧 ईमेल पर नौकरी अलर्ट</strong>
     <form id="jobAlertSubscribeForm" class="jobs-tools">
       <input id="jobAlertEmail" type="email" placeholder="Enter your email address" required style="flex:1;min-width:190px;padding:11px;border:1px solid #ccd5e5;border-radius:8px">
       <button class="jobs-btn" type="submit">Subscribe</button>
@@ -1070,8 +1069,8 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
   </div>
 </div>
 <div class="card">
-  <h3>Official Government Recruitment Portals</h3>
-  <p>इन official portals पर मूल नोटिफिकेशन, eligibility, application fee और apply link की पुष्टि करें।</p>
+  <h3>सरकारी भर्ती की आधिकारिक वेबसाइटें</h3>
+  <p>अंतिम जानकारी, पात्रता, फीस और आवेदन के लिए विभाग की वेबसाइट देखें।</p>
   <div class="portal-grid">
     <p><a href="https://www.ncs.gov.in/pages/govt-job-vacancies.aspx" target="_blank" rel="noopener">National Career Service – Government Vacancies</a></p>
     <p><a href="https://upsc.gov.in/examinations/active-exams" target="_blank" rel="noopener">UPSC – Active Examinations</a></p>
@@ -2417,14 +2416,25 @@ document.addEventListener('DOMContentLoaded',function(){
 
 
 <style id="government-jobs-feed-style">
-#governmentJobsList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-#governmentJobsList .gov-job-card{background:#fff;border:1px solid #e3eaf5;border-radius:14px;padding:15px;box-shadow:0 5px 18px rgba(25,55,100,.06);min-width:0}
-#governmentJobsList .gov-job-card h4{margin:8px 0;color:#17345f;font-size:16px;line-height:1.45}
-#governmentJobsList .gov-job-meta{display:flex;flex-wrap:wrap;gap:7px;color:#64748b;font-size:12px}
-#governmentJobsList .gov-job-tag{display:inline-block;background:#fff5df;color:#895900;border-radius:20px;padding:4px 8px;font-size:11px;font-weight:800}
-#governmentJobsList .gov-job-summary{color:#475569;font-size:13px;line-height:1.6;margin:8px 0}
-#governmentJobsList .gov-job-card a{display:inline-block;margin-top:6px;color:#1769df;font-weight:800;text-decoration:none}
-@media(max-width:640px){#governmentJobsList{grid-template-columns:1fr}}
+#government-jobs + .card{border:1px solid #e4ebf5;border-radius:18px;padding:clamp(14px,3vw,22px);background:linear-gradient(180deg,#fff 0%,#f9fbff 100%);box-shadow:0 8px 26px rgba(25,55,100,.07)}
+.gov-intro{display:flex;align-items:center;gap:13px;margin-bottom:15px}
+.gov-intro-icon{width:48px;height:48px;flex:0 0 48px;border-radius:15px;background:#eaf2ff;display:grid;place-items:center;font-size:25px}
+.gov-intro h3{margin:0 0 4px;color:#17345f;font-size:19px}
+.gov-intro p{margin:0;color:#64748b;font-size:13px;line-height:1.55}
+#governmentJobsList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:14px}
+#governmentJobsList .gov-job-card{position:relative;background:#fff;border:1px solid #e5ebf4;border-radius:15px;padding:15px;box-shadow:0 4px 15px rgba(25,55,100,.045);min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+#governmentJobsList .gov-job-card:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:4px;background:#3977df}
+#governmentJobsList .gov-job-meta{display:flex;flex-wrap:wrap;gap:7px;color:#64748b;font-size:11px;margin-bottom:9px}
+#governmentJobsList .gov-job-tag{display:inline-flex;background:#eef5ff;color:#2459a6;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:800}
+#governmentJobsList .gov-job-card h4{margin:9px 0;color:#18365f;font-size:15px;line-height:1.5;font-weight:800}
+#governmentJobsList .gov-job-summary{color:#596579;font-size:12px;line-height:1.65;margin:0 0 12px}
+#governmentJobsList .gov-job-card a{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding:9px 12px;border-radius:9px;background:#1f5fc4;color:#fff;font-size:12px;font-weight:800;text-decoration:none}
+#governmentJobsList .gov-job-card a:active{transform:scale(.98)}
+#governmentJobsList .gov-more-wrap{grid-column:1/-1;text-align:center;padding:5px}
+#governmentJobsList .gov-more-btn{border:1px solid #cbd9ee;background:#f2f6fd;color:#1c4f9a;border-radius:10px;padding:10px 18px;font-weight:800}
+#jobsLastUpdated{font-size:12px;color:#64748b}
+#refreshGovernmentJobs{border-radius:10px;padding:10px 13px}
+@media(max-width:640px){#governmentJobsList{grid-template-columns:1fr;gap:10px}#governmentJobsList .gov-job-card{padding:14px 14px 14px 17px}#governmentJobsList .gov-job-card h4{font-size:14px}}
 </style>
 <script id="government-jobs-feed-script">
 (function(){
@@ -2432,6 +2442,7 @@ document.addEventListener('DOMContentLoaded',function(){
   const status=document.getElementById('jobsLastUpdated');
   if(!list||!status)return;
   const refreshButton=document.getElementById('refreshGovernmentJobs');
+  let allJobs=[],showAll=false;
   const dateText=value=>{
     const date=new Date(value);
     return Number.isNaN(date.getTime())?'तारीख उपलब्ध नहीं':date.toLocaleDateString('hi-IN',{day:'numeric',month:'short',year:'numeric'});
@@ -2442,40 +2453,56 @@ document.addEventListener('DOMContentLoaded',function(){
     if(text!==undefined)el.textContent=text;
     return el;
   };
+  function renderJobs(){
+    list.replaceChildren();
+    const visible=showAll?allJobs:allJobs.slice(0,6);
+    visible.forEach(job=>{
+      const card=node('article','gov-job-card');
+      const meta=node('div','gov-job-meta');
+      meta.append(node('span','', '📅 '+dateText(job.published_at)));
+      meta.append(node('span','', '🇮🇳 अखिल भारतीय भर्ती'));
+      card.append(meta,node('span','gov-job-tag','सूचना · आधिकारिक पुष्टि जरूरी'),node('h4','',job.title||'सरकारी भर्ती अपडेट'));
+      if(job.summary){
+        const summary=job.summary.replace(/\s+/g,' ').trim();
+        card.appendChild(node('p','gov-job-summary',summary.length>185?summary.slice(0,182)+'…':summary));
+      }
+      const link=document.createElement('a');
+      link.href=job.source_url||'#';link.target='_blank';link.rel='noopener noreferrer';
+      link.textContent='पूरी जानकारी देखें ↗';
+      card.appendChild(link);list.appendChild(card);
+    });
+    if(allJobs.length>6){
+      const wrap=node('div','gov-more-wrap');
+      const button=node('button','gov-more-btn',showAll?'कम दिखाएँ':'और '+(allJobs.length-6)+' भर्तियाँ देखें');
+      button.type='button';
+      button.addEventListener('click',()=>{showAll=!showAll;renderJobs();});
+      wrap.appendChild(button);list.appendChild(wrap);
+    }
+  }
   async function loadGovernmentJobs(){
     if(refreshButton){refreshButton.disabled=true;refreshButton.textContent='लोड हो रहा है…';}
-    status.textContent='सरकारी भर्ती अपडेट लोड हो रहे हैं…';
+    status.textContent='भर्ती सूचनाएँ लोड हो रही हैं…';
     list.replaceChildren(node('p','', 'कृपया प्रतीक्षा करें…'));
     try{
       const response=await fetch('./jobs.json?updated='+Date.now(),{cache:'no-store'});
       if(!response.ok)throw new Error('HTTP '+response.status);
       const data=await response.json();
-      const jobs=Array.isArray(data.jobs)?data.jobs:[];
-      jobs.sort((a,b)=>new Date(b.published_at||0)-new Date(a.published_at||0));
-      list.replaceChildren();
-      if(!jobs.length){
-        list.appendChild(node('p','', 'अभी नई भर्ती सूची उपलब्ध नहीं है। कुछ समय बाद फिर जाँचें या नीचे दिए गए सरकारी पोर्टल देखें।'));
-        status.textContent='फीड में अभी कोई भर्ती उपलब्ध नहीं';
+      allJobs=Array.isArray(data.jobs)?data.jobs:[];
+      allJobs.sort((a,b)=>new Date(b.published_at||0)-new Date(a.published_at||0));
+      showAll=false;
+      if(!allJobs.length){
+        list.appendChild(node('p','', 'अभी कोई नई भर्ती सूचना उपलब्ध नहीं है। कुछ समय बाद फिर जाँचें।'));
+        status.textContent='फिलहाल कोई नई सूचना नहीं';
         return;
       }
-      jobs.slice(0,30).forEach(job=>{
-        const card=node('article','gov-job-card');
-        const meta=node('div','gov-job-meta');
-        meta.append(node('span','',dateText(job.published_at)),node('span','',job.source_name||'भर्ती अपडेट'));
-        card.append(meta,node('span','gov-job-tag','आधिकारिक पुष्टि जरूरी'),node('h4','',job.title||'सरकारी भर्ती अपडेट'));
-        if(job.summary)card.appendChild(node('p','gov-job-summary',job.summary.length>260?job.summary.slice(0,257)+'…':job.summary));
-        const link=document.createElement('a');
-        link.href=job.source_url||'#';link.target='_blank';link.rel='noopener noreferrer';
-        link.textContent='भर्ती का विवरण देखें ↗';
-        card.appendChild(link);list.appendChild(card);
-      });
-      status.textContent='अंतिम अपडेट: '+dateText(data.generated_at)+' · '+jobs.length+' भर्तियाँ';
+      renderJobs();
+      status.textContent='अपडेट: '+dateText(data.generated_at)+'  ·  कुल '+allJobs.length+' सूचनाएँ';
     }catch(error){
-      list.replaceChildren(node('p','', 'भर्ती अपडेट अभी लोड नहीं हो पाए। इंटरनेट कनेक्शन जाँचें या नीचे दिए गए आधिकारिक भर्ती पोर्टल खोलें।'));
-      status.textContent='अपडेट लोड करने में समस्या हुई';
+      list.replaceChildren(node('p','', 'भर्ती सूचनाएँ अभी लोड नहीं हो पाईं। इंटरनेट कनेक्शन जाँचें या नीचे दिए गए आधिकारिक पोर्टल देखें।'));
+      status.textContent='अपडेट लोड नहीं हो पाया';
       console.error('Government jobs feed error:',error);
     }finally{
-      if(refreshButton){refreshButton.disabled=false;refreshButton.textContent='↻ अपडेट रीफ्रेश करें';}
+      if(refreshButton){refreshButton.disabled=false;refreshButton.textContent='↻ रीफ्रेश';}
     }
   }
   if(refreshButton)refreshButton.addEventListener('click',loadGovernmentJobs);
