@@ -2015,42 +2015,38 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>
 
-<!-- GoNexa clean navigation and duplicate-content cleanup -->
-<style id="gonexa-cleanup-v1">
-/* Keep one primary header/navigation and one main hero. */
-.ref-head,.ref-nav{display:none!important}
-.ref-dashboard>:not(#popular-searches){display:none!important}
-#popular-searches{margin:18px auto!important;max-width:1440px}
-/* The main job, interview and AI sections already provide these functions. */
+
+
+
+<!-- GoNexa visual restoration: retain the original premium dashboard design -->
+<style id="gonexa-visual-restoration">
+/* Use the dedicated GoNexa dashboard header, hero and category panels as the single visual system. */
+.site-header,.site-nav{display:none!important}
+.ref-head{display:flex!important}
+.ref-nav{display:flex!important}
+.ref-dashboard{display:block!important}
+.ref-dashboard>:not(#popular-searches){display:block}
+.hero{display:none!important}
+/* Keep the design, but remove only functions already available in the main sections. */
 #mock-interview,#latest-jobs,#daily-question,#my-performance{display:none!important}
-#readiness-planner{margin-top:22px}
-.auth-entry{display:none!important}
-/* Make the main navigation readable and mobile-friendly. */
-.site-nav{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 3px 12px #102b5010;gap:7px 12px;padding:9px 12px}
-.site-nav a{font-size:13px;padding:8px 10px}
-@media(max-width:650px){.site-nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}.site-nav a{flex:0 0 auto}}
+#readiness-planner{display:block!important}
+@media(max-width:600px){
+ .ref-head{display:flex!important}
+ .ref-nav{display:flex!important;overflow-x:auto;white-space:nowrap}
+ .ref-nav a{flex:0 0 auto}
+}
 </style>
-<script id="gonexa-cleanup-v1-script">
+<script id="gonexa-visual-restoration-script">
 document.addEventListener('DOMContentLoaded',function(){
- const nav=document.querySelector('.site-nav');
- if(nav){
-  nav.innerHTML=[
-   ['⌂ Home','#top'],['💼 Jobs','#jobs'],['🏛️ Government Services','./digital-services.html'],
-   ['🎓 Education & Results','#exam-results'],['📚 Interview Preparation','#interview-library'],
-   ['📄 Resume Maker','#resume-maker'],['📰 Hindi News','#daily-news'],
-   ['🧰 Career Tools','#career-toolkit'],['ℹ️ About / Contact','#about-author']
-  ].map(([label,href])=>'<a href="'+href+'">'+label+'</a>').join('');
-  nav.setAttribute('aria-label','Main navigation');
- }
- const title=document.querySelector('.career-tools .section-title');
- if(title)title.textContent='🧰 Career Tools | जरूरी करियर टूल एक जगह';
- const intro=document.querySelector('.career-tools .tool-intro');
- if(intro)intro.textContent='Resume, English practice, tests, salary calculation, job-role training और joining checklist.';
  const premium=document.querySelector('.ref-premium');
- if(premium)premium.textContent='👑 Premium (जल्द आ रहा है)';
- document.querySelectorAll('a[href="#earn-with-us"],a[href="#premium"]').forEach(a=>{
-  if(/Premium|Upgrade|Get Premium/i.test(a.textContent))a.textContent='Premium — जल्द आ रहा है';
- });
+ if(premium){premium.textContent='👑 Premium — जल्द आ रहा है';premium.setAttribute('href','#earn-with-us');}
+ const premiumCard=document.querySelector('.ref-premium-card');
+ if(premiumCard){
+  const price=premiumCard.querySelector('strong');
+  if(price)price.textContent='जल्द शुरू होगा';
+  const link=premiumCard.querySelector('a');
+  if(link)link.textContent='Premium — जल्द आ रहा है';
+ }
 });
 </script>
 
