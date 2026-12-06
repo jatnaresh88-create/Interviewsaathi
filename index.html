@@ -2014,5 +2014,45 @@ document.addEventListener('DOMContentLoaded',function(){
  search?.addEventListener('input',render);filter?.addEventListener('change',render);load();
 });
 </script>
+
+<!-- GoNexa clean navigation and duplicate-content cleanup -->
+<style id="gonexa-cleanup-v1">
+/* Keep one primary header/navigation and one main hero. */
+.ref-head,.ref-nav{display:none!important}
+.ref-dashboard>:not(#popular-searches){display:none!important}
+#popular-searches{margin:18px auto!important;max-width:1440px}
+/* The main job, interview and AI sections already provide these functions. */
+#mock-interview,#latest-jobs,#daily-question,#my-performance{display:none!important}
+#readiness-planner{margin-top:22px}
+.auth-entry{display:none!important}
+/* Make the main navigation readable and mobile-friendly. */
+.site-nav{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 3px 12px #102b5010;gap:7px 12px;padding:9px 12px}
+.site-nav a{font-size:13px;padding:8px 10px}
+@media(max-width:650px){.site-nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}.site-nav a{flex:0 0 auto}}
+</style>
+<script id="gonexa-cleanup-v1-script">
+document.addEventListener('DOMContentLoaded',function(){
+ const nav=document.querySelector('.site-nav');
+ if(nav){
+  nav.innerHTML=[
+   ['⌂ Home','#top'],['💼 Jobs','#jobs'],['🏛️ Government Services','./digital-services.html'],
+   ['🎓 Education & Results','#exam-results'],['📚 Interview Preparation','#interview-library'],
+   ['📄 Resume Maker','#resume-maker'],['📰 Hindi News','#daily-news'],
+   ['🧰 Career Tools','#career-toolkit'],['ℹ️ About / Contact','#about-author']
+  ].map(([label,href])=>'<a href="'+href+'">'+label+'</a>').join('');
+  nav.setAttribute('aria-label','Main navigation');
+ }
+ const title=document.querySelector('.career-tools .section-title');
+ if(title)title.textContent='🧰 Career Tools | जरूरी करियर टूल एक जगह';
+ const intro=document.querySelector('.career-tools .tool-intro');
+ if(intro)intro.textContent='Resume, English practice, tests, salary calculation, job-role training और joining checklist.';
+ const premium=document.querySelector('.ref-premium');
+ if(premium)premium.textContent='👑 Premium (जल्द आ रहा है)';
+ document.querySelectorAll('a[href="#earn-with-us"],a[href="#premium"]').forEach(a=>{
+  if(/Premium|Upgrade|Get Premium/i.test(a.textContent))a.textContent='Premium — जल्द आ रहा है';
+ });
+});
+</script>
+
 </body>
 </html>
