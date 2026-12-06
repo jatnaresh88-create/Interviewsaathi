@@ -2975,3 +2975,34 @@ document.addEventListener('DOMContentLoaded',function(){
 #books-library-content{margin:0 auto;max-width:none}
 @media(max-width:600px){.homepage-folder{padding:0 10px;margin:12px auto}.homepage-folder>summary{padding:13px;gap:9px}.homepage-folder>summary>span{flex-basis:43px;height:43px;font-size:23px}.homepage-folder>summary>strong{font-size:15px}.homepage-folder>summary>small{display:none}.homepage-folder>summary>b{margin-left:auto;flex-shrink:0}}
 </style>
+
+<!-- HOMEPAGE BOOKS LIBRARY FOLDER REPOSITION -->
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ const library=document.getElementById('books-library');
+ const popular=document.querySelector('.popular-info-folder');
+ if(!library||!popular||document.getElementById('books-library-folder'))return;
+ const folder=document.createElement('details');
+ folder.className='homepage-folder books-home-folder';
+ folder.id='books-library-folder';
+ const summary=document.createElement('summary');
+ summary.innerHTML='<span>🏫📚</span><strong>Books Library</strong><small>पढ़ाई • ज्ञान • कहानियाँ • मोटिवेशन</small><b>＋</b>';
+ const content=document.createElement('div');
+ content.className='homepage-folder-content';
+ folder.appendChild(summary);folder.appendChild(content);content.appendChild(library);
+ popular.parentNode.insertBefore(folder,popular);
+});
+</script>
+<style>
+.homepage-folder{display:block;max-width:1320px;margin:16px auto;padding:0 16px}
+.homepage-folder>summary{display:flex;align-items:center;gap:13px;list-style:none;cursor:pointer;padding:19px 20px;border:1px solid #dce5f2;border-radius:17px;background:linear-gradient(115deg,#fff,#f0f6ff);box-shadow:0 7px 22px #10254412;color:#12345d}
+.homepage-folder>summary::-webkit-details-marker{display:none}
+.homepage-folder>summary>span{display:grid;place-items:center;flex:0 0 52px;height:52px;border-radius:15px;background:linear-gradient(135deg,#123b70,#2674bd);font-size:27px}
+.homepage-folder>summary>strong{font-size:19px;font-weight:900}
+.homepage-folder>summary>small{margin-left:auto;color:#64748b;font-size:12px;font-weight:650}
+.homepage-folder>summary>b{display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:#e8effb;color:#174c98;font-size:20px}
+.homepage-folder[open]>summary{border-radius:17px 17px 0 0}
+.homepage-folder[open]>summary>b{transform:rotate(45deg)}
+.homepage-folder-content{padding:12px 0 0}
+@media(max-width:600px){.homepage-folder{padding:0 10px;margin:12px auto}.homepage-folder>summary{padding:13px;gap:9px}.homepage-folder>summary>span{flex-basis:43px;height:43px;font-size:23px}.homepage-folder>summary>strong{font-size:15px}.homepage-folder>summary>small{display:none}.homepage-folder>summary>b{margin-left:auto;flex-shrink:0}}
+</style>
