@@ -2938,22 +2938,37 @@ document.addEventListener('DOMContentLoaded',function(){
 @media(max-width:600px){.homepage-folder{padding:0 10px;margin:12px auto}.homepage-folder>summary{padding:13px;gap:9px}.homepage-folder>summary>span{flex-basis:43px;height:43px;font-size:23px}.homepage-folder>summary>strong{font-size:15px}.homepage-folder>summary>small{display:none}.homepage-folder>summary>b{margin-left:auto;flex-shrink:0}}
 </style>
 
-<!-- HOMEPAGE BOOKS LIBRARY FOLDER REPOSITION -->
+<!-- HOMEPAGE BOOKS LIBRARY FOLDER REPOSITION: place directly before job categories -->
 <script>
-document.addEventListener('DOMContentLoaded',function(){
- const library=document.getElementById('books-library');
- const popular=document.querySelector('.popular-info-folder');
- if(!library||!popular||document.getElementById('books-library-folder'))return;
- const folder=document.createElement('details');
- folder.className='homepage-folder books-home-folder';
- folder.id='books-library-folder';
- const summary=document.createElement('summary');
- summary.innerHTML='<span>🏫📚</span><strong>Books Library</strong><small>पढ़ाई • ज्ञान • कहानियाँ • मोटिवेशन</small><b>＋</b>';
- const content=document.createElement('div');
- content.className='homepage-folder-content';
- folder.appendChild(summary);folder.appendChild(content);content.appendChild(library);
- popular.parentNode.insertBefore(folder,popular);
-});
+(function(){
+ function placeBooksLibrary(){
+  const library=document.getElementById('books-library');
+  const target=document.querySelector('.ref-categories');
+  if(!library||!target)return;
+  let folder=document.getElementById('books-library-folder');
+  if(!folder){
+   folder=document.createElement('details');
+   folder.className='homepage-folder books-home-folder';
+   folder.id='books-library-folder';
+   const summary=document.createElement('summary');
+   summary.innerHTML='<span>🏫📚</span><strong>Books Library</strong><small>पढ़ाई • ज्ञान • कहानियाँ • मोटिवेशन</small><b>＋</b>';
+   const content=document.createElement('div');
+   content.className='homepage-folder-content';
+   folder.appendChild(summary);
+   folder.appendChild(content);
+  }
+  const content=folder.querySelector('.homepage-folder-content');
+  if(library.parentElement!==content)content.appendChild(library);
+  if(folder.parentElement!==target.parentElement||folder.nextElementSibling!==target){
+   target.parentNode.insertBefore(folder,target);
+  }
+ }
+ if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',placeBooksLibrary,{once:true});
+ }else{
+  placeBooksLibrary();
+ }
+})();
 </script>
 <style>
 .homepage-folder{display:block;max-width:1320px;margin:16px auto;padding:0 16px}
