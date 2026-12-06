@@ -904,6 +904,9 @@ body{background:#f2f6fc!important;color:#102544}
 @media(max-width:760px){#books-library{margin:18px 10px;padding:15px}#books-library .books-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#books-library .books-card{padding:13px}#books-library .books-card h3{font-size:14px}#books-library .books-card a{font-size:12px;padding:9px 7px}}
 @media(max-width:390px){#books-library .books-grid{grid-template-columns:1fr}}
 </style>
+<details class="homepage-folder books-home-folder" id="books-library-folder">
+ <summary><span>🏫📚</span><strong>Books Library</strong><small>पढ़ाई • ज्ञान • कहानियाँ • मोटिवेशन</small><b>＋</b></summary>
+ <div class="homepage-folder-content">
 <section id="books-library" aria-labelledby="books-library-title">
  <div class="books-heading"><div class="books-icon">🏫📚</div><div><h2 id="books-library-title">Books Library 🏫📚</h2><div class="small">पढ़ें • सीखें • आगे बढ़ें</div></div></div>
  <p class="books-intro">पढ़ाई, प्रतियोगी परीक्षाओं, ज्ञान, कहानियों और प्रेरणा की चुनी हुई डिजिटल किताबें एक ही जगह।</p>
@@ -917,6 +920,8 @@ body{background:#f2f6fc!important;color:#102544}
  </div>
  <p class="books-note">नोट: ये लिंक आधिकारिक/ओपन डिजिटल पुस्तकालयों पर ले जाते हैं। जहाँ PDF उपलब्ध होगी, वहाँ से सीधे पढ़ें या डाउनलोड करें। कॉपीराइट वाली किताबों की अनधिकृत कॉपी वेबसाइट पर अपलोड नहीं की गई है।</p>
 </section>
+ </div>
+</details>
 <script id="books-library-nav-link">
 document.addEventListener('DOMContentLoaded',function(){
  const nav=document.querySelector('.ref-nav,.site-nav');
@@ -2938,38 +2943,7 @@ document.addEventListener('DOMContentLoaded',function(){
 @media(max-width:600px){.homepage-folder{padding:0 10px;margin:12px auto}.homepage-folder>summary{padding:13px;gap:9px}.homepage-folder>summary>span{flex-basis:43px;height:43px;font-size:23px}.homepage-folder>summary>strong{font-size:15px}.homepage-folder>summary>small{display:none}.homepage-folder>summary>b{margin-left:auto;flex-shrink:0}}
 </style>
 
-<!-- HOMEPAGE BOOKS LIBRARY FOLDER REPOSITION: place directly before job categories -->
-<script>
-(function(){
- function placeBooksLibrary(){
-  const library=document.getElementById('books-library');
-  const target=document.querySelector('.ref-categories');
-  if(!library||!target)return;
-  let folder=document.getElementById('books-library-folder');
-  if(!folder){
-   folder=document.createElement('details');
-   folder.className='homepage-folder books-home-folder';
-   folder.id='books-library-folder';
-   const summary=document.createElement('summary');
-   summary.innerHTML='<span>🏫📚</span><strong>Books Library</strong><small>पढ़ाई • ज्ञान • कहानियाँ • मोटिवेशन</small><b>＋</b>';
-   const content=document.createElement('div');
-   content.className='homepage-folder-content';
-   folder.appendChild(summary);
-   folder.appendChild(content);
-  }
-  const content=folder.querySelector('.homepage-folder-content');
-  if(library.parentElement!==content)content.appendChild(library);
-  if(folder.parentElement!==target.parentElement||folder.nextElementSibling!==target){
-   target.parentNode.insertBefore(folder,target);
-  }
- }
- if(document.readyState==='loading'){
-  document.addEventListener('DOMContentLoaded',placeBooksLibrary,{once:true});
- }else{
-  placeBooksLibrary();
- }
-})();
-</script>
+
 <style>
 .homepage-folder{display:block;max-width:1320px;margin:16px auto;padding:0 16px}
 .homepage-folder>summary{display:flex;align-items:center;gap:13px;list-style:none;cursor:pointer;padding:19px 20px;border:1px solid #dce5f2;border-radius:17px;background:linear-gradient(115deg,#fff,#f0f6ff);box-shadow:0 7px 22px #10254412;color:#12345d}
