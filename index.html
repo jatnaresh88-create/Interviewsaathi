@@ -2614,3 +2614,19 @@ document.addEventListener('DOMContentLoaded',function(){
   if(oldMiddle&&!oldMiddle.children.length)oldMiddle.remove();
 });
 </script>
+
+
+<script id="gonexa-government-section-followup-fix">
+document.addEventListener('DOMContentLoaded',function(){
+  const wrap=document.getElementById('gxGovernmentJobs');
+  const title=document.getElementById('government-jobs');
+  if(!wrap||!title||wrap.contains(title))return;
+  let node=title;
+  while(node){
+    const next=node.nextElementSibling;
+    wrap.appendChild(node);
+    if(node.id==='exam-results'&&next){wrap.appendChild(next);break;}
+    node=next;
+  }
+});
+</script>
