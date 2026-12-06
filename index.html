@@ -2281,6 +2281,65 @@ document.addEventListener('DOMContentLoaded',function(){
 }
 </style>
 
+
+<style id="gonexa-professional-mobile-fix">
+/* One consistent, compact visual system for the dashboard */
+:root{--gx-ink:#102b4e;--gx-blue:#1768c5;--gx-line:#e5ebf3;--gx-soft:#f7faff}
+.ref-dashboard{max-width:1240px!important;padding:0 16px!important}
+.ref-panel{border:1px solid var(--gx-line)!important;border-radius:18px!important;box-shadow:0 5px 20px rgba(16,43,78,.055)!important;padding:17px!important;margin:14px 0!important}
+.ref-title{font-size:18px!important;line-height:1.3!important;margin-bottom:12px!important;color:var(--gx-ink)!important}
+.ref-title a{font-size:12px!important;font-weight:750!important;white-space:nowrap}
+.discovery-intro{font-size:12px!important;color:#718096!important;margin:0 0 12px!important}
+.ref-discovery-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important}
+.ref-discovery-grid a{min-height:88px!important;border:1px solid var(--gx-line)!important;border-radius:13px!important;background:linear-gradient(180deg,#fff,#f9fbff)!important;padding:10px 7px!important;gap:5px!important}
+.ref-discovery-grid a span{font-size:23px!important}
+.ref-discovery-grid a b{font-size:12px!important;color:var(--gx-ink)!important}
+.ref-discovery-grid a small{font-size:10px!important;color:#718096!important}
+#pdCompanySection{border:1px solid var(--gx-line)!important;border-radius:18px!important;background:#fff!important;padding:16px!important;margin:14px 0!important;box-shadow:0 5px 20px rgba(16,43,78,.05)!important}
+#pdCompanySection .pd-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#pdCompanySection .pd-section-head h3{font-size:17px!important;color:var(--gx-ink)!important;margin:0!important}
+#pdCompanySection .pd-company-row{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important}
+#pdCompanySection .pd-company{min-height:66px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;border:1px solid var(--gx-line)!important;border-radius:12px!important;background:#fbfcff!important;padding:9px 5px!important;font-size:11px!important;font-weight:750!important;color:var(--gx-ink)!important}
+#pdCompanySection .pd-company img{width:25px;height:25px;object-fit:contain}
+#jobCategoryGrid.job-category-grid{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:9px!important;padding:3px 2px 10px!important;scrollbar-width:thin!important}
+#jobCategoryGrid .job-category-card{flex:0 0 58px!important;width:58px!important;min-width:58px!important;min-height:64px!important;height:64px!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:7px!important;margin:0!important;border:1px solid var(--gx-line)!important;border-radius:14px!important;background:#fff!important;box-shadow:0 3px 10px rgba(16,43,78,.055)!important}
+#jobCategoryGrid .job-category-icon{width:40px!important;height:40px!important;margin:0!important;border-radius:12px!important;font-size:23px!important}
+#jobCategoryGrid .job-card-top,#jobCategoryGrid h3,#jobCategoryGrid p,#jobCategoryGrid .job-resource-links{display:none!important}
+@media(max-width:600px){
+ .ref-dashboard{padding:0 10px!important;margin:10px auto!important}
+ .ref-panel{padding:13px!important;margin:11px 0!important;border-radius:15px!important}
+ .ref-title{font-size:16px!important}
+ .ref-discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .ref-discovery-grid a{min-height:82px!important}
+ #pdCompanySection{padding:13px!important}
+ #pdCompanySection .pd-company-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #pdCompanySection .pd-company{min-height:58px!important;flex-direction:row!important;justify-content:flex-start!important;padding:9px 12px!important;font-size:12px!important}
+}
+</style>
+<script id="gonexa-professional-cleanup">
+document.addEventListener('DOMContentLoaded',function(){
+ // Remove accidental CSS fragments that were rendered as page text.
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ const remove=[];let node;
+ while((node=walker.nextNode())){const t=(node.nodeValue||'').trim();if(t.length>90&&(/\.ref-discovery-grid\s*\{|discovery-intro\s*\{|grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/.test(t)))remove.push(node);}
+ remove.forEach(n=>n.parentNode&&n.parentNode.removeChild(n));
+ // Show genuine company favicons beside career-site names.
+ document.querySelectorAll('#pdCompanySection .pd-company').forEach(function(a){
+   if(a.querySelector('img'))return;
+   const host=new URL(a.href).hostname.replace(/^www\./,'');
+   const img=document.createElement('img');img.alt='';img.loading='lazy';
+   img.src='https://www.google.com/s2/favicons?domain='+encodeURIComponent(host)+'&sz=64';
+   a.prepend(img);
+ });
+ const symbols=['💼','🏬','📈','🏦','💻','🏛️','🏨','🎓','👥'];
+ document.querySelectorAll('#jobCategoryGrid .job-category-card').forEach(function(card,i){
+   const icon=card.querySelector('.job-category-icon');if(icon)icon.textContent=symbols[i]||'💼';
+   const title=card.querySelector('h3')?.textContent?.trim();
+   if(title)card.setAttribute('aria-label',title+' — open category');
+ });
+});
+</script>
+
 </body>
 </html>
 
