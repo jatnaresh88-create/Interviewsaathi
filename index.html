@@ -2186,6 +2186,49 @@ document.addEventListener('DOMContentLoaded',function(){
 .gonexa-youtube-mark svg{display:block;width:42px;height:30px}
 </style>
 
+
+<style id="homepage-final-polish">
+/* Final clean homepage pass */
+.ref-premium,.ref-premium-card,.pd-premium,.pd-quickbar .pd-premium,
+.premium-reference-bar,.premium-nav-link,.premium-hero-cta,#earn-with-us{display:none!important}
+.ref-head{gap:14px}
+.ref-brand-mark{border-radius:50%!important}
+.ref-search{border-radius:999px!important;min-height:46px}
+.ref-search button{border-radius:50%!important}
+.ref-nav{box-shadow:0 3px 12px #09264b14}
+.ref-dashboard{max-width:1280px}
+.ref-hero{border-radius:22px;box-shadow:0 12px 30px #09264b18}
+.ref-categories{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px}
+.ref-cat{border-radius:18px;min-height:112px;transition:transform .2s,box-shadow .2s}
+.ref-cat:active{transform:scale(.97)}
+.ref-panel{border-radius:18px}
+.ref-title{font-weight:850}
+.daily-new-badge{display:inline-flex;align-items:center;justify-content:center;margin-left:8px;padding:3px 9px;border-radius:30px;background:#ff650d;color:#fff;font-size:10px;font-weight:900;letter-spacing:.5px;vertical-align:middle;animation:newPulse 1.5s ease-in-out infinite}
+@keyframes newPulse{0%,100%{transform:rotate(-5deg) scale(1)}50%{transform:rotate(5deg) scale(1.08)}}
+.youtube-nav-link{gap:8px}
+.youtube-nav-icon,.gonexa-youtube-mark svg{width:24px!important;height:18px!important}
+@media(max-width:650px){
+ .ref-categories{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px}
+ .ref-cat{min-height:100px;border-radius:15px}
+ .ref-hero{border-radius:17px}
+}
+</style>
+<script id="homepage-final-polish-script">
+document.addEventListener('DOMContentLoaded',function(){
+ document.querySelectorAll('.pd-premium,.ref-premium,.ref-premium-card').forEach(function(el){el.remove()});
+ document.querySelectorAll('.pd-quickbar .pd-google,.hero-search,.google-search-panel').forEach(function(el){el.remove()});
+ document.querySelectorAll('.ref-title').forEach(function(h){
+   const t=(h.textContent||'').toLocaleLowerCase();
+   if((t.includes('daily news')||t.includes('दैनिक समाचार')||t.includes('आज की खबर'))&&!h.querySelector('.daily-new-badge')){
+     h.insertAdjacentHTML('beforeend','<span class="daily-new-badge">NEW</span>');
+   }
+   if((t.includes('daily job')||t.includes('daily jobs')||t.includes('रोजगार अपडेट'))&&!h.querySelector('.daily-new-badge')){
+     h.insertAdjacentHTML('beforeend','<span class="daily-new-badge">NEW</span>');
+   }
+ });
+});
+</script>
+
 </body>
 </html>
 
