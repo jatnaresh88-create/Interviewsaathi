@@ -2029,27 +2029,53 @@ document.addEventListener('DOMContentLoaded',function(){
  ];
  let articles=[];
  const esc=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const hindiOnly=v=>/[\u0900-\u097F]/.test(v)&&!/[A-Za-z]/.test(v);
  function render(){
   const term=(search?.value||'').trim().toLocaleLowerCase('hi');
   const cat=filter?.value||'all';
-  const rows=articles.filter(a=>(cat==='all'||a.category===cat)&&(!term||(a.title+' '+a.description+' '+a.category).toLocaleLowerCase('hi').includes(term))).slice(0,30);
-  if(!rows.length){list.innerHTML='<p>इस श्रेणी में अभी खबरें उपलब्ध नहीं हैं। कृपया बाद में फिर प्रयास करें।</p>';return;}
-  list.innerHTML=rows.map(a=>'<article class="job-list-item" style="padding:12px 14px;border-bottom:1px solid #e6edf5"><div style="font-size:12px;color:#1769df;font-weight:800;margin-bottom:5px">'+esc(a.category)+' · '+esc(a.source)+'</div><h3 style="font-size:16px;margin:0 0 6px;line-height:1.45">'+esc(a.title)+'</h3><p style="font-size:13px;margin:0 0 8px;color:#58677d">'+esc(a.description)+'</p><a href="'+esc(a.link)+'" target="_blank" rel="noopener noreferrer" style="font-weight:800;color:#1769df">पूरी खबर पढ़ें ↗</a></article>').join('');
+  const rows=articles.filter(a=>(cat==='all'||a.category===cat)&&(!term||(a.title+' '+a.category).toLocaleLowerCase('hi').includes(term))).slice(0,24);
+  if(!rows.length){list.innerHTML='<div class="news-empty">इस श्रेणी में अभी हिंदी खबरें उपलब्ध नहीं हैं।</div>';return;}
+  list.innerHTML=rows.map(a=>'<article class="hindi-news-card"><div class="hindi-news-meta"><span class="hindi-news-category">'+esc(a.category)+'</span><span>'+esc(a.source)+'</span><span>'+esc(a.dateLabel)+'</span></div><h3>'+esc(a.title)+'</h3><a class="hindi-news-link" href="'+esc(a.link)+'" target="_blank" rel="noopener noreferrer">पूरी खबर पढ़ें <span aria-hidden="true">↗</span></a></article>').join('');
  }
  async function load(){
-  list.innerHTML='<p>हिंदी समाचार लोड हो रहे हैं…</p>';status.textContent='हिंदी समाचार अपडेट हो रहे हैं…';
+  list.innerHTML='<div class="news-empty">हिंदी समाचार लोड हो रहे हैं…</div>';status.textContent='ताज़ा हिंदी खबरें खोजी जा रही हैं…';
   const results=await Promise.all(feeds.map(async f=>{
    const rss='https://news.google.com/rss/search?q='+encodeURIComponent(f.q)+'&hl=hi&gl=IN&ceid=IN:hi';
    const api='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss);
-   try{const res=await fetch(api);if(!res.ok)throw Error('feed');const data=await res.json();if(data.status!=='ok')throw Error('feed');return (data.items||[]).map(x=>({category:f.name,title:x.title||'',description:(x.description||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').slice(0,260),link:x.link||'',source:data.feed?.title||'Google समाचार'})).filter(x=>x.title&&x.link);}catch(e){return [];}
+   try{
+    const res=await fetch(api);if(!res.ok)throw Error('feed');
+    const data=await res.json();if(data.status!=='ok')throw Error('feed');
+    return (data.items||[]).map(x=>{
+      let title=(x.title||'').replace(/\s+-\s+[^-]{1,55}$/,'').trim();
+      const d=x.pubDate?new Date(x.pubDate):null;
+      return {category:f.name,title,link:x.link||'',source:'समाचार स्रोत',date:d&&!isNaN(d)?d.toLocaleDateString('hi-IN',{day:'numeric',month:'short',year:'numeric'}):'ताज़ा खबर',time:d&&!isNaN(d)?d.getTime():0};
+    }).filter(x=>x.title&&hindiOnly(x.title)&&x.link);
+   }catch(e){return [];}
   }));
-  articles=results.flat().filter((a,i,arr)=>arr.findIndex(x=>x.link===a.link)===i).sort((a,b)=>0);
-  if(!articles.length){list.innerHTML='<p>अभी हिंदी समाचार सेवा से खबरें नहीं मिल पाईं। इंटरनेट कनेक्शन जाँचें या थोड़ी देर बाद Refresh करें।</p>';status.textContent='समाचार सेवा अस्थायी रूप से उपलब्ध नहीं';return;}
-  render();status.textContent='हिंदी समाचार · अपडेट: '+new Date().toLocaleString('hi-IN',{dateStyle:'medium',timeStyle:'short'});
+  articles=results.flat().filter((a,i,arr)=>arr.findIndex(x=>x.link===a.link)===i).sort((a,b)=>b.time-a.time);
+  if(!articles.length){list.innerHTML='<div class="news-empty">अभी नई हिंदी खबरें नहीं मिल पाईं। कृपया थोड़ी देर बाद फिर प्रयास करें।</div>';status.textContent='समाचार अपडेट उपलब्ध नहीं';return;}
+  render();status.textContent=articles.length+' हिंदी खबरें · अपडेट: '+new Date().toLocaleString('hi-IN',{dateStyle:'medium',timeStyle:'short'});
  }
  search?.addEventListener('input',render);filter?.addEventListener('change',render);load();
 });
 </script>
+<style id="gonexa-hindi-news-clean-cards">
+#daily-news+.card{padding:clamp(14px,2.5vw,24px);border:1px solid #e2eaf4;border-radius:18px;background:linear-gradient(145deg,#fff,#f8fbff);box-shadow:0 8px 26px #1025440c}
+#daily-news+.card>h3{font-size:21px;line-height:1.5;color:#142f59;margin-bottom:6px}
+#daily-news+.card>p{font-size:14px;line-height:1.8;color:#52627a}
+#daily-news+.card .jobs-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#daily-news+.card #dailyNewsSearch,#daily-news+.card #dailyNewsCategory{flex:1 1 190px;min-width:0;margin:0;height:46px;border-radius:11px;background:#fff}
+#dailyNewsUpdated{flex:1 1 100%;font-size:12px;color:#52627a}
+#dailyNewsList.job-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:16px}
+.hindi-news-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:17px;border:1px solid #e3eaf4;border-radius:15px;background:#fff;box-shadow:0 4px 14px #17345c0a}
+.hindi-news-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:#758198;font-size:11px;line-height:1.5}
+.hindi-news-category{padding:4px 9px;border-radius:20px;background:#eaf2ff;color:#2459a6;font-weight:800}
+.hindi-news-card h3{margin:0!important;color:#172f53!important;font-size:17px!important;font-weight:800;line-height:1.75!important;overflow-wrap:anywhere}
+.hindi-news-link{display:inline-flex;align-items:center;gap:7px;margin-top:auto;padding:9px 13px;border-radius:9px;background:#edf4ff;color:#1b58a6!important;text-decoration:none;font-size:13px;font-weight:800}
+.hindi-news-link:hover{background:#dceaff}
+.news-empty{grid-column:1/-1;padding:22px 15px;text-align:center;color:#5d6d84;background:#f7f9fd;border:1px dashed #d5dfec;border-radius:13px;line-height:1.8}
+@media(max-width:680px){#dailyNewsList.job-list{grid-template-columns:1fr;gap:10px}.hindi-news-card{padding:15px}.hindi-news-card h3{font-size:16px!important}#daily-news+.card>h3{font-size:19px}}
+</style>
 
 
 
