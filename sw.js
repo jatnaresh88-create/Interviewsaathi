@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "interviewsaathi-shell-v14";
+const CACHE_NAME = "gonexa-shell-v15";
 
 const APP_SHELL = [
   "./",
