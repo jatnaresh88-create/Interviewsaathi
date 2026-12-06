@@ -64,9 +64,59 @@ footer{text-align:center;color:#728096;font-size:11px;padding:25px}
 <section class="notice"><b>राज्यवार और आधिकारिक स्रोत:</b> सभी राज्यों की Public Service Commission वेबसाइटों की सूची <a href="https://www.upsc.gov.in/state-public-service-commissions/" target="_blank">UPSC State PSC Directory</a> में देखें। NTA की परीक्षाओं के प्रश्नपत्र, उत्तर-कुंजी, सूचना पुस्तिका और सिलेबस <a href="https://www.nta.gov.in/documents/" target="_blank">NTA Documents</a> पर खोजें। UPSC के पुराने प्रश्नपत्र <a href="https://www.upsc.gov.in/exam-documents/question-papers/" target="_blank">UPSC Question Papers</a> पर उपलब्ध हैं।</section>
 </main><footer>© GoNexa · Exam Preparation India · आधिकारिक सूचना को हमेशा प्राथमिकता दें</footer>
 <script>
-const q=document.getElementById('q'),state=document.getElementById('state'),type=document.getElementById('type'),cards=[...document.querySelectorAll('.exam')],empty=document.getElementById('empty'),count=document.getElementById('count');
-function filter(){const term=q.value.trim().toLowerCase(),st=state.value,tp=type.value;let n=0;cards.forEach(c=>{const ok=(!term||(c.dataset.name+' '+c.innerText).toLowerCase().includes(term))&&(!st||c.dataset.state===st||c.dataset.state==='All India')&&(!tp||c.dataset.type===tp);c.style.display=ok?'flex':'none';if(ok)n++});empty.style.display=n?'none':'block';count.textContent=n+' परीक्षाएँ दिखाई जा रही हैं';}
-document.getElementById('search').addEventListener('click',filter);q.addEventListener('input',filter);state.addEventListener('change',filter);type.addEventListener('change',filter);
-document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{type.value=b.dataset.filter;filter();}));
+const q=document.getElementById('q');
+const state=document.getElementById('state');
+const type=document.getElementById('type');
+const cards=[...document.querySelectorAll('#cards .exam')];
+const empty=document.getElementById('empty');
+const count=document.getElementById('count');
+const searchButton=document.getElementById('search');
+
+function normalise(value){
+  return String(value||'')
+    .toLocaleLowerCase('hi')
+    .normalize('NFD')
+    .replace(/[\\u0300-\\u036f]/g,'')
+    .replace(/[^\\p{L}\\p{N}]+/gu,' ')
+    .trim();
+}
+function filter(){
+  const term=normalise(q.value);
+  const st=state.value;
+  const tp=type.value;
+  let visible=0;
+  cards.forEach(card=>{
+    const searchable=normalise([
+      card.dataset.name,
+      card.innerText,
+      card.dataset.state,
+      card.dataset.type
+    ].join(' '));
+    const matchesText=!term||searchable.includes(term);
+    const matchesState=!st||card.dataset.state===st||card.dataset.state==='All India';
+    const matchesType=!tp||card.dataset.type===tp;
+    const show=matchesText&&matchesState&&matchesType;
+    card.hidden=!show;
+    card.style.display=show?'flex':'none';
+    if(show)visible++;
+  });
+  empty.style.display=visible?'none':'block';
+  count.textContent=visible+' परीक्षाएँ दिखाई जा रही हैं';
+}
+searchButton.addEventListener('click',filter);
+q.addEventListener('input',filter);
+q.addEventListener('keydown',event=>{
+  if(event.key==='Enter'){event.preventDefault();filter();}
+});
+state.addEventListener('change',filter);
+type.addEventListener('change',filter);
+document.querySelectorAll('[data-filter]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    type.value=button.dataset.filter;
+    filter();
+    document.getElementById('cards').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+filter();
 </script>
 </body></html>
