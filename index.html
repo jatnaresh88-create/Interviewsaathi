@@ -868,20 +868,21 @@ body{background:#f2f6fc!important;color:#102544}
 @media(max-width:390px){#books-library .books-grid{grid-template-columns:1fr}}
 </style>
 <style id="gonexa-universal-search-style">
-.gonexa-universal-search{width:min(620px,calc(100% - 28px));margin:20px auto 26px;padding:18px 16px 14px;background:transparent;border:0;box-shadow:none;color:#202124;text-align:center}
-.gonexa-google-wordmark{display:flex;justify-content:center;gap:0;margin:0 auto 18px;font:500 42px/1 Arial,sans-serif;letter-spacing:-2px}
+.gonexa-universal-search{width:min(620px,calc(100% - 28px));margin:20px auto 26px;padding:20px 16px 15px;background:linear-gradient(135deg,#e8f0fe 0%,#fce8e6 32%,#fef7e0 65%,#e6f4ea 100%);border:1px solid #e4e8f0;border-radius:22px;box-shadow:0 8px 24px #1a3b6814;color:#202124;text-align:center}
+.gonexa-google-wordmark{display:flex;justify-content:center;gap:0;margin:0 auto 18px;font:700 44px/1 Arial,sans-serif;letter-spacing:-2px;text-shadow:0 1px 0 #ffffff80}
 .gonexa-google-wordmark span:nth-child(1),.gonexa-google-wordmark span:nth-child(4){color:#4285f4}
 .gonexa-google-wordmark span:nth-child(2),.gonexa-google-wordmark span:nth-child(6){color:#ea4335}
 .gonexa-google-wordmark span:nth-child(3){color:#fbbc05}.gonexa-google-wordmark span:nth-child(5){color:#34a853}
-.gonexa-universal-search form{height:48px;display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid #dfe1e5;border-radius:26px;background:#fff;box-shadow:0 1px 6px #20212422;transition:box-shadow .15s}
-.gonexa-universal-search form:hover,.gonexa-universal-search form:focus-within{box-shadow:0 1px 8px #20212440}
-.gonexa-search-icon{font-size:26px;color:#9aa0a6;line-height:1;transform:rotate(-20deg)}
+.gonexa-universal-search form{height:50px;display:flex;align-items:center;gap:10px;padding:0 14px;border:2px solid transparent;border-radius:28px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(100deg,#4285f4,#ea4335,#fbbc05,#34a853) border-box;box-shadow:0 2px 9px #20212420;transition:box-shadow .15s,transform .15s}
+.gonexa-universal-search form:hover,.gonexa-universal-search form:focus-within{box-shadow:0 4px 14px #4285f433;transform:translateY(-1px)}
+.gonexa-search-icon{font-size:26px;color:#4285f4;line-height:1;transform:rotate(-20deg)}
 .gonexa-universal-search input{flex:1;min-width:0;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;padding:10px 0!important;font:16px Arial,sans-serif;color:#202124}
-.gonexa-universal-search form button{border:0;background:transparent;color:#4285f4;font-size:19px;padding:5px;cursor:pointer}
-.gonexa-google-actions{display:flex;justify-content:center;gap:10px;margin:18px 0 12px}
-.gonexa-google-actions button,.gonexa-google-actions a{border:1px solid #f8f9fa;border-radius:4px;background:#f8f9fa;color:#3c4043;padding:9px 15px;font:14px Arial,sans-serif;text-decoration:none;cursor:pointer}
-.gonexa-google-actions button:hover,.gonexa-google-actions a:hover{border-color:#dadce0;box-shadow:0 1px 1px #0001}
-.gonexa-universal-search p{color:#5f6368;font:12px Arial,sans-serif;margin:8px 0 0}
+.gonexa-universal-search form button{border:0;background:linear-gradient(135deg,#4285f4,#34a853);color:#fff;border-radius:50%;width:34px;height:34px;font-size:19px;padding:4px;cursor:pointer;box-shadow:0 2px 6px #4285f455}
+.gonexa-google-actions{display:flex;justify-content:center;gap:10px;margin:17px 0 11px;flex-wrap:wrap}
+.gonexa-google-actions button,.gonexa-google-actions a{border:0;border-radius:20px;background:linear-gradient(110deg,#4285f4,#5b9cf6);color:#fff;padding:10px 17px;font:600 13px Arial,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 3px 9px #4285f433;transition:transform .15s,filter .15s}
+.gonexa-google-actions a{background:linear-gradient(110deg,#34a853,#65b96f);box-shadow:0 3px 9px #34a85333}
+.gonexa-google-actions button:hover,.gonexa-google-actions a:hover{transform:translateY(-2px);filter:saturate(1.15)}
+.gonexa-universal-search p{color:#4b5563;font:12px Arial,sans-serif;margin:8px 0 0}
 @media(max-width:480px){.gonexa-universal-search{padding:15px 10px}.gonexa-google-wordmark{font-size:38px}.gonexa-universal-search form{height:46px}.gonexa-google-actions{gap:7px}.gonexa-google-actions button,.gonexa-google-actions a{padding:9px 11px;font-size:13px}}
 </style>
 </head>
