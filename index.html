@@ -825,6 +825,32 @@ body{background:#f2f6fc!important;color:#102544}
 @media(max-width:900px){.ref-categories{grid-template-columns:repeat(5,1fr)}.ref-companies{grid-template-columns:repeat(4,1fr)}.ref-hero:after{font-size:115px;right:2%}}
 @media(max-width:600px){.ref-head{gap:8px;padding:8px}.ref-head .brand-logo img{width:145px;max-width:38vw}.ref-search{padding:2px 6px;gap:3px}.ref-search input{font-size:12px;padding:8px 2px}.ref-search button{font-size:15px}.ref-premium{padding:9px 8px;font-size:11px}.ref-nav a{padding:13px 12px;font-size:12px}.ref-dashboard{padding:0 8px;margin:10px auto}.ref-hero-row{grid-template-columns:1fr;gap:10px}.ref-hero{min-height:205px;padding:20px 17px}.ref-hero-copy{max-width:72%}.ref-hero h1{font-size:25px}.ref-hero p,.ref-hero .ticks{font-size:12px}.ref-hero:after{font-size:90px;right:0}.ref-premium-card{padding:12px}.ref-premium-card h3{padding:9px}.ref-categories{grid-template-columns:repeat(3,1fr);gap:7px}.ref-cat{min-height:90px;font-size:12px}.ref-cat span{font-size:26px}.ref-title{font-size:17px}.ref-companies{grid-template-columns:repeat(4,1fr);gap:5px}.ref-company{font-size:11px;padding:7px 2px;min-height:54px}.ref-middle{grid-template-columns:1fr;gap:10px}.ref-tools{grid-template-columns:repeat(4,1fr);gap:5px}.ref-tool{font-size:10px;min-height:65px}.ref-tool span{font-size:21px}.ref-features{grid-template-columns:repeat(2,1fr);gap:7px}.ref-feature:last-child{grid-column:1/-1}}
 </style>
+
+<style id="all-india-exams-homepage-accordion">
+.all-india-exams-wrap{max-width:1240px;margin:14px auto 18px;padding:0 16px}
+.all-india-exams{border:2px solid #f2bd48;border-radius:17px;background:linear-gradient(110deg,#fff,#f5f9ff);box-shadow:0 7px 22px #102b5812;overflow:hidden}
+.all-india-exams>summary{list-style:none;display:flex;align-items:center;gap:13px;padding:16px 18px;cursor:pointer;color:#102b4e}
+.all-india-exams>summary::-webkit-details-marker{display:none}
+.exam-summary-icon{width:48px;height:48px;flex:0 0 48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#0b2b52,#1768c5);font-size:26px}
+.exam-summary-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.exam-summary-copy strong{font-size:18px;color:#0b2b52}
+.exam-summary-copy small{font-size:11px;color:#687991;font-weight:500;line-height:1.4}
+.exam-summary-action{display:flex;align-items:center;gap:7px;white-space:nowrap;padding:9px 12px;border-radius:10px;background:#fff1d8;color:#8b5100;font-size:12px;font-weight:850}
+.exam-summary-action b{font-size:19px;line-height:1}
+.all-india-exams[open] .exam-summary-action b{transform:rotate(45deg)}
+.exam-embed-shell{border-top:1px solid #e8edf5;background:#f4f7fb}
+.exam-embed-shell iframe{display:block;width:100%;height:1800px;border:0;background:#f4f7fb}
+@media(max-width:600px){
+ .all-india-exams-wrap{padding:0 10px;margin:11px auto 14px}
+ .all-india-exams>summary{gap:9px;padding:12px 11px}
+ .exam-summary-icon{width:40px;height:40px;flex-basis:40px;font-size:22px}
+ .exam-summary-copy strong{font-size:15px}
+ .exam-summary-copy small{font-size:10px}
+ .exam-summary-action{padding:8px 9px;font-size:11px}
+ .exam-embed-shell iframe{height:2200px}
+}
+</style>
+
 </head>
 <body>
 
@@ -845,6 +871,18 @@ body{background:#f2f6fc!important;color:#102544}
 <main class="ref-dashboard">
 <div class="ref-hero-row"><section class="ref-hero"><div class="ref-hero-copy"><h1>Job Interview Preparation made <em>Easy</em></h1><p>✓ Company Wise Interview Questions</p><p>✓ AI Mock Interview</p><p>✓ Resume & Career Tips</p><a class="ref-start" href="#ai-assistant">Start Interview Practice →</a></div></section>
 <aside class="ref-premium-card"><h3>👑 GoNexa Premium</h3><p>✓ AI Interview Practice</p><p>✓ Premium Q&A</p><p>✓ Resume Templates</p><p>✓ Ad Free Experience</p><strong>₹149 / Month</strong><a href="#earn-with-us">Get Premium Now →</a></aside></div>
+<section class="all-india-exams-wrap" aria-label="भारत की सभी परीक्षाएँ">
+  <details class="all-india-exams" id="allIndiaExams">
+    <summary>
+      <span class="exam-summary-icon">🎓</span>
+      <span class="exam-summary-copy"><strong>भारत की सभी परीक्षाएँ</strong><small>केंद्रीय, राज्य स्तरीय, प्रवेश और शिक्षक परीक्षाएँ · सिलेबस · पुराने पेपर · वीडियो</small></span>
+      <span class="exam-summary-action">देखें <b>＋</b></span>
+    </summary>
+    <div class="exam-embed-shell">
+      <iframe id="allIndiaExamsFrame" title="भारत की सभी परीक्षाओं की जानकारी" data-src="./exams.html" loading="lazy"></iframe>
+    </div>
+  </details>
+</section>
 <section class="ref-categories">
 <a class="ref-cat" href="#jobs" data-ref-cat="private"><span>💼</span>Private Jobs</a><a class="ref-cat" href="#jobs" data-ref-cat="government"><span>🏛️</span>Government Jobs</a><a class="ref-cat" href="#jobs" data-ref-cat="retail"><span>🏪</span>Retail & Store</a><a class="ref-cat" href="#jobs" data-ref-cat="sales"><span>📈</span>Sales & BDM</a><a class="ref-cat" href="#jobs" data-ref-cat="banking"><span>🏦</span>Banking & Finance</a><a class="ref-cat" href="#jobs" data-ref-cat="it"><span>💻</span>IT & Technical</a><a class="ref-cat" href="#jobs" data-ref-cat="hospitality"><span>🛏️</span>Hotel & Hospitality</a><a class="ref-cat" href="#jobs" data-ref-cat="fresher"><span>🎓</span>Freshers Jobs</a><a class="ref-cat" href="#jobs" data-ref-cat="management"><span>👥</span>Management</a>
 </section>
@@ -2338,6 +2376,22 @@ document.addEventListener('DOMContentLoaded',function(){
    if(title)card.setAttribute('aria-label',title+' — open category');
  });
 });
+</script>
+
+<script id="all-india-exams-lazy-open">
+(function(){
+ const panel=document.getElementById('allIndiaExams');
+ const frame=document.getElementById('allIndiaExamsFrame');
+ if(!panel||!frame)return;
+ panel.addEventListener('toggle',function(){
+   if(!panel.open)return;
+   if(!frame.src)frame.src=frame.dataset.src;
+   const resize=function(){
+     try{const h=frame.contentDocument.documentElement.scrollHeight; if(h>0)frame.style.height=(h+24)+'px';}catch(e){}
+   };
+   frame.addEventListener('load',function(){resize();setTimeout(resize,350);},{once:true});
+ });
+})();
 </script>
 
 </body>
