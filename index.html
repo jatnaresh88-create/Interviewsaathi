@@ -2511,3 +2511,106 @@ document.addEventListener('DOMContentLoaded',function(){
 /* Remove the entire bulky Explore Job Categories section from the homepage. */
 .job-explorer{display:none!important}
 </style>
+
+
+<style id="gonexa-homepage-section-reorganization">
+/* Cleaner, clearly separated homepage sections */
+#gxPrivateJobs,#gxGovernmentJobs,#gxQuickTools{display:block;max-width:1240px;margin:14px auto;padding:0 16px}
+#gxPrivateJobs .ref-panel,#gxGovernmentJobs .ref-panel,#gxQuickTools .ref-panel{margin:0!important}
+#gxPrivateJobs .ref-title,#gxGovernmentJobs .ref-title,#gxQuickTools .ref-title{margin-bottom:12px}
+#gxGovernmentJobs .portal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#gxGovernmentJobs .portal-grid p{margin:0;padding:10px;border:1px solid #e5ebf3;border-radius:10px;background:#fbfcff}
+#gxGovernmentJobs>.section-title{margin-top:18px}
+#gxQuickTools .ref-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gx-youtube-headline{display:inline-flex;align-items:center;gap:7px;margin-left:10px;padding:6px 11px;border-radius:999px;background:#fff;color:#d9002b!important;text-decoration:none!important;font-size:clamp(12px,1.5vw,15px);font-style:normal;font-weight:800;vertical-align:middle;white-space:nowrap;box-shadow:0 4px 14px #0002}
+.gx-youtube-headline svg{width:23px;height:17px;flex:0 0 auto}
+@media(max-width:650px){
+ #gxPrivateJobs,#gxGovernmentJobs,#gxQuickTools{padding:0 10px;margin:11px auto}
+ #gxGovernmentJobs .portal-grid{grid-template-columns:1fr 1fr}
+ #gxQuickTools .ref-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gx-youtube-headline{margin:8px 0 0;font-size:12px}
+}
+</style>
+<script id="gonexa-homepage-section-reorganization-script">
+document.addEventListener('DOMContentLoaded',function(){
+  // Remove the lower YouTube search/player completely; keep one YouTube link in the main headline.
+  document.getElementById('youtube-search')?.remove();
+  document.querySelectorAll('script').forEach(function(el){
+    if((el.textContent||'').includes('youtubeSearchForm'))el.remove();
+  });
+  document.querySelectorAll('style').forEach(function(el){
+    if((el.textContent||'').includes('.youtube-search-card'))el.remove();
+  });
+  document.querySelectorAll('.ref-nav .youtube-nav-link').forEach(function(el){el.remove()});
+  document.querySelectorAll('#popular-searches a[href*="youtube.com"]').forEach(function(el){el.closest('a')?.remove()});
+
+  const heroTitle=document.querySelector('.ref-hero h1');
+  if(heroTitle&&!heroTitle.querySelector('.gx-youtube-headline')){
+    const link=document.createElement('a');
+    link.className='gx-youtube-headline';
+    link.href='https://www.youtube.com/';
+    link.target='_blank';link.rel='noopener';
+    link.setAttribute('aria-label','YouTube वीडियो खोलें');
+    link.innerHTML='<svg viewBox="0 0 48 34" aria-hidden="true"><rect x="1" y="1" width="46" height="32" rx="9" fill="#FF0033"/><path d="M20 10.5L32 17L20 23.5V10.5Z" fill="#fff"/></svg><span>YouTube वीडियो</span>';
+    heroTitle.appendChild(document.createTextNode(' '));
+    heroTitle.appendChild(link);
+  }
+
+  const dashboard=document.querySelector('.ref-dashboard');
+  if(!dashboard)return;
+
+  // Collect the private-company career directory into one standalone section.
+  const companyPanel=Array.from(dashboard.querySelectorAll('.ref-panel')).find(function(el){
+    return (el.querySelector('.ref-title')?.textContent||'').includes('Top Company Jobs');
+  });
+  if(companyPanel&&!document.getElementById('gxPrivateJobs')){
+    const privateWrap=document.createElement('section');
+    privateWrap.id='gxPrivateJobs';privateWrap.setAttribute('aria-label','Private Jobs and Company Careers');
+    const heading=document.createElement('h2');heading.className='ref-title';heading.textContent='💼 Private Jobs & Company Careers';
+    privateWrap.appendChild(heading);
+    const oldHeading=companyPanel.querySelector('.ref-title');if(oldHeading)oldHeading.remove();
+    privateWrap.appendChild(companyPanel);
+    const categoryStrip=dashboard.querySelector('.ref-categories');
+    (categoryStrip||dashboard.firstElementChild).insertAdjacentElement('afterend',privateWrap);
+  }
+
+  // Put government alerts, official portals, and exam results together.
+  if(!document.getElementById('gxGovernmentJobs')){
+    const govWrap=document.createElement('section');
+    govWrap.id='gxGovernmentJobs';govWrap.setAttribute('aria-label','Government Jobs, Recruitment and Results');
+    const govHeading=document.createElement('h2');govHeading.className='ref-title';govHeading.textContent='🏛️ Government Jobs & Exam Results';
+    govWrap.appendChild(govHeading);
+    const portalPanel=dashboard.querySelector('.ref-gov');
+    if(portalPanel)govWrap.appendChild(portalPanel);
+    const govTitle=document.getElementById('government-jobs');
+    if(govTitle){
+      let node=govTitle;
+      while(node){
+        const next=node.nextElementSibling;
+        govWrap.appendChild(node);
+        if(node.id==='exam-results'&&next){govWrap.appendChild(next);break;}
+        node=next;
+      }
+    }
+    const privateWrap=document.getElementById('gxPrivateJobs');
+    (privateWrap||dashboard).insertAdjacentElement('afterend',govWrap);
+  }
+
+  // Keep Quick Tools as its own full-width section, not beside Government Jobs.
+  const toolsPanel=Array.from(dashboard.querySelectorAll('.ref-panel')).find(function(el){
+    return (el.querySelector('.ref-title')?.textContent||'').includes('Quick Tools & Services');
+  });
+  if(toolsPanel&&!document.getElementById('gxQuickTools')){
+    const toolsWrap=document.createElement('section');
+    toolsWrap.id='gxQuickTools';toolsWrap.setAttribute('aria-label','Quick Tools and Services');
+    const heading=document.createElement('h2');heading.className='ref-title';heading.textContent='⚡ Quick Tools & Services';
+    toolsWrap.appendChild(heading);
+    const oldHeading=toolsPanel.querySelector('.ref-title');if(oldHeading)oldHeading.remove();
+    toolsWrap.appendChild(toolsPanel);
+    const govWrap=document.getElementById('gxGovernmentJobs');
+    (govWrap||document.getElementById('gxPrivateJobs')||dashboard).insertAdjacentElement('afterend',toolsWrap);
+  }
+  const oldMiddle=dashboard.querySelector('.ref-middle');
+  if(oldMiddle&&!oldMiddle.children.length)oldMiddle.remove();
+});
+</script>
