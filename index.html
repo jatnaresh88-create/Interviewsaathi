@@ -2479,25 +2479,29 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
     <details><summary>09 · Grammar Basics — व्याकरण की शुरुआत <span>PREMIUM PRACTICE</span></summary><div><p>संज्ञा — Noun · सर्वनाम — Pronoun · क्रिया — Verb · विशेषण — Adjective। सर्वनाम: मैं, तुम, आप, वह, हम, वे। क्रिया उदाहरण: जाना, खाना, पढ़ना, लिखना।</p><p><b>उदाहरण:</b> मैं किताब पढ़ता/पढ़ती हूँ। वे स्कूल जाते हैं। यह सुंदर फूल है।</p><p><b>कार्य:</b> पाँच संज्ञा, पाँच सर्वनाम और पाँच क्रियाएँ पहचानें।</p></div></details>
     <details><summary>10 · Reading, Writing & Short Paragraph — पठन और लेखन <span>PREMIUM</span></summary><div><p>छोटे अनुच्छेद पढ़ना, मुख्य विचार पहचानना, सरल प्रश्नों के उत्तर देना और 60–80 शब्दों का अनुच्छेद लिखना।</p><p><b>लेखन विषय:</b> मेरा परिचय, मेरा परिवार, मेरा विद्यालय/काम, मेरा शहर, मेरा पसंदीदा भोजन।</p><p><b>कार्य:</b> “मेरा शहर” विषय पर 6–8 वाक्य लिखें।</p></div></details>
   </div>
-  <div class="iha-heading"><h3>Country Learning Folders · देश के अनुसार हिंदी सामग्री</h3><p>अपना देश चुनें। हर देश का पाठ, शब्दावली, वर्कशीट और अभ्यास उसी के अलग फोल्डर में मिलेगा।</p></div>
+  <div class="iha-heading"><h3>🌍 देश के अनुसार हिंदी लर्निंग फोल्डर</h3><p>अपना देश चुनें। उस देश की हिंदी सामग्री, पाठ और अभ्यास उसी फोल्डर के अंदर मिलेंगे।</p></div>
   <div class="iha-countries iha-country-folders">
-    <article><a href="hindi-academy/india/"><b>🇮🇳 India · भारत</b><span>हिंदी पाठ और स्कूल अभ्यास खोलें →</span></a></article>
-    <article><a href="hindi-academy/mauritius/"><b>🇲🇺 Mauritius · मॉरीशस</b><span>हिंदी पाठ और विरासत भाषा अभ्यास खोलें →</span></a></article>
-    <article><a href="hindi-academy/fiji/"><b>🇫🇯 Fiji · फ़िजी</b><span>बोलचाल और समुदाय हिंदी खोलें →</span></a></article>
-    <article><a href="hindi-academy/sri-lanka/"><b>🇱🇰 Sri Lanka · श्रीलंका</b><span>शुरुआती हिंदी पाठ खोलें →</span></a></article>
-    <article><a href="hindi-academy/usa/"><b>🇺🇸 USA · अमेरिका</b><span>विरासत और वयस्क शिक्षार्थी सामग्री खोलें →</span></a></article>
-    <article><a href="hindi-academy/uk/"><b>🇬🇧 UK · यूनाइटेड किंगडम</b><span>बच्चों और वीकेंड स्कूल सामग्री खोलें →</span></a></article>
-    <article><a href="hindi-academy/australia/"><b>🇦🇺 Australia · ऑस्ट्रेलिया</b><span>समुदाय हिंदी पाठ और अभ्यास खोलें →</span></a></article>
+    <article class="country-tile country-india"><a href="hindi-academy/india/"><span class="country-icon">📚</span><b>🇮🇳 भारत</b><small>India</small></a></article>
+    <article class="country-tile country-mauritius"><a href="hindi-academy/mauritius/"><span class="country-icon">🏫</span><b>🇲🇺 मॉरीशस</b><small>Mauritius</small></a></article>
+    <article class="country-tile country-fiji"><a href="hindi-academy/fiji/"><span class="country-icon">🌺</span><b>🇫🇯 फ़िजी</b><small>Fiji</small></a></article>
+    <article class="country-tile country-srilanka"><a href="hindi-academy/sri-lanka/"><span class="country-icon">📖</span><b>🇱🇰 श्रीलंका</b><small>Sri Lanka</small></a></article>
+    <article class="country-tile country-usa"><a href="hindi-academy/usa/"><span class="country-icon">🎓</span><b>🇺🇸 अमेरिका</b><small>USA</small></a></article>
+    <article class="country-tile country-uk"><a href="hindi-academy/uk/"><span class="country-icon">🧒</span><b>🇬🇧 यूनाइटेड किंगडम</b><small>United Kingdom</small></a></article>
+    <article class="country-tile country-australia"><a href="hindi-academy/australia/"><span class="country-icon">🦘</span><b>🇦🇺 ऑस्ट्रेलिया</b><small>Australia</small></a></article>
   </div>
   <style id="iha-country-folders-clean">
-    .iha-country-folders article{padding:0;overflow:hidden}
-    .iha-country-folders article a{display:flex;min-height:104px;height:100%;flex-direction:column;justify-content:center;gap:8px;padding:16px;color:inherit;text-decoration:none}
-    .iha-country-folders article a b{font-size:16px;color:#173b78}
-    .iha-country-folders article a span{font-size:13px;color:#64748b}
-    .iha-country-folders article a:hover{background:#f4f7ff}
-    @media(max-width:700px){.iha-country-folders{grid-template-columns:repeat(2,minmax(0,1fr))}.iha-country-folders article a{padding:12px;min-height:92px}.iha-country-folders article a b{font-size:13px}.iha-country-folders article a span{font-size:11px}}
+    .iha-country-folders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .iha-country-folders article{padding:0;min-width:0;overflow:hidden;border:1px solid #d9e3f1;border-radius:20px;box-shadow:0 5px 18px #253d6810;transition:transform .18s ease,box-shadow .18s ease}
+    .iha-country-folders article:hover{transform:translateY(-3px);box-shadow:0 10px 24px #253d6820}
+    .iha-country-folders article a{display:flex;min-height:145px;height:100%;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:14px;text-align:center;text-decoration:none}
+    .iha-country-folders .country-icon{display:grid;place-items:center;width:62px;height:62px;border-radius:19px;background:#ffffffd9;box-shadow:0 3px 12px #26334d12;font-size:31px}
+    .iha-country-folders article b{font-size:16px;line-height:1.25;color:#18345d}
+    .iha-country-folders article small{font-size:12px;color:#4b5c73}
+    .country-india{background:#e5efff}.country-mauritius{background:#e2f7eb}.country-fiji{background:#eee7ff}.country-srilanka{background:#fff0dc}.country-usa{background:#e3f5ff}.country-uk{background:#e0f6f2}.country-australia{background:#ffe9e2}
+    @media(max-width:850px){.iha-country-folders{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:560px){.iha-country-folders{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.iha-country-folders article a{min-height:120px;padding:10px}.iha-country-folders .country-icon{width:48px;height:48px;border-radius:15px;font-size:25px}.iha-country-folders article b{font-size:13px}.iha-country-folders article small{font-size:10px}}
   </style>
-  <div class="iha-heading"><h3>Teacher Toolkit • Ready-to-use Class Plan</h3><p>45-minute नमूना पाठ योजना — सभी देशों में स्तर के अनुसार बदली जा सकती है।</p></div>
+<div class="iha-heading"><h3>Teacher Toolkit • Ready-to-use Class Plan</h3><p>45-minute नमूना पाठ योजना — सभी देशों में स्तर के अनुसार बदली जा सकती है।</p></div>
   <div class="iha-card">
     <ol>
       <li><b>Warm-up (5 min):</b> नमस्ते, नाम और हालचाल की बातचीत।</li>
