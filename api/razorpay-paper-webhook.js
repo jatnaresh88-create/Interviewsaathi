@@ -39,12 +39,8 @@ module.exports = async function handler(req, res) {
     const event = JSON.parse(raw.toString("utf8"));
     const eventId = req.headers["x-razorpay-event-id"];
     if (!eventId || !event.event) return res.status(400).send("Missing event identity");
-    const record = await supabase("razorpay_webhook_events", "POST",
-      { event_id: eventId, event_type: event.event },
-      { Prefer: "resolution=ignore-duplicates,return=minimal" });
-    if (!record.ok) throw new Error("Could not record webhook event");
-    if (record.status === 201 || record.status === 200) {
-      const entity = event.payload && event.payload.subscription && event.payload.subscription.entity;
+    const entity = event.payload && event.payload.subscription && event.payload.subscription.entity;
+    if (entity) {
       if (entity) {
         const userId = entity.notes && entity.notes.supabase_user_id;
         if (userId) {
@@ -79,8 +75,11 @@ module.exports = async function handler(req, res) {
             }
           }
         }
-      }
     }
+    const record = await supabase("razorpay_webhook_events", "POST",
+      { event_id: eventId, event_type: event.event },
+      { Prefer: "resolution=ignore-duplicates,return=minimal" });
+    if (!record.ok) throw new Error("Could not record webhook event");
     return res.status(200).json({ received: true });
   } catch (error) {
     console.error("Razorpay webhook:", error.message);
