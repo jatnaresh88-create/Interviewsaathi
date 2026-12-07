@@ -10,6 +10,7 @@ FEEDS = [
     {"name":"गूगल समाचार - देश","url":"https://news.google.com/rss/search?q=%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4+when%3A1d&hl=hi&gl=IN&ceid=IN%3Ahi","category":"देश"},
     {"name":"गूगल समाचार - व्यापार","url":"https://news.google.com/rss/search?q=%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4+%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%AA%E0%A4%BE%E0%A4%B0+when%3A1d&hl=hi&gl=IN&ceid=IN%3Ahi","category":"व्यापार"},
     {"name":"गूगल समाचार - शिक्षा और रोजगार","url":"https://news.google.com/rss/search?q=%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4+%E0%A4%B6%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE+%E0%A4%A8%E0%A5%8C%E0%A4%95%E0%A4%B0%E0%A5%80+%E0%A4%AA%E0%A4%B0%E0%A5%80%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE+when%3A1d&hl=hi&gl=IN&ceid=IN%3Ahi","category":"शिक्षा और रोजगार"},
+    {"name":"गूगल समाचार - तकनीक","url":"https://news.google.com/rss/search?q=%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4+%E0%A4%A4%E0%A4%95%E0%A4%A8%E0%A5%80%E0%A4%95+when%3A1d&hl=hi&gl=IN&ceid=IN%3Ahi","category":"तकनीक"},
 ]
 now=datetime.now(timezone.utc)
 items=[]
