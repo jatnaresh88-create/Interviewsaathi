@@ -3083,3 +3083,42 @@ document.addEventListener('DOMContentLoaded',function(){
 #books-library .books-folder-toggle::marker{content:""}
 #books-library .books-card-content{padding:0 15px 16px;flex-direction:column;gap:8px}
 </style>
+
+
+<style id="gonexa-testbook-layout-final-override">
+/* FINAL override: placed after legacy styles so the requested layout wins the cascade. */
+html body .ref-dashboard{max-width:1240px!important;margin:14px auto 26px!important;padding:0 14px!important}
+html body .ref-hero-row{display:block!important;grid-template-columns:1fr!important}
+html body .all-india-exams-wrap,html body .all-india-exams-hero{width:100%!important;max-width:none!important;margin:0 0 15px!important}
+html body .all-india-exams-hero .all-india-exams{
+ min-height:225px!important;border-radius:15px!important;overflow:hidden!important;
+ background-position:center right!important;background-size:cover!important;
+ /* Retain the existing children/classroom image; do not replace the background image. */
+}
+html body .all-india-exams-hero .all-india-exams>summary{padding:24px!important}
+html body .ref-categories{display:none!important}
+html body .ref-nav{background:#173f78!important}
+html body .ref-nav a:first-child{background:#1769c2!important;border-radius:8px!important}
+html body .ref-panel,html body .pd-panel,html body .pd-section{
+ background:#fff!important;border:1px solid #e2e8f0!important;border-radius:14px!important;
+ box-shadow:0 3px 12px rgba(18,47,89,.06)!important;
+}
+html body .ref-title,html body .pd-section-head h3{color:#183b68!important;font-weight:850!important}
+html body .ref-discovery-grid{gap:11px!important}
+html body .ref-discovery-grid>a{
+ min-height:98px!important;border:1px solid #e1e8f2!important;border-radius:12px!important;
+ background:#fff!important;box-shadow:0 2px 8px rgba(18,47,89,.045)!important;
+}
+html body .ref-discovery-grid>a>span{background:#eaf2ff!important;color:#1769c2!important}
+html body .job-grid .card,html body .interview-category,html body .tool-card,html body .revenue-card{
+ border:1px solid #e1e8f2!important;border-radius:12px!important;box-shadow:0 2px 9px rgba(18,47,89,.05)!important;
+}
+@media(max-width:700px){
+ html body .ref-dashboard{padding:0 10px!important;margin:10px auto 20px!important}
+ html body .all-india-exams-hero .all-india-exams{min-height:185px!important}
+ html body .all-india-exams-hero .all-india-exams>summary{padding:14px 11px!important;gap:8px!important}
+ html body .all-india-exams-hero .exam-summary-action{font-size:10px!important;padding:8px!important}
+ html body .ref-discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+</style>
+
