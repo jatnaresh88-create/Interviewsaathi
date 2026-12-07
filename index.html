@@ -3367,18 +3367,19 @@ document.addEventListener('DOMContentLoaded',function(){
 <style id="gonexa-google-search-above-header-final">
 /* Google search sits above the site header; YouTube and account access stay together in navigation. */
 .gonexa-top-google-search{
-  display:flex!important;align-items:center;gap:10px;max-width:900px;margin:10px auto;
-  padding:8px 14px;border:1px solid #dce5f2;border-radius:999px;background:#fff;
+  display:flex!important;align-items:center;gap:7px;
+  width:min(620px,calc(100% - 28px));max-width:620px;margin:7px auto;
+  padding:4px 9px;border:1px solid #dce5f2;border-radius:999px;background:#fff;
   box-shadow:0 3px 12px #09264b12;
 }
-.gonexa-top-google-search .ref-google-logo{flex:0 0 auto;font-weight:800;font-size:17px;letter-spacing:-1px}
-.gonexa-top-google-search input{flex:1;min-width:0;margin:0!important;padding:10px 8px!important;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;font-size:15px}
-.gonexa-top-google-search button{flex:0 0 auto;margin:0;border:0;border-radius:999px;padding:10px 17px;background:#4285f4;color:#fff;font-weight:800}
+.gonexa-top-google-search .ref-google-logo{flex:0 0 auto;font-weight:800;font-size:13px;letter-spacing:-.8px}
+.gonexa-top-google-search input{flex:1;min-width:0;margin:0!important;padding:7px 5px!important;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;font-size:12px}
+.gonexa-top-google-search button{flex:0 0 auto;margin:0;border:0;border-radius:999px;padding:7px 11px;background:#4285f4;color:#fff;font-size:12px;font-weight:800}
 @media(max-width:650px){
- .gonexa-top-google-search{margin:8px 10px;padding:6px 9px;gap:6px}
- .gonexa-top-google-search .ref-google-logo{font-size:14px}
- .gonexa-top-google-search input{font-size:13px;padding:9px 4px!important}
- .gonexa-top-google-search button{padding:9px 12px;font-size:12px}
+ .gonexa-top-google-search{width:calc(100% - 24px);margin:6px 12px;padding:3px 7px;gap:5px}
+ .gonexa-top-google-search .ref-google-logo{font-size:12px}
+ .gonexa-top-google-search input{font-size:11px;padding:6px 3px!important}
+ .gonexa-top-google-search button{padding:6px 9px;font-size:11px}
 }
 </style>
 <script id="gonexa-google-search-nav-placement-final">
@@ -3391,10 +3392,9 @@ document.addEventListener('DOMContentLoaded',function(){
  }
  const nav=document.querySelector('.ref-nav');
  const yt=nav&&nav.querySelector('.youtube-nav-link');
+ const about=nav&&nav.querySelector('.about-author-nav');
  const auth=nav&&nav.querySelector('.ref-auth-button');
- if(nav&&yt&&auth){
-   yt.insertAdjacentElement('afterend',auth);
-   auth.textContent='Sign Up / Login';
- }
+ if(nav&&yt&&about){about.insertAdjacentElement('beforebegin',yt);}
+ if(nav&&auth){auth.textContent='Sign Up / Login';}
 });
 </script>
