@@ -123,7 +123,7 @@ h2{color:var(--navy);margin:0 0 12px;font-size:22px}.grid{display:grid;grid-temp
 <script>
 (function(){const input=document.getElementById('serviceSearch');const items=[...document.querySelectorAll('.item')];const count=document.getElementById('searchCount');input.addEventListener('input',function(){const q=this.value.trim().toLocaleLowerCase();let shown=0;items.forEach(card=>{const match=card.innerText.toLocaleLowerCase().includes(q);card.hidden=!match;if(match)shown++;});document.querySelectorAll('.section').forEach(section=>{section.hidden=!section.querySelector('.item:not([hidden])')});count.textContent=q?shown+' सेवा/लिंक मिले।':'सभी सेवाएँ दिखाई जा रही हैं।';});})();
 </script>
-<style id="online-service-brand-logos">
+<style id="online-service-brand-logos-style">
 .item{position:relative;padding-top:66px}
 .service-brand-logo{position:absolute;top:13px;left:14px;width:42px;height:42px;display:grid;place-items:center;border:1px solid #e4eaf3;border-radius:11px;background:#fff;overflow:hidden}
 .service-brand-logo img{width:30px;height:30px;object-fit:contain}
