@@ -1751,6 +1751,11 @@ document.addEventListener('DOMContentLoaded',function(){
 <summary><span>🌐</span><strong>Hindi Open Content | International Hindi Academy</strong><small>7 Country Learning Folders</small><b>＋</b></summary>
 <div class="homepage-folder-content">
 <p class="iha-folder-intro">देश चुनें और उसी देश के अनुसार हिंदी पाठ, शब्दावली, वर्कशीट और टेस्ट खोलें।</p>
+<div class="iha-pricing-policy" role="note" aria-label="Hindi International Content pricing">
+  <div class="iha-price india"><span>🇮🇳</span><div><strong>India · भारत</strong><small>सभी हिंदी कंटेंट मुफ्त</small></div><b>FREE</b></div>
+  <div class="iha-price international"><span>🌎</span><div><strong>International · अन्य देश</strong><small>Hindi International Premium</small></div><b>$30 / hour</b></div>
+  <p class="iha-pricing-note">भारत के लिए FREE · भारत के बाहर Premium दर लागू होगी। भुगतान और एक्सेस सत्यापन जल्द जोड़ा जाएगा।</p>
+</div>
 <div class="iha-country-grid">
 <a href="hindi-academy/india/"><span>🇮🇳</span><b>India · भारत</b><small>School & Exam Hindi</small></a>
 <a href="hindi-academy/mauritius/"><span>🇲🇺</span><b>Mauritius · मॉरीशस</b><small>School & Heritage Hindi</small></a>
@@ -1762,6 +1767,19 @@ document.addEventListener('DOMContentLoaded',function(){
 </div>
 </div>
 </details>
+
+<style id="adda225-hindi-pricing-policy">
+.iha-pricing-policy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 18px}
+.iha-price{display:flex;align-items:center;gap:11px;padding:14px;border:1px solid #dce5f2;border-radius:13px;background:#fff;box-shadow:0 4px 13px #18365a0d;min-width:0}
+.iha-price>span{font-size:27px;flex:0 0 auto}
+.iha-price>div{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.iha-price strong{font-size:16px;color:#17345d}
+.iha-price small{font-size:13px;color:#64748b}
+.iha-price>b{font-size:16px;white-space:nowrap;color:#176b3a}
+.iha-price.international>b{color:#9a4e0c}
+.iha-pricing-note{grid-column:1/-1;margin:0;padding:10px 12px;border-radius:9px;background:#f3f6ff;color:#425477;font-size:13px}
+@media(max-width:600px){.iha-pricing-policy{grid-template-columns:1fr}.iha-price{padding:12px}.iha-pricing-note{grid-column:auto}}
+</style>
 <style id="adda225-hindi-country-folder-style">
 /* Country folders styled like the Quick Tools & Services tiles */
 .adda225-hindi-folder .iha-folder-intro{margin:2px 0 12px;color:#64748b;font-size:14px}
