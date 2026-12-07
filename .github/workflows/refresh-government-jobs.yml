@@ -26,6 +26,7 @@ jobs:
           git add jobs.json
           if ! git diff --cached --quiet; then
             git commit -s -m "Refresh government job headlines"
+            git pull --rebase origin main
             git push
           else
             echo "No feed changes."
