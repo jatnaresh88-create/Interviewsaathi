@@ -584,6 +584,18 @@ img,svg,video,iframe{max-width:100%}
 .google-search-caption{text-align:center;color:#667085;font-size:12px;margin:9px 0 0}
 @media(max-width:480px){.google-search-panel{margin:16px 0;padding:15px 11px}.google-brand{font-size:30px}.google-search-form{gap:4px;padding-left:12px}.google-search-form button{padding:10px 12px;font-size:13px}}
 
+
+
+/* Employer hiring note styles moved into the main head stylesheet */
+.company-hiring-note{display:flex;align-items:flex-start;gap:16px;margin:22px 0 8px;padding:20px;border:1px solid #cbdcf4;border-left:5px solid #1764c0;border-radius:16px;background:linear-gradient(115deg,#eef6ff 0%,#f5f2ff 55%,#fff7ef 100%);box-shadow:0 7px 22px #123b7010}
+.company-hiring-icon{display:grid;place-items:center;flex:0 0 48px;height:48px;border-radius:14px;background:#fff;font-size:25px;box-shadow:0 3px 10px #123b7014}
+.company-hiring-copy{min-width:0}
+.company-hiring-kicker{font-size:11px;font-weight:900;letter-spacing:.8px;color:#315ba0}
+.company-hiring-copy h3{margin:5px 0 7px;color:#102f58;font-size:18px;line-height:1.4}
+.company-hiring-copy p{margin:0;color:#52627a;font-size:14px;line-height:1.7}
+.company-hiring-cta{display:inline-flex;align-items:center;gap:9px;margin-top:13px;padding:10px 15px;border-radius:10px;background:linear-gradient(110deg,#174f9b,#315fc3);color:#fff!important;text-decoration:none;font-size:13px;font-weight:850;box-shadow:0 4px 12px #174f9b25}
+.company-hiring-cta:hover{filter:brightness(1.08)}
+@media(max-width:600px){.company-hiring-note{gap:11px;padding:15px}.company-hiring-icon{flex-basis:40px;height:40px;font-size:21px}.company-hiring-copy h3{font-size:16px}.company-hiring-copy p{font-size:13px}}
 </style>
 
 <style>
@@ -2004,17 +2016,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </style>
 
 
-<style id="gonexa-company-hiring-note">
-.company-hiring-note{display:flex;align-items:flex-start;gap:16px;margin:22px 0 8px;padding:20px;border:1px solid #cbdcf4;border-left:5px solid #1764c0;border-radius:16px;background:linear-gradient(115deg,#eef6ff 0%,#f5f2ff 55%,#fff7ef 100%);box-shadow:0 7px 22px #123b7010}
-.company-hiring-icon{display:grid;place-items:center;flex:0 0 48px;height:48px;border-radius:14px;background:#fff;font-size:25px;box-shadow:0 3px 10px #123b7014}
-.company-hiring-copy{min-width:0}
-.company-hiring-kicker{font-size:11px;font-weight:900;letter-spacing:.8px;color:#315ba0}
-.company-hiring-copy h3{margin:5px 0 7px;color:#102f58;font-size:18px;line-height:1.4}
-.company-hiring-copy p{margin:0;color:#52627a;font-size:14px;line-height:1.7}
-.company-hiring-cta{display:inline-flex;align-items:center;gap:9px;margin-top:13px;padding:10px 15px;border-radius:10px;background:linear-gradient(110deg,#174f9b,#315fc3);color:#fff!important;text-decoration:none;font-size:13px;font-weight:850;box-shadow:0 4px 12px #174f9b25}
-.company-hiring-cta:hover{filter:brightness(1.08)}
-@media(max-width:600px){.company-hiring-note{gap:11px;padding:15px}.company-hiring-icon{flex-basis:40px;height:40px;font-size:21px}.company-hiring-copy h3{font-size:16px}.company-hiring-copy p{font-size:13px}}
-</style>
+
 </main>
 <script id="reference-dashboard-script">
 document.addEventListener('click',function(e){const a=e.target.closest('[data-ref-cat]');if(!a)return;const sel=document.getElementById('jobCategoryFilter');if(sel){sel.value=a.getAttribute('data-ref-cat');const btn=document.getElementById('jobCategorySearchBtn');if(btn)btn.click();}});
@@ -2143,8 +2145,6 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
 </div>
 
 </div>
-
-
 </div></details><style>
 .career-tools{max-width:1320px;margin:28px auto;padding:0 24px}
 .tool-intro{color:#64748b;margin-top:-6px}
