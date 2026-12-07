@@ -2639,6 +2639,25 @@ html body .ref-categories { display:none!important; }
  else arrangeStudyAndServices();
 })();
 </script>
+
+<script id="gonexa-dashboard-move-under-study-material">
+(function(){
+ function placeDashboard(){
+  var dashboard=document.querySelector('details#dashboard.page-folder');
+  var study=document.querySelector('.ref-features');
+  if(dashboard && study && study.parentNode){
+   study.parentNode.insertBefore(dashboard,study.nextSibling);
+   dashboard.style.margin='12px 0 16px';
+  }
+ }
+ if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',placeDashboard,{once:true});
+ }else{
+  placeDashboard();
+ }
+ setTimeout(placeDashboard,0);
+})();
+</script>
 </body>
 </html>
 
