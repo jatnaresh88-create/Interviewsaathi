@@ -26,6 +26,7 @@ jobs:
           git add news.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh daily news headlines"
+            git pull --rebase origin main
             git push
           else
             echo "No news feed changes."
