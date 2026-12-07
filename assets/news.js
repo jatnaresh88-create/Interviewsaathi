@@ -10,12 +10,25 @@
  const list=document.getElementById("dailyNewsList"),updated=document.getElementById("dailyNewsUpdated"),search=document.getElementById("dailyNewsSearch"),category=document.getElementById("dailyNewsCategory");
  if(!list)return;
  const esc=v=>String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const fmt=v=>{const d=new Date(v);return Number.isNaN(d.getTime())?"Date not available":d.toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"});};
+ const fmt=v=>{const d=new Date(v);return Number.isNaN(d.getTime())?"Date not available":d.toLocaleString("hi-IN",{dateStyle:"medium",timeStyle:"short"});};
  const safeUrl=v=>{try{const u=new URL(v,location.href);return /^https?:$/.test(u.protocol)?u.href:"#";}catch(_){return "#";}};
  let all=[],loading=false,refreshButton=null;
- function render(){const q=(search?.value||"").toLowerCase().trim(),cat=category?.value||"all";const rows=all.filter(n=>(cat==="all"||n.category===cat)&&((n.title+" "+n.summary+" "+n.source_name).toLowerCase().includes(q)));list.innerHTML=rows.length?rows.slice(0,40).map(n=>'<article class="job-item news-item"><span class="job-tag">'+esc(n.category||"News")+'</span><h4>'+esc(n.title)+'</h4><p>'+esc(n.summary||"पूरी खबर पढ़ने के लिए स्रोत खोलें।")+'</p><div class="job-date">'+esc(fmt(n.published_at))+'</div><p><a href="'+esc(safeUrl(n.source_url))+'" target="_blank" rel="noopener noreferrer">पूरी खबर पढ़ें ↗</a></p><p class="job-date">Source: '+esc(n.source_name)+'</p></article>').join(""):'<p>इस खोज में कोई खबर नहीं मिली।</p>';}
- async function load(){if(loading)return;loading=true;if(refreshButton){refreshButton.disabled=true;refreshButton.textContent="लोड हो रहा है…";}if(updated)updated.textContent="आज की खबरें लोड हो रही हैं…";try{const res=await fetch("./news.json?v="+Date.now(),{cache:"no-store"});if(!res.ok)throw Error("Feed unavailable ("+res.status+")");const data=await res.json();if(!Array.isArray(data.news))throw Error("Invalid news feed");all=data.news;if(updated)updated.textContent="Last refreshed: "+fmt(data.generated_at)+" · "+all.length+" headlines";render();}catch(e){if(updated)updated.textContent="News feed फिलहाल उपलब्ध नहीं है";if(!all.length)list.innerHTML='<p>आज की खबरें लोड नहीं हो सकीं। इंटरनेट कनेक्शन जाँचें और Refresh दबाएँ।</p>';}finally{loading=false;if(refreshButton){refreshButton.disabled=false;refreshButton.textContent="↻ Refresh News";}}}
- if(updated){refreshButton=document.createElement("button");refreshButton.type="button";refreshButton.className="jobs-btn";refreshButton.textContent="↻ Refresh News";refreshButton.style.margin="8px 0 12px";refreshButton.setAttribute("aria-label","Refresh daily news");refreshButton.addEventListener("click",load);updated.insertAdjacentElement("afterend",refreshButton);}
+  function render(){
+    const q=(search?.value||"").toLocaleLowerCase("hi").trim(),cat=category?.value||"all";
+    const rows=all.filter(n=>(cat==="all"||n.category===cat)&&((n.title+" "+n.summary+" "+n.source_name).toLocaleLowerCase("hi").includes(q))).slice(0,24);
+    list.replaceChildren();
+    if(!rows.length){const empty=document.createElement("p");empty.className="news-empty";empty.textContent="इस खोज में कोई हिंदी खबर नहीं मिली।";list.appendChild(empty);return;}
+    rows.forEach(n=>{
+      const card=document.createElement("article");card.className="hindi-news-card";
+      const meta=document.createElement("div");meta.className="hindi-news-meta";
+      [n.category||"समाचार",n.source_name||"समाचार स्रोत",fmt(n.published_at)].forEach((value,i)=>{const span=document.createElement("span");span.textContent=value;if(i===0)span.className="hindi-news-category";meta.appendChild(span);});
+      const title=document.createElement("h3");title.textContent=n.title||"समाचार";
+      const link=document.createElement("a");link.className="hindi-news-link";link.href=safeUrl(n.source_url);link.target="_blank";link.rel="noopener noreferrer";link.textContent="पूरी खबर पढ़ें ↗";
+      card.append(meta,title,link);list.appendChild(card);
+    });
+  }
+ async function load(){if(loading)return;loading=true;if(refreshButton){refreshButton.disabled=true;refreshButton.textContent="लोड हो रहा है…";}if(updated)updated.textContent="आज की खबरें लोड हो रही हैं…";try{const res=await fetch("./news.json?v="+Date.now(),{cache:"no-store"});if(!res.ok)throw Error("Feed unavailable ("+res.status+")");const data=await res.json();if(!Array.isArray(data.news))throw Error("Invalid news feed");all=data.news.filter(n=>/[\u0900-\u097F]/.test(n.title||"")&&!/[A-Za-z]/.test(n.title||""));if(updated)updated.textContent="अंतिम अपडेट: "+fmt(data.generated_at)+" · "+all.length+" हिंदी खबरें";render();}catch(e){if(updated)updated.textContent="समाचार फ़ीड अभी उपलब्ध नहीं है";if(!all.length)list.innerHTML='<p>आज की खबरें लोड नहीं हो सकीं। इंटरनेट कनेक्शन जाँचें और फिर प्रयास करें।</p>';}finally{loading=false;if(refreshButton){refreshButton.disabled=false;refreshButton.textContent="↻ समाचार रीफ्रेश करें";}}}
+ if(updated){refreshButton=document.createElement("button");refreshButton.type="button";refreshButton.className="jobs-btn";refreshButton.textContent="↻ समाचार रीफ्रेश करें";refreshButton.style.margin="8px 0 12px";refreshButton.setAttribute("aria-label","हिंदी समाचार रीफ्रेश करें");refreshButton.addEventListener("click",load);updated.insertAdjacentElement("afterend",refreshButton);}
  search?.addEventListener("input",render);category?.addEventListener("change",render);load();window.setInterval(load,30*60*1000);
 })();
 (function(){
