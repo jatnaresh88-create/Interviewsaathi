@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "gonexa-shell-v15";
+const CACHE_NAME = "gonexa-shell-v16";
 
 const APP_SHELL = [
   "./",
