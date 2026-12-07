@@ -2596,6 +2596,32 @@ document.addEventListener('click', function(event) {
 });
 </script>
 
+
+<style id="gonexa-testbook-layout-live-fix">
+/* Testbook-inspired compact exam-learning dashboard. Preserve existing classroom/kids banner image. */
+.ref-dashboard{max-width:1240px!important;margin:14px auto 26px!important;padding:0 14px!important}
+.ref-hero-row{display:block!important;grid-template-columns:1fr!important}
+.all-india-exams-wrap,.all-india-exams-hero{width:100%!important;max-width:none!important;margin:0 0 15px!important}
+.all-india-exams-hero .all-india-exams{min-height:225px!important;border-radius:15px!important;overflow:hidden!important;background-position:center right!important;background-size:cover!important}
+.all-india-exams-hero .all-india-exams>summary{padding:24px!important}
+.ref-categories{display:none!important}
+.ref-nav{background:#173f78!important}
+.ref-nav a:first-child{background:#1769c2!important;border-radius:8px}
+.ref-panel,.pd-panel,.pd-section{background:#fff!important;border:1px solid #e2e8f0!important;border-radius:14px!important;box-shadow:0 3px 12px rgba(18,47,89,.06)!important}
+.ref-title,.pd-section-head h3{color:#183b68!important;font-weight:850!important}
+.ref-discovery-grid{gap:11px!important}
+.ref-discovery-grid>a{min-height:98px!important;border:1px solid #e1e8f2!important;border-radius:12px!important;background:#fff!important;box-shadow:0 2px 8px rgba(18,47,89,.045)!important}
+.ref-discovery-grid>a>span{background:#eaf2ff!important;color:#1769c2!important}
+.job-grid .card,.interview-category,.tool-card,.revenue-card{border:1px solid #e1e8f2!important;border-radius:12px!important;box-shadow:0 2px 9px rgba(18,47,89,.05)!important}
+@media(max-width:700px){
+ .ref-dashboard{padding:0 10px!important;margin:10px auto 20px!important}
+ .all-india-exams-hero .all-india-exams{min-height:185px!important}
+ .all-india-exams-hero .all-india-exams>summary{padding:14px 11px!important;gap:8px!important}
+ .all-india-exams-hero .exam-summary-action{font-size:10px!important;padding:8px!important}
+ .ref-discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+</style>
+
 </body>
 </html>
 
