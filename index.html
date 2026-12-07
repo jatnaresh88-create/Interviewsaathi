@@ -2548,6 +2548,16 @@ document.addEventListener('DOMContentLoaded',function(){
       const data=await response.json();
       allJobs=Array.isArray(data.jobs)?data.jobs:[];
       allJobs.sort((a,b)=>new Date(b.published_at||0)-new Date(a.published_at||0));
+      // Persist IDs and show a browser notification only for genuinely new feed entries.
+      try {
+        const currentIds=allJobs.map(job=>job.id).filter(Boolean);
+        const previousIds=JSON.parse(localStorage.getItem('isa_seen_job_ids')||'[]');
+        const freshIds=currentIds.filter(id=>!previousIds.includes(id));
+        if(previousIds.length&&freshIds.length&&'Notification' in window&&Notification.permission==='granted'){
+          new Notification('GoNexa: नई सरकारी भर्ती सूचना',{body:freshIds.length+' नई भर्ती सूची मिली है। आवेदन से पहले आधिकारिक वेबसाइट पर पुष्टि करें।'});
+        }
+        localStorage.setItem('isa_seen_job_ids',JSON.stringify(currentIds));
+      } catch(notificationError) { console.warn('Job notification state unavailable:',notificationError); }
       showAll=false;
       if(!allJobs.length){
         list.appendChild(node('p','', 'अभी कोई नई भर्ती सूचना उपलब्ध नहीं है। कुछ समय बाद फिर जाँचें।'));
