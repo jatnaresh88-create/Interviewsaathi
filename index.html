@@ -3045,31 +3045,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </style>
 
 
-<script id="gonexa-books-library-folder-click-fix">
-(function(){
-  function initBooksLibraryFolders(){
-    const library=document.getElementById('books-library');
-    if(!library || library.dataset.folderClickReady==='true') return;
-    library.dataset.folderClickReady='true';
-    library.addEventListener('click',function(event){
-      const toggle=event.target.closest('.books-folder-toggle');
-      if(!toggle || !library.contains(toggle)) return;
-      event.preventDefault();
-      const card=toggle.closest('.books-card');
-      const content=card && card.querySelector('.books-card-content');
-      if(!content) return;
-      const willOpen=content.hidden;
-      content.hidden=!willOpen;
-      toggle.setAttribute('aria-expanded',String(willOpen));
-      const indicator=toggle.querySelector('b');
-      if(indicator) indicator.textContent=willOpen?'−':'＋';
-      card.classList.toggle('is-open',willOpen);
-    });
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initBooksLibraryFolders);
-  else initBooksLibraryFolders();
-})();
-</script>
+
 
 
 <style id="gonexa-books-native-details-fix">
