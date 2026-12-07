@@ -12,6 +12,23 @@
 </style></head><body><main class="wrap">
 <section class="hero"><h1>📄 भारत के पुराने प्रश्नपत्र और उत्तर कुंजी</h1><p>केंद्र + सभी 28 राज्य + केंद्रशासित प्रदेश</p><p>राज्य चुनें, परीक्षा खोजें और आयोग की आधिकारिक वेबसाइट से प्रश्नपत्र / Answer Key खोलें।</p></section>
 <div class="notice"><b>महत्वपूर्ण:</b> प्रश्नपत्र और उत्तर-कुंजी संबंधित आयोग की वेबसाइट पर उपलब्धता के अनुसार मिलेंगे। कुछ आयोग पुराने पेपर हटाते हैं या Answer Key अलग पेज पर देते हैं। जहाँ सीधा PDF लिंक उपलब्ध नहीं है, वहाँ आधिकारिक वेबसाइट/परीक्षा पोर्टल दिया गया है। केवल आधिकारिक Final Answer Key को अंतिम मानें।</div>
+
+<section id="premium-panel" class="card" style="border:2px solid #c7d7ff">
+  <h2 style="margin:0 0 8px;color:#173a70">🔐 Previous Papers Premium — ₹49 / 15 Days</h2>
+  <p>AutoPay mandate authorise karne ke baad har 15 din ₹49 recurring charge hoga. Premium access verified payment webhook ke baad hi activate hoga.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <input id="premium-email" type="email" placeholder="Email address" autocomplete="email" style="flex:1;min-width:210px;padding:11px;border:1px solid #cbd5e1;border-radius:8px">
+    <button id="premium-login" type="button" style="padding:11px 16px;border:0;border-radius:8px;background:#2459ad;color:white;font-weight:700">Email OTP Login</button>
+  </div>
+  <p id="premium-status" aria-live="polite" style="font-size:13px;color:#42536b">Sign in to manage your subscription.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button id="premium-buy" type="button" disabled style="padding:11px 16px;border:0;border-radius:8px;background:#16834b;color:white;font-weight:700">Activate ₹49 / 15 Days AutoPay</button>
+    <button id="premium-refresh" type="button" disabled style="padding:11px 16px;border:1px solid #b7c5da;border-radius:8px;background:white;color:#173a70">Refresh Premium Status</button>
+    <button id="premium-cancel" type="button" disabled style="padding:11px 16px;border:1px solid #b7c5da;border-radius:8px;background:white;color:#9b2424">Cancel AutoPay</button>
+  </div>
+  <p style="font-size:12px;color:#64748b;margin-bottom:0">Cancellation can be scheduled from here. AutoPay starts only after your explicit mandate approval in Razorpay Checkout. This page currently lists official exam-board sources; external government PDFs remain hosted by those authorities. Only GoNexa-hosted paper files can be access-controlled by this Premium plan.</p>
+</section>
+
 <div class="tools"><input id="search" type="search" placeholder="राज्य या परीक्षा खोजें — जैसे Rajasthan, RAS, Police, Teacher"><select id="region"><option value="">सभी राज्य / क्षेत्र</option><option value="state">राज्य</option><option value="ut">केंद्रशासित प्रदेश</option><option value="central">केंद्र सरकार</option></select></div>
 <h2 class="group-title">🇮🇳 केंद्र सरकार की परीक्षाएँ</h2><div class="grid" id="central">
 <article class="card" data-region="central"><h3>UPSC</h3><p>Civil Services (IAS/IPS), CDS, NDA, CAPF, Engineering Services, CMS, IFS</p><div class="links"><a href="https://www.upsc.gov.in/previous-exam-details/" target="_blank" rel="noopener">Question Paper + Answer Key</a></div></article>
@@ -67,4 +84,73 @@
 const q=document.getElementById('search'),f=document.getElementById('region');
 function filter(){const term=q.value.trim().toLowerCase(),reg=f.value;document.querySelectorAll('.card[data-region]').forEach(c=>{const okText=c.innerText.toLowerCase().includes(term),okReg=!reg||c.dataset.region===reg;c.style.display=okText&&okReg?'':'none'});document.querySelectorAll('.grid').forEach(g=>{g.style.display=[...g.children].some(c=>c.style.display!=='none')?'grid':'none'});}
 q.addEventListener('input',filter);f.addEventListener('change',filter);
-</script></body></html>
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+(async function(){
+ const API="https://interviewsaathi-web.vercel.app/api";
+ const statusEl=document.getElementById("premium-status");
+ const emailEl=document.getElementById("premium-email");
+ const loginBtn=document.getElementById("premium-login");
+ const buyBtn=document.getElementById("premium-buy");
+ const refreshBtn=document.getElementById("premium-refresh");
+ const cancelBtn=document.getElementById("premium-cancel");
+ let client=null, session=null, config=null;
+ function say(t){statusEl.textContent=t;}
+ async function refresh(){
+   if(!client||!session){buyBtn.disabled=true;refreshBtn.disabled=true;cancelBtn.disabled=true;return;}
+   const {data,error}=await client.from("paper_entitlements").select("access_until").eq("user_id",session.user.id).maybeSingle();
+   if(error){say("Premium status check failed. Supabase migration / RLS configuration check karein.");return;}
+   if(data && new Date(data.access_until)>new Date()){
+     say("Premium active until: "+new Date(data.access_until).toLocaleString());
+     cancelBtn.disabled=false;
+   }else{
+     say("Abhi Premium active nahi hai. AutoPay mandate authorise karke activate karein.");
+     cancelBtn.disabled=true;
+   }
+   buyBtn.disabled=false;refreshBtn.disabled=false;
+ }
+ try{
+   const cr=await fetch(API+"/public-config");
+   if(!cr.ok) throw new Error("Payment/auth service configuration pending");
+   config=await cr.json();
+   client=window.supabase.createClient(config.supabaseUrl,config.supabaseAnonKey);
+   const {data}=await client.auth.getSession();session=data.session;
+   if(session){emailEl.value=session.user.email||"";loginBtn.textContent="Signed In";await refresh();}
+   else say("Email OTP se sign in karein. AutoPay mandate ke liye account zaroori hai.");
+   client.auth.onAuthStateChange(async(_event,newSession)=>{session=newSession;if(session){loginBtn.textContent="Signed In";await refresh();}else{loginBtn.textContent="Email OTP Login";say("Signed out.");buyBtn.disabled=true;refreshBtn.disabled=true;cancelBtn.disabled=true;}});
+ }catch(e){say(e.message+". Vercel/Supabase setup abhi complete nahi hai.");}
+ loginBtn.addEventListener("click",async()=>{
+   if(!client){say("Login service abhi configure nahi hai.");return;}
+   const email=emailEl.value.trim();if(!email){say("Email address enter karein.");return;}
+   loginBtn.disabled=true;
+   const {error}=await client.auth.signInWithOtp({email,options:{emailRedirectTo:location.href}});
+   loginBtn.disabled=false;say(error?error.message:"Login link email par bhej diya hai. Email kholkar sign in complete karein.");
+ });
+ buyBtn.addEventListener("click",async()=>{
+   if(!session){say("Pehle sign in karein.");return;}
+   buyBtn.disabled=true;say("Razorpay subscription create ho raha hai...");
+   try{
+     const r=await fetch(API+"/create-paper-subscription",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},body:JSON.stringify({})});
+     const d=await r.json();if(!r.ok)throw new Error(d.error||"Subscription create nahi hua");
+     const checkout=new Razorpay({key:d.keyId,subscription_id:d.subscriptionId,name:"GoNexa",description:"Previous Papers Premium — ₹49 every 15 days",prefill:{email:d.email,name:d.name},theme:{color:"#2459ad"},handler:function(){say("Mandate response mil gaya. Verified webhook ke baad Premium status refresh karein.");}});
+     checkout.on("payment.failed",function(){say("Payment/mandate authorisation complete nahi hua. Aap dobara try kar sakte hain.");});
+     checkout.open();
+   }catch(e){say(e.message);}finally{buyBtn.disabled=false;}
+ });
+ refreshBtn.addEventListener("click",refresh);
+ cancelBtn.addEventListener("click",async()=>{
+   if(!session)return;
+   if(!confirm("AutoPay ko current billing period ke end par cancel schedule karein?"))return;
+   cancelBtn.disabled=true;
+   try{
+     const r=await fetch(API+"/cancel-paper-subscription",{method:"POST",headers:{"Authorization":"Bearer "+session.access_token}});
+     const d=await r.json();if(!r.ok)throw new Error(d.error||"Cancellation request failed");
+     say("Cancellation schedule ho gayi. Current paid period ke end tak access rahega.");
+   }catch(e){say(e.message);cancelBtn.disabled=false;}
+ });
+})();
+</script>
+
+</body></html>
