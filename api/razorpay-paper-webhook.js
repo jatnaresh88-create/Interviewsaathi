@@ -20,11 +20,18 @@ async function supabase(path, method, body, extraHeaders = {}) {
     body: body === undefined ? undefined : JSON.stringify(body)
   });
 }
+module.exports.config = { api: { bodyParser: false } };
+async function readRaw(req) {
+  if (Buffer.isBuffer(req.body)) return req.body;
+  const chunks = [];
+  for await (const chunk of req) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+  return Buffer.concat(chunks);
+}
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).send("Method not allowed");
   const secret = process.env.RAZORPAY_PAPERS_WEBHOOK_SECRET;
   if (!secret || !process.env.SUPABASE_SERVICE_ROLE_KEY) return res.status(503).send("Webhook is not configured");
-  const raw = req.body && Buffer.isBuffer(req.body) ? req.body : Buffer.from(JSON.stringify(req.body || {}));
+  const raw = await readRaw(req);
   const signature = req.headers["x-razorpay-signature"];
   const expected = crypto.createHmac("sha256", secret).update(raw).digest("hex");
   if (!safeEqual(expected, signature)) return res.status(400).send("Invalid signature");
