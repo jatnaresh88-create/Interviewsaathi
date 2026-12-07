@@ -3024,17 +3024,3 @@ document.addEventListener('DOMContentLoaded',function(){
 #books-library .books-card-content h3,#books-library .books-card-content p{margin:0}
 #books-library .books-card-content a{width:100%;box-sizing:border-box}
 </style>
-<script id="books-library-button-folder-script">
-document.addEventListener('click',function(event){
- const button=event.target.closest('#books-library .books-folder-toggle');
- if(!button)return;
- const card=button.closest('.books-card');
- const panel=card&&card.querySelector('.books-card-content');
- if(!panel)return;
- const opening=panel.hidden;
- panel.hidden=!opening;
- button.setAttribute('aria-expanded',String(opening));
- const mark=button.querySelector('b');
- if(mark)mark.textContent=opening?'−':'＋';
-});
-</script>
