@@ -2676,14 +2676,12 @@ html body .ref-categories { display:none!important; }
 (function(){
  function arrange(){
   if(document.getElementById('gonexa-material-folders')) return;
-  const gov=document.getElementById('government-jobs');
   const exam=document.getElementById('exam-results');
-  if(!gov||!exam||!gov.parentElement||gov.parentElement!==exam.parentElement) return;
-  const parent=gov.parentElement;
+  if(!exam||!exam.parentNode) return;
   const host=document.createElement('div');
   host.id='gonexa-material-folders';
   host.setAttribute('aria-label','GoNexa study and career resources');
-  parent.insertBefore(host,exam);
+  exam.parentNode.insertBefore(host,exam);
 
   function folder(id,icon,label,nodes){
    const box=document.createElement('details');
@@ -2712,9 +2710,7 @@ html body .ref-categories { display:none!important; }
   folder('gmf-daily-news','📰','Daily News | आज की ताज़ा खबरें',pair('#daily-news'));
   folder('gmf-exam-results','🎓','India Exam Results | सभी परीक्षाओं के परिणाम',pair('#exam-results'));
   folder('gmf-interview-preparation','📚','Complete Interview Preparation – Hindi & English',range('#interview-library','#my-performance'));
-  folder('gmf-interview-readiness','🎯','Interview Readiness Planner | इंटरव्यू तैयारी प्लानर',[
-   ...pair('#my-performance'),...pair('#readiness-planner')
-  ]);
+  folder('gmf-interview-readiness','🎯','Interview Readiness Planner | इंटरव्यू तैयारी प्लानर',[...pair('#my-performance'),...pair('#readiness-planner')]);
   folder('gmf-answer-practice','✍️','Interview Answer Practice',pair('#ai-assistant'));
   const why=[...document.querySelectorAll('h2.section-title')].find(el=>el.textContent.trim()==='Why GoNexa?');
   folder('gmf-why-gonexa','💡','Why GoNexa?',why?[why,why.nextElementSibling]:[]);
