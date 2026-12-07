@@ -25,7 +25,12 @@
    const data=await response.json().catch(()=>({}));
    if(!response.ok)throw new Error(data.error||('AI service error ('+response.status+')'));
    out.textContent=data.feedback||'AI से कोई जवाब नहीं मिला।';
-  }catch(error){out.textContent='AI अभी उपलब्ध नहीं है: '+error.message+'. Vercel पर OPENAI_API_KEY सेट है और deployment पूरा है, यह जाँचें।'}
+  }catch(error){
+   const words=answer.split(/\\s+/).filter(Boolean).length;
+   const hasExample=/\\b(example|result|target|customer|sales|team|मैंने|उदाहरण|परिणाम|लक्ष्य|ग्राहक|टीम)\\b/i.test(answer);
+   const score=Math.min(8,Math.max(3,Math.round(3+Math.min(words,100)/30+(hasExample?1:0))));
+   out.textContent='ऑफलाइन अभ्यास फीडबैक (AI मूल्यांकन नहीं)\\n\\nअनुमानित अभ्यास स्कोर: '+score+'/10\\n\\nअच्छी बात: आपने जवाब लिखकर अभ्यास किया।\\nसुधार: जवाब को STAR तरीके से दें — Situation (स्थिति), Task (जिम्मेदारी), Action (आपने क्या किया), Result (नतीजा)।\\n\\nअगला कदम: अपने वास्तविक अनुभव से एक उदाहरण, मापने योग्य परिणाम और नौकरी से जुड़ी सीख जोड़ें।\\n\\nAI सेवा अभी उपलब्ध नहीं है: '+error.message+'. AI विश्लेषण चालू करने के लिए Vercel में OPENAI_API_KEY और सफल deployment आवश्यक है।';
+  }
   finally{btn.disabled=false;btn.textContent='✦ AI से जवाब का विश्लेषण करें'}
  });
  $('mock-next').addEventListener('click',()=>{
