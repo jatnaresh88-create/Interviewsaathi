@@ -49,7 +49,7 @@
     event.preventDefault();
     const status = document.getElementById("jobAlertSubscribeStatus");
     const email = document.getElementById("jobAlertEmail")?.value.trim();
-    const apiBase = window.INTERVIEWSAATHI_API_BASE || "";
+    const apiBase = window.INTERVIEWSAATHI_API_BASE || "https://interviewsaathi-web.vercel.app";
     if (!apiBase) {
       status.textContent = "Email alerts are not active yet. The secure API needs to be connected to the website hosting.";
       return;
