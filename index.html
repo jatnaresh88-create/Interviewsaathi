@@ -3524,6 +3524,29 @@ html body .ref-categories { display:none!important; }
 }
 </style>
 
+
+<script id="adda225-remove-visible-css-leak">
+(function(){
+  function removeLeakedHiringCss(){
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    var nodes=[],node;
+    while((node=walker.nextNode())){
+      var value=node.nodeValue||"";
+      if(value.includes(".company-hiring-note{display:flex;align-items:flex-start;gap:16px") &&
+         value.includes(".company-hiring-cta:hover")){
+        nodes.push(node);
+      }
+    }
+    nodes.forEach(function(textNode){textNode.remove();});
+  }
+  if(document.readyState==="loading"){
+    document.addEventListener("DOMContentLoaded",removeLeakedHiringCss,{once:true});
+  }else{
+    removeLeakedHiringCss();
+  }
+})();
+</script>
+
 </body>
 
 </html>
