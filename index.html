@@ -2603,6 +2603,42 @@ html body .ref-categories { display:none!important; }
 .youtube-nav-link .youtube-nav-icon{width:22px;height:16px;display:block}
 </style>
 
+
+<style id="gonexa-study-first-layout">
+.gonexa-study-heading{margin:18px 0 8px;padding:0 4px;color:#12345d;font-size:18px;font-weight:900}
+.gonexa-study-heading small{display:block;margin-top:3px;color:#64748b;font-size:11px;font-weight:600}
+@media(max-width:600px){.gonexa-study-heading{font-size:16px;margin:14px 0 7px}}
+</style>
+<script id="gonexa-study-first-layout-script">
+(function(){
+ function arrangeStudyAndServices(){
+  document.querySelectorAll('.ref-dashboard .ref-middle').forEach(function(middle){
+   var previous=middle.previousElementSibling;
+   if(previous && previous.classList && previous.classList.contains('ref-categories')){
+    var features=middle.nextElementSibling;
+    if(features && features.classList && features.classList.contains('ref-features')){
+     middle.parentNode.insertBefore(features,middle);
+     if(!features.previousElementSibling || !features.previousElementSibling.classList || !features.previousElementSibling.classList.contains('gonexa-study-heading')){
+      var heading=document.createElement('h2');
+      heading.className='gonexa-study-heading';
+      heading.innerHTML='📚 Study Material & Practice <small>परीक्षा तैयारी • किताबें • इंटरव्यू वीडियो • क्विज़ • AI अभ्यास</small>';
+      features.parentNode.insertBefore(heading,features);
+     }
+    }
+   }
+   var panels=Array.from(middle.querySelectorAll(':scope > .ref-panel'));
+   var government=panels.find(function(panel){return /Government Job Portals/i.test(panel.textContent);});
+   var quick=panels.find(function(panel){return /Quick Tools & Services/i.test(panel.textContent);});
+   if(government && quick){
+    middle.appendChild(government);
+    middle.appendChild(quick);
+   }
+  });
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',arrangeStudyAndServices,{once:true});
+ else arrangeStudyAndServices();
+})();
+</script>
 </body>
 </html>
 
