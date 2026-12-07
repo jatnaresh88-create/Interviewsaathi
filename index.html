@@ -747,7 +747,7 @@ img,svg,video,iframe{max-width:100%}
  #dashboard .hero-tools .app-action-status{display:none}
 }
 </style>
-\n
+
 <style id="professional-dashboard-v2">
 /* Professional, compact dashboard refresh */
 :root{--pd-ink:#102544;--pd-navy:#082b55;--pd-blue:#1769df;--pd-orange:#ff7417;--pd-line:#e3eaf4}
@@ -2622,6 +2622,25 @@ document.addEventListener('click', function(event) {
 }
 </style>
 
+
+<!-- Final cleanup: remove the nine obsolete shortcut tiles from the homepage. -->
+<style id="gonexa-nine-shortcuts-final-removal">
+html body .ref-dashboard .ref-categories,
+html body .ref-categories { display:none!important; }
+</style>
+<script id="gonexa-nine-shortcuts-dom-removal">
+(function(){
+  function removeOldShortcuts(){
+    document.querySelectorAll('.ref-categories').forEach(function(section){ section.remove(); });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', removeOldShortcuts, {once:true});
+  } else {
+    removeOldShortcuts();
+  }
+  new MutationObserver(removeOldShortcuts).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
 
