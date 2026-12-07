@@ -1045,7 +1045,7 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
   <div class="hero-laptop"><span>✦</span><b>IS</b></div>
   <div class="hero-platform"></div>
   <div class="hero-spark spark-one">✦</div><div class="hero-spark spark-two">✧</div>
-</div><div class="hero-tools"><button type="button" id="installAppBtn" class="app-action install-action">↓ Download / Install App</button><a class="app-action share-action" href="https://play.google.com/store/search?q=GoNexa&c=apps" target="_blank" rel="noopener noreferrer" aria-label="Google Play Store पर GoNexa खोजें">▶ Google Play Store</a><button type="button" id="shareAppBtn" class="app-action share-action">↗ Share Website</button><p id="appActionStatus" class="app-action-status" role="status" aria-live="polite">Install GoNexa on your phone or share it with friends.</p></div>
+</div><div class="hero-tools"><button type="button" id="installAppBtn" class="app-action install-action">↓ Download / Install App</button><span class="app-action share-action" aria-disabled="true" title="The Android app is not yet published">▶ Play Store Launch Soon</span><button type="button" id="shareAppBtn" class="app-action share-action">↗ Share Website</button><p id="appActionStatus" class="app-action-status" role="status" aria-live="polite">Install GoNexa on your phone or share it with friends.</p></div>
 <div class="gonexa-universal-search" role="search" aria-label="Google Search">
  <div class="gonexa-google-wordmark" aria-label="Google"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div>
  <form id="gonexa-google-search-form" action="https://www.google.com/search" method="get" target="_blank" rel="noopener noreferrer">
@@ -1296,10 +1296,13 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
 <option>How do you handle customers?</option>
 </select>
 
+<label>Feedback Language / जवाब की भाषा</label>
+<select id="practiceLanguage"><option value="hi">हिंदी</option><option value="en">English</option></select>
+
 <label>Your Answer</label>
 <textarea id="answer" rows="4" placeholder="Write your interview answer here..."></textarea>
 
-<button class="ai" onclick="practice()">Get Practice Feedback</button>
+<button class="ai" onclick="practice(this)">Get Practice Feedback</button>
 <div id="result"></div>
 </div>
 
@@ -1519,7 +1522,7 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
  const status=document.getElementById("paymentStatus");
  const premiumBtn=document.getElementById("premiumPayBtn");
  const trialBtn=document.getElementById("trialPayBtn");
- const apiBase=location.hostname.endsWith("github.io")?"https://GoNexa-web.vercel.app": "";
+ const apiBase=location.hostname.endsWith("github.io")?"https://interviewsaathi-web.vercel.app": "";
  async function startPayment(plan){
   const btn=plan==="premium_monthly"?premiumBtn:trialBtn;
   const original=btn.textContent;
@@ -1533,7 +1536,7 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
    const checkout=new Razorpay({
     key:order.keyId,amount:order.amount,currency:order.currency,order_id:order.orderId,
     name:"GoNexa",description:plan==="premium_monthly"?"Premium Membership — 30 days":"1-day Trial",
-    image:"https://jatnaresh88-create.github.io/GoNexa/assets/app-icon.svg",
+    image:"https://jatnaresh88-create.github.io/Interviewsaathi/assets/app-icon.svg",
     theme:{color:"#315bff"},
     handler:async function(response){
      if(status)status.textContent="Payment received. Verifying securely with Razorpay…";
@@ -1679,29 +1682,35 @@ document.getElementById("siteSearch")?.addEventListener("input",function(){
   });
 });
 
-function practice(){
-let position=document.getElementById("position").value.trim();
-let question=document.getElementById("question").value;
-let answer=document.getElementById("answer").value.trim();
-let result=document.getElementById("result");
-
-if(!position || !answer){
-alert("Please enter your job position and answer.");
-return;
-}
-
-let score=answer.length>100?8:answer.length>40?6:4;
-if (window.recordInterviewPractice) window.recordInterviewPractice(score, question);
-
+async function practice(button){
+const position=document.getElementById("position").value.trim();
+const question=document.getElementById("question").value;
+const answer=document.getElementById("answer").value.trim();
+const language=document.getElementById("practiceLanguage")?.value||"hi";
+const result=document.getElementById("result");
+if(!position || !answer){alert("Please enter your job position and answer.");return;}
+const score=answer.length>100?8:answer.length>40?6:4;
+if(button){button.disabled=true;button.textContent="AI feedback तैयार हो रहा है…";}
 result.style.display="block";
-result.innerHTML="<b>Practice Feedback</b><br><br>"+
-"Position: "+position+"<br>"+
-"Question: "+question+"<br>"+
-"Practice Score: "+score+"/10<br><br>"+
-(answer.length>100?
-"Good attempt! Make your answer more specific and include real examples from your work experience.":
-"Try giving a more detailed answer with examples, achievements and measurable results.")+
-"<br><br><b>Note:</b> This is guided, length-based feedback — not an AI assessment. Live AI requires a secure server-side AI connection.";
+result.style.whiteSpace="pre-wrap";
+result.textContent="आपके जवाब का विश्लेषण किया जा रहा है…";
+try{
+ const response=await fetch("https://interviewsaathi-web.vercel.app/api/ai-chat",{
+  method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({role:position,question,answer,language})
+ });
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok||!data.feedback)throw new Error(data.error||"AI service unavailable");
+ if(window.recordInterviewPractice)window.recordInterviewPractice(score,question);
+ result.textContent="GoNexa AI Interview Coach\nपद: "+position+"\nसवाल: "+question+"\n\n"+data.feedback;
+}catch(error){
+ if(window.recordInterviewPractice)window.recordInterviewPractice(score,question);
+ result.textContent="Guided Practice Feedback\nपद: "+position+"\nसवाल: "+question+"\nस्कोर: "+score+"/10\n\n"+
+ (answer.length>100?"अच्छा प्रयास। अपने वास्तविक काम के उदाहरण और मापने योग्य उपलब्धियाँ जोड़ें।":"जवाब को थोड़ा विस्तार दें और अपने वास्तविक अनुभव का एक उदाहरण शामिल करें।")+
+ "\n\nLive AI Coach अभी उपलब्ध नहीं है। कृपया कुछ देर बाद दोबारा प्रयास करें।";
+}finally{
+ if(button){button.disabled=false;button.textContent="Get Practice Feedback";}
+}
 }
 </script>
 
@@ -1741,7 +1750,7 @@ if ("serviceWorker" in navigator) {
  const shareBtn = document.getElementById("shareAppBtn");
  const headerShareBtn = document.getElementById("headerShareBtn");
  const status = document.getElementById("appActionStatus");
- const appUrl = "https://jatnaresh88-create.github.io/GoNexa/";
+ const appUrl = "https://jatnaresh88-create.github.io/Interviewsaathi/";
  window.addEventListener("beforeinstallprompt", event => {
    event.preventDefault();
    installPrompt = event;
