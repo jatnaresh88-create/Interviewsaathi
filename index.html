@@ -3929,6 +3929,21 @@ body{background:#f7f8fc!important;color:#111827!important}
     <div class="iha-question" data-answer="1"><b>5. ‘सुप्रभात’ कब कहते हैं?</b><label><input type="radio" name="iha-q5" value="0"> रात में</label><label><input type="radio" name="iha-q5" value="1"> सुबह</label><label><input type="radio" name="iha-q5" value="2"> विदाई के समय</label></div>
     <button type="button" id="iha-submit">Submit Test</button><button type="button" id="iha-reset">Try Again</button><p id="iha-result" aria-live="polite"></p>
   </div>
+
+  <div class="iha-heading" id="iha-foundation-test"><h3>Foundation Level • 10-question Test</h3><p>अध्याय 1–10 पर आधारित मिश्रित अभ्यास परीक्षा।</p></div>
+  <div class="iha-quiz" id="iha-foundation-quiz">
+    <div class="iha-question" data-answer="1"><b>1. ‘धन्यवाद’ का अर्थ है:</b><label><input type="radio" name="iha-f1" value="0"> Please</label><label><input type="radio" name="iha-f1" value="1"> Thank you</label><label><input type="radio" name="iha-f1" value="2"> Goodbye</label></div>
+    <div class="iha-question" data-answer="0"><b>2. इनमें से स्वर कौन-सा है?</b><label><input type="radio" name="iha-f2" value="0"> आ</label><label><input type="radio" name="iha-f2" value="1"> क</label><label><input type="radio" name="iha-f2" value="2"> म</label></div>
+    <div class="iha-question" data-answer="2"><b>3. ‘किताब’ का अर्थ है:</b><label><input type="radio" name="iha-f3" value="0"> Water</label><label><input type="radio" name="iha-f3" value="1"> House</label><label><input type="radio" name="iha-f3" value="2"> Book</label></div>
+    <div class="iha-question" data-answer="1"><b>4. ‘सोमवार’ क्या है?</b><label><input type="radio" name="iha-f4" value="0"> Month</label><label><input type="radio" name="iha-f4" value="1"> Day</label><label><input type="radio" name="iha-f4" value="2"> Number</label></div>
+    <div class="iha-question" data-answer="0"><b>5. ‘बहन’ का English अर्थ है:</b><label><input type="radio" name="iha-f5" value="0"> Sister</label><label><input type="radio" name="iha-f5" value="1"> Brother</label><label><input type="radio" name="iha-f5" value="2"> Friend</label></div>
+    <div class="iha-question" data-answer="2"><b>6. ‘कृपया’ का अर्थ है:</b><label><input type="radio" name="iha-f6" value="0"> Sorry</label><label><input type="radio" name="iha-f6" value="1"> Thanks</label><label><input type="radio" name="iha-f6" value="2"> Please</label></div>
+    <div class="iha-question" data-answer="1"><b>7. ‘मैं’ किसका उदाहरण है?</b><label><input type="radio" name="iha-f7" value="0"> संज्ञा</label><label><input type="radio" name="iha-f7" value="1"> सर्वनाम</label><label><input type="radio" name="iha-f7" value="2"> विशेषण</label></div>
+    <div class="iha-question" data-answer="0"><b>8. ‘पढ़ना’ क्या है?</b><label><input type="radio" name="iha-f8" value="0"> क्रिया</label><label><input type="radio" name="iha-f8" value="1"> रंग</label><label><input type="radio" name="iha-f8" value="2"> संख्या</label></div>
+    <div class="iha-question" data-answer="2"><b>9. ‘यह मेरी किताब है’ का अर्थ है:</b><label><input type="radio" name="iha-f9" value="0"> Where is my book?</label><label><input type="radio" name="iha-f9" value="1"> I read a book</label><label><input type="radio" name="iha-f9" value="2"> This is my book</label></div>
+    <div class="iha-question" data-answer="1"><b>10. ‘मेरा परिवार’ किस विषय पर लेखन है?</b><label><input type="radio" name="iha-f10" value="0"> मौसम</label><label><input type="radio" name="iha-f10" value="1"> परिवार</label><label><input type="radio" name="iha-f10" value="2"> खेल</label></div>
+    <button type="button" id="iha-foundation-submit">Submit Foundation Test</button><button type="button" id="iha-foundation-reset">Reset Test</button><p id="iha-foundation-result" aria-live="polite"></p>
+  </div>
   <div class="iha-heading"><h3>Free + Premium Learning</h3></div>
   <div class="iha-two"><article class="iha-card"><span class="iha-free">FREE</span><h3>Start Learning</h3><ul><li>Chapter 1–3 starter notes</li><li>Introductory lessons</li><li>Basic quizzes</li><li>Selected worksheets</li></ul></article><article class="iha-card"><span class="iha-premium">PREMIUM</span><h3>Complete Learning</h3><ul><li>Full chapter PDF library</li><li>Complete video lessons</li><li>Mock tests and answer keys</li><li>Teacher lesson plans</li><li>Printable worksheets</li></ul><p>Premium pricing and checkout will be connected after the content library is ready.</p></article></div>
 
@@ -3993,6 +4008,11 @@ body{background:#f7f8fc!important;color:#111827!important}
  const submit=document.getElementById('iha-submit'),reset=document.getElementById('iha-reset'),result=document.getElementById('iha-result');
  submit.addEventListener('click',function(){let score=0,answered=0;root.querySelectorAll('.iha-question').forEach(q=>{const selected=q.querySelector('input:checked');if(selected){answered++;if(selected.value===q.dataset.answer)score++;}});if(answered!==5){result.textContent='कृपया सभी 5 सवालों के उत्तर दें।';return;}result.textContent='आपका स्कोर: '+score+'/5 — '+(score===5?'बहुत बढ़िया!':'अच्छा प्रयास! फिर अभ्यास करें।');});
  reset.addEventListener('click',function(){root.querySelectorAll('input').forEach(x=>x.checked=false);result.textContent='';});
+
+ const fq=document.getElementById('iha-foundation-quiz');
+ if(fq&&!fq.dataset.ready){fq.dataset.ready='1';const out=document.getElementById('iha-foundation-result');
+ document.getElementById('iha-foundation-submit').addEventListener('click',function(){let score=0,answered=0;fq.querySelectorAll('.iha-question').forEach(q=>{const a=q.querySelector('input:checked');if(a){answered++;if(a.value===q.dataset.answer)score++;}});out.textContent=answered!==10?'कृपया सभी 10 सवालों के उत्तर दें।':'आपका स्कोर: '+score+'/10 — '+(score>=7?'उत्तीर्ण! बहुत अच्छा।':'अभी और अभ्यास करें।');});
+ document.getElementById('iha-foundation-reset').addEventListener('click',function(){fq.querySelectorAll('input').forEach(x=>x.checked=false);out.textContent='';});}
 })();
 </script>
 
