@@ -917,15 +917,16 @@ body{background:#f2f6fc!important;color:#102544}
 </head>
 <body>
 
-<header class="site-header"><div class="brand-lockup">
-<a class="brand-logo" href="index.html" aria-label="GoNexa Home"><img src="./assets/interviewsaathi-header-logo.svg" alt="GoNexa — Jobs, Interview, Career Growth" width="390" height="81"></a>
-<div class="header-career-scene"><img src="./assets/career-header.webp" alt="Job updates, interview questions, career growth and skills practice"></div>
-  <div class="hero-laptop"><span>✦</span><b>IS</b></div>
-  <div class="hero-platform"></div>
-  <div class="hero-spark spark-one">✦</div><div class="hero-spark spark-two">✧</div>
-</div></div>
-<div class="header-actions"><button type="button" id="authOpen" class="auth-entry">Login / Sign Up</button><button type="button" id="headerShareBtn" class="header-share-btn" aria-label="Share GoNexa">↗ Share</button></div>
-</div></header>
+<header class="site-header">
+ <div class="brand-lockup">
+  <a class="brand-logo" href="index.html" aria-label="GoNexa Home"><img src="./assets/interviewsaathi-header-logo.svg" alt="GoNexa — Jobs, Interview, Career Growth" width="390" height="81"></a>
+  <div class="header-career-scene"><img src="./assets/career-header.webp" alt="Job updates, interview questions, career growth and skills practice"></div>
+ </div>
+ <div class="header-actions">
+  <button type="button" id="authOpen" class="auth-entry">Login / Sign Up</button>
+  <button type="button" id="headerShareBtn" class="header-share-btn" aria-label="Share GoNexa">↗ Share</button>
+ </div>
+</header>
 <header class="ref-head">
 <a class="brand-logo ref-brand" href="index.html" aria-label="GoNexa Home"><span class="ref-brand-mark">G</span><span class="ref-brand-name">GoNexa<small>Jobs · Skills · Career</small></span></a>
 <form class="ref-search" action="https://www.google.com/search" method="get" target="_blank"><b class="ref-google-logo" aria-label="Google"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></b><input type="search" name="q" placeholder="Search on Google..." aria-label="Search Google" required><button type="submit" aria-label="Search">⌕</button></form>
@@ -1523,10 +1524,24 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
 <div class="auth-backdrop" id="authBackdrop" role="dialog" aria-modal="true" aria-labelledby="authTitle">
  <div class="auth-panel">
   <button type="button" class="auth-close" id="authClose" aria-label="Close">✕</button>
-  <h2 id="authTitle">Member accounts are coming soon</h2>
-  <p>GoNexa is currently in its free public-preview phase. Secure mobile OTP and Google sign-in will be enabled after the authentication provider and user database are configured.</p>
-  <p class="auth-note">No OTP is sent and no account is created at this stage. You can browse the public interview and career resources without signing in.</p>
-  <button type="button" class="auth-submit" id="authCloseAction">Continue browsing</button>
+  <h2 id="authTitle">Welcome to GoNexa</h2>
+  <p id="authIntro">Create an account or log in to continue.</p>
+  <div id="authTabs" class="auth-tabs">
+   <button type="button" class="active" id="authSignupTab">Sign Up</button>
+   <button type="button" id="authLoginTab">Log In</button>
+  </div>
+  <form id="authForm">
+   <div id="authNameWrap"><label for="authName">Full name</label><input id="authName" type="text" autocomplete="name" placeholder="Enter your full name" maxlength="80"></div>
+   <label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="Enter your email" required>
+   <label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required>
+   <button type="submit" class="auth-submit" id="authSubmit">Create Account</button>
+  </form>
+  <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+  <div id="authSignedIn" hidden>
+   <p id="authUserEmail"></p>
+   <button type="button" class="auth-submit" id="authLogout">Log Out</button>
+  </div>
+  <p class="auth-note">Sign up with your email and a password. If email confirmation is enabled, check your inbox to activate your account.</p>
  </div>
 </div>
 
@@ -1909,16 +1924,99 @@ document.addEventListener('DOMContentLoaded',function(){
 .footer-links a{color:#dbeafe;text-decoration:underline;font-size:13px}
 .auth-panel p{line-height:1.65}
 </style>
-<script>
-document.addEventListener("DOMContentLoaded",function(){
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+const SUPABASE_URL = "https://ftoigaxhkwphrjunyunm.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_n5RgDE3CQi-7O33mo65V8w_BUdM_JFJ";
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+document.addEventListener("DOMContentLoaded", () => {
  const backdrop=document.getElementById("authBackdrop");
  const open=document.getElementById("authOpen");
  const close=()=>backdrop?.classList.remove("show");
- open?.addEventListener("click",()=>backdrop?.classList.add("show"));
+ const title=document.getElementById("authTitle");
+ const intro=document.getElementById("authIntro");
+ const form=document.getElementById("authForm");
+ const nameWrap=document.getElementById("authNameWrap");
+ const nameInput=document.getElementById("authName");
+ const emailInput=document.getElementById("authEmail");
+ const passwordInput=document.getElementById("authPassword");
+ const message=document.getElementById("authMessage");
+ const submit=document.getElementById("authSubmit");
+ const tabs=document.getElementById("authTabs");
+ const signupTab=document.getElementById("authSignupTab");
+ const loginTab=document.getElementById("authLoginTab");
+ const signedIn=document.getElementById("authSignedIn");
+ const userEmail=document.getElementById("authUserEmail");
+ let mode="signup";
+ function say(text,isError=false){message.textContent=text;message.style.color=isError?"#b42318":"#167044";}
+ function setMode(next){
+  mode=next;
+  signupTab.classList.toggle("active",mode==="signup");
+  loginTab.classList.toggle("active",mode==="login");
+  nameWrap.hidden=mode==="login";
+  nameInput.required=mode==="signup";
+  passwordInput.autocomplete=mode==="signup"?"new-password":"current-password";
+  submit.textContent=mode==="signup"?"Create Account":"Log In";
+  intro.textContent=mode==="signup"?"Create your free GoNexa account.":"Log in to your GoNexa account.";
+  say("");
+ }
+ function showSignedIn(user){
+  if(!user)return;
+  tabs.hidden=true;form.hidden=true;signedIn.hidden=false;
+  title.textContent="You are logged in";
+  intro.textContent="Your GoNexa account is active on this device.";
+  userEmail.textContent=user.email||"Account signed in";
+  open.textContent="My Account";
+  say("");
+ }
+ function showSignedOut(){
+  tabs.hidden=false;form.hidden=false;signedIn.hidden=true;
+  title.textContent="Welcome to GoNexa";
+  open.textContent="Login / Sign Up";
+  setMode("signup");
+ }
+ open?.addEventListener("click",()=>{backdrop?.classList.add("show");});
  document.getElementById("authClose")?.addEventListener("click",close);
- document.getElementById("authCloseAction")?.addEventListener("click",close);
  backdrop?.addEventListener("click",event=>{if(event.target===backdrop)close()});
  document.addEventListener("keydown",event=>{if(event.key==="Escape")close()});
+ signupTab?.addEventListener("click",()=>setMode("signup"));
+ loginTab?.addEventListener("click",()=>setMode("login"));
+ form?.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const email=emailInput.value.trim();
+  const password=passwordInput.value;
+  submit.disabled=true;submit.textContent="Please wait…";say("");
+  try{
+   if(mode==="signup"){
+    const fullName=nameInput.value.trim();
+    if(!fullName)throw new Error("Please enter your full name.");
+    const {data,error}=await supabase.auth.signUp({
+     email,password,
+     options:{data:{full_name:fullName},emailRedirectTo:window.location.origin+window.location.pathname}
+    });
+    if(error)throw error;
+    if(data.session){showSignedIn(data.user);say("Your account has been created successfully.");}
+    else{say("Account created. Please check your email and confirm your address before logging in.");}
+   }else{
+    const {data,error}=await supabase.auth.signInWithPassword({email,password});
+    if(error)throw error;
+    showSignedIn(data.user);say("Login successful.");
+   }
+  }catch(error){say(error.message||"Unable to complete your request. Please try again.",true);}
+  finally{submit.disabled=false;submit.textContent=mode==="signup"?"Create Account":"Log In";}
+ });
+ document.getElementById("authLogout")?.addEventListener("click",async()=>{
+  const {error}=await supabase.auth.signOut();
+  if(error){say(error.message,true);return;}
+  showSignedOut();say("You have been logged out.");
+ });
+ supabase.auth.getSession().then(({data})=>{
+  if(data.session)showSignedIn(data.session.user);
+ });
+ supabase.auth.onAuthStateChange((_event,session)=>{
+  if(session)showSignedIn(session.user);
+  else if(!backdrop?.classList.contains("show"))showSignedOut();
+ });
 });
 </script>
 
