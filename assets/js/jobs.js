@@ -56,7 +56,7 @@
     }
     status.textContent = "Subscribing…";
     try {
-      const response = await fetch(apiBase.replace(/\\/$/, "") + "/api/subscribe-job-alerts", {
+      const response = await fetch(apiBase.replace(/\/$/, "") + "/api/subscribe-job-alerts", {
         method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({email})
       });
       const result = await response.json();
