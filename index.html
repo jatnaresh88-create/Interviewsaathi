@@ -955,6 +955,50 @@ body{background:#f2f6fc!important;color:#102544}
   <summary><span>🎓</span><strong>Exam Preparation</strong><small>UPSC • SSC • Railway • Banking • NEET • JEE • राज्य परीक्षाएँ</small><b>＋</b></summary>
   <div class="gonexa-content-frame"><iframe title="Exam Preparation सामग्री" src="./exams.html" loading="lazy"></iframe></div>
  </details>
+ <details class="homepage-folder gonexa-content-folder" id="government-job-updates-main">
+ <summary><span>🏛️</span><strong>सरकारी नौकरी अपडेट</strong><small>नई भर्तियाँ • रीफ्रेश अपडेट • आधिकारिक पोर्टल</small><b>＋</b></summary>
+ <div class="homepage-folder-content gonexa-content-frame">
+ <h2 class="section-title" id="government-jobs">🏛️ सरकारी नौकरी अपडेट</h2>
+<div class="card">
+  <div class="gov-intro"><span class="gov-intro-icon">🇮🇳</span><div><h3>भारत की नई सरकारी भर्तियाँ</h3><p>केंद्र और राज्य सरकार की भर्ती सूचनाएँ एक जगह। आवेदन करने से पहले आधिकारिक नोटिफिकेशन जरूर जाँचें।</p></div></div>
+  <div class="jobs-tools">
+    <button class="jobs-btn" id="refreshGovernmentJobs" type="button">↻ अपडेट रीफ्रेश करें</button>
+    <button class="jobs-btn" id="enableJobNotifications" type="button">🔔 नोटिफिकेशन चालू करें</button>
+    <span class="jobs-status" id="jobsLastUpdated" aria-live="polite">Latest updates loading…</span>
+  </div>
+  <div id="governmentJobsList" class="job-list" aria-live="polite">
+    <p>सरकारी नौकरी अपडेट लोड हो रहे हैं…</p>
+  </div>
+  <div class="jobs-email-note" style="display:none">
+    <strong>📧 ईमेल पर नौकरी अलर्ट</strong>
+    <form id="jobAlertSubscribeForm" class="jobs-tools">
+      <input id="jobAlertEmail" type="email" placeholder="Enter your email address" required style="flex:1;min-width:190px;padding:11px;border:1px solid #ccd5e5;border-radius:8px">
+      <button class="jobs-btn" type="submit">Subscribe</button>
+    </form>
+    <span id="jobAlertSubscribeStatus" role="status">Email alerts start after the secure Vercel API and email sender are configured.</span>
+  </div>
+</div>
+<div class="card">
+  <h3>सरकारी भर्ती की आधिकारिक वेबसाइटें</h3>
+  <p>अंतिम जानकारी, पात्रता, फीस और आवेदन के लिए विभाग की वेबसाइट देखें।</p>
+  <div class="portal-grid">
+    <p><a href="https://www.ncs.gov.in/pages/govt-job-vacancies.aspx" target="_blank" rel="noopener">National Career Service – Government Vacancies</a></p>
+    <p><a href="https://upsc.gov.in/examinations/active-exams" target="_blank" rel="noopener">UPSC – Active Examinations</a></p>
+    <p><a href="https://ssc.gov.in/" target="_blank" rel="noopener">SSC – Staff Selection Commission</a></p>
+    <p><a href="https://www.rrbcdg.gov.in/" target="_blank" rel="noopener">Railway Recruitment Boards</a></p>
+    <p><a href="https://www.ibps.in/" target="_blank" rel="noopener">IBPS – Bank Recruitment</a></p>
+    <p><a href="https://sbi.co.in/web/careers" target="_blank" rel="noopener">SBI Careers</a></p>
+    <p><a href="https://opportunities.rbi.org.in/scripts/vacancies.aspx" target="_blank" rel="noopener">RBI Opportunities</a></p>
+    <p><a href="https://employmentnews.gov.in/" target="_blank" rel="noopener">Employment News / Rozgar Samachar</a></p>
+    <p><a href="https://exams.nta.ac.in/" target="_blank" rel="noopener">NTA Exam Portal</a></p>
+    <p><a href="https://hssc.gov.in/" target="_blank" rel="noopener">Haryana Staff Selection Commission</a></p>
+    <p><a href="https://hpsc.gov.in/" target="_blank" rel="noopener">Haryana Public Service Commission</a></p>
+    <p><a href="https://www.india.gov.in/" target="_blank" rel="noopener">National Portal of India – State & Central Services</a></p>
+  </div>
+  <p class="small">सुरक्षा सूचना: Aggregator की पोस्ट सरकारी मंजूरी या vacancy की गारंटी नहीं है। किसी भी शुल्क का भुगतान केवल संबंधित विभाग के official portal पर करें। Expired या unverified vacancy को active मानकर आवेदन न करें।</p>
+</div>
+ </div>
+</details>
 </section>
 
 <!-- Books Library: curated legal/free reading resources -->
@@ -1159,47 +1203,6 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
   </div>
   <p class="job-search-note" id="jobCategorySearchNote" role="status">Vacancy details are shown in the recruitment updates below. Always verify eligibility and deadlines on the official employer website.</p>
 </section>
-
-<h2 class="section-title" id="government-jobs">🏛️ सरकारी नौकरी अपडेट</h2>
-<div class="card">
-  <div class="gov-intro"><span class="gov-intro-icon">🇮🇳</span><div><h3>भारत की नई सरकारी भर्तियाँ</h3><p>केंद्र और राज्य सरकार की भर्ती सूचनाएँ एक जगह। आवेदन करने से पहले आधिकारिक नोटिफिकेशन जरूर जाँचें।</p></div></div>
-  <div class="jobs-tools">
-    <button class="jobs-btn" id="refreshGovernmentJobs" type="button">↻ अपडेट रीफ्रेश करें</button>
-    <button class="jobs-btn" id="enableJobNotifications" type="button">🔔 नोटिफिकेशन चालू करें</button>
-    <span class="jobs-status" id="jobsLastUpdated" aria-live="polite">Latest updates loading…</span>
-  </div>
-  <div id="governmentJobsList" class="job-list" aria-live="polite">
-    <p>सरकारी नौकरी अपडेट लोड हो रहे हैं…</p>
-  </div>
-  <div class="jobs-email-note" style="display:none">
-    <strong>📧 ईमेल पर नौकरी अलर्ट</strong>
-    <form id="jobAlertSubscribeForm" class="jobs-tools">
-      <input id="jobAlertEmail" type="email" placeholder="Enter your email address" required style="flex:1;min-width:190px;padding:11px;border:1px solid #ccd5e5;border-radius:8px">
-      <button class="jobs-btn" type="submit">Subscribe</button>
-    </form>
-    <span id="jobAlertSubscribeStatus" role="status">Email alerts start after the secure Vercel API and email sender are configured.</span>
-  </div>
-</div>
-<div class="card">
-  <h3>सरकारी भर्ती की आधिकारिक वेबसाइटें</h3>
-  <p>अंतिम जानकारी, पात्रता, फीस और आवेदन के लिए विभाग की वेबसाइट देखें।</p>
-  <div class="portal-grid">
-    <p><a href="https://www.ncs.gov.in/pages/govt-job-vacancies.aspx" target="_blank" rel="noopener">National Career Service – Government Vacancies</a></p>
-    <p><a href="https://upsc.gov.in/examinations/active-exams" target="_blank" rel="noopener">UPSC – Active Examinations</a></p>
-    <p><a href="https://ssc.gov.in/" target="_blank" rel="noopener">SSC – Staff Selection Commission</a></p>
-    <p><a href="https://www.rrbcdg.gov.in/" target="_blank" rel="noopener">Railway Recruitment Boards</a></p>
-    <p><a href="https://www.ibps.in/" target="_blank" rel="noopener">IBPS – Bank Recruitment</a></p>
-    <p><a href="https://sbi.co.in/web/careers" target="_blank" rel="noopener">SBI Careers</a></p>
-    <p><a href="https://opportunities.rbi.org.in/scripts/vacancies.aspx" target="_blank" rel="noopener">RBI Opportunities</a></p>
-    <p><a href="https://employmentnews.gov.in/" target="_blank" rel="noopener">Employment News / Rozgar Samachar</a></p>
-    <p><a href="https://exams.nta.ac.in/" target="_blank" rel="noopener">NTA Exam Portal</a></p>
-    <p><a href="https://hssc.gov.in/" target="_blank" rel="noopener">Haryana Staff Selection Commission</a></p>
-    <p><a href="https://hpsc.gov.in/" target="_blank" rel="noopener">Haryana Public Service Commission</a></p>
-    <p><a href="https://www.india.gov.in/" target="_blank" rel="noopener">National Portal of India – State & Central Services</a></p>
-  </div>
-  <p class="small">सुरक्षा सूचना: Aggregator की पोस्ट सरकारी मंजूरी या vacancy की गारंटी नहीं है। किसी भी शुल्क का भुगतान केवल संबंधित विभाग के official portal पर करें। Expired या unverified vacancy को active मानकर आवेदन न करें।</p>
-</div>
-
 
 <details class="homepage-folder gonexa-material-folder" id="gmf-daily-news"><summary><span>📰</span><strong>Daily News | आज की ताज़ा खबरें</strong><b>＋</b></summary><div class="homepage-folder-content gonexa-material-content"><h2 class="section-title" id="daily-news">📰 Daily News | आज की ताज़ा खबरें</h2>
 <div class="card">
