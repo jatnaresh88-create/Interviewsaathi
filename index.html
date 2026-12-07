@@ -4052,6 +4052,42 @@ body{background:#f7f8fc!important;color:#111827!important}
 })();
 </script>
 
+
+<style id="iha-country-folders-layout-final">
+/* Country cards: fixed left-to-right grid, with two readable columns on phones */
+.iha-wrap .iha-countries.iha-country-folders{
+ display:grid!important;
+ width:100%!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ grid-auto-flow:row!important;
+ align-items:stretch!important;
+ gap:14px!important;
+}
+.iha-wrap .iha-country-folders>article{
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+ margin:0!important;
+ padding:0!important;
+}
+.iha-wrap .iha-country-folders>article>a{
+ display:flex!important;
+ width:100%!important;
+ min-height:145px!important;
+ flex-direction:column!important;
+ justify-content:center!important;
+ align-items:center!important;
+ text-align:center!important;
+}
+@media(max-width:850px){
+ .iha-wrap .iha-countries.iha-country-folders{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:560px){
+ .iha-wrap .iha-countries.iha-country-folders{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .iha-wrap .iha-country-folders>article>a{min-height:125px!important}
+}
+</style>
+
 </body>
 
 </html>
