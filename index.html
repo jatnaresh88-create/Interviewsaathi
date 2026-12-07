@@ -896,6 +896,20 @@ body{background:#f2f6fc!important;color:#102544}
 .ref-search button{background:linear-gradient(135deg,#4285f4,#34a853)!important;color:#fff!important;border:0!important;border-radius:50%!important;width:38px;height:38px;box-shadow:0 2px 7px #4285f455}
 @media(max-width:650px){.ref-google-logo{font-size:19px}.ref-search{min-height:48px}}
 </style>
+<style id="gonexa-study-main-folders">
+.gonexa-study-folders{display:grid;grid-template-columns:1fr;gap:13px;max-width:1320px;margin:14px auto;padding:0 12px}
+.gonexa-content-folder{overflow:hidden;border:1px solid #d7e4f4;border-radius:17px;background:linear-gradient(120deg,#edf5ff,#fff8ec);box-shadow:0 5px 18px #102b520d}
+.gonexa-content-folder>summary{display:flex;align-items:center;gap:12px;padding:16px;cursor:pointer;list-style:none}
+.gonexa-content-folder>summary::-webkit-details-marker{display:none}
+.gonexa-content-folder>summary>span:first-child{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#123b70,#2674bd);color:white;font-size:25px;flex:0 0 48px}
+.gonexa-content-folder>summary strong{font-size:17px;color:#12345d}
+.gonexa-content-folder>summary small{display:block;margin-left:auto;color:#52647a;font-size:11px}
+.gonexa-content-folder>summary>b{font-size:22px;color:#1768c5}
+.gonexa-content-folder[open]>summary>b{transform:rotate(45deg)}
+.gonexa-content-frame{border-top:1px solid #dce7f5;background:#f4f7fb}
+.gonexa-content-frame iframe{display:block;width:100%;height:1850px;border:0;background:#f4f7fb}
+@media(max-width:650px){.gonexa-content-folder>summary{gap:8px;padding:12px}.gonexa-content-folder>summary>span:first-child{width:40px;height:40px;flex-basis:40px;font-size:21px}.gonexa-content-folder>summary strong{font-size:14px}.gonexa-content-folder>summary small{font-size:9px}.gonexa-content-frame iframe{height:2200px}}
+</style>
 </head>
 <body>
 
@@ -932,9 +946,15 @@ body{background:#f2f6fc!important;color:#102544}
 </section>
 <aside class="ref-premium-card"><h3>👑 GoNexa Premium</h3><p>✓ AI Interview Practice</p><p>✓ Premium Q&A</p><p>✓ Resume Templates</p><p>✓ Ad Free Experience</p><strong>₹149 / Month</strong><a href="#earn-with-us">Get Premium Now →</a></aside></div>
 
-<section class="ref-features gonexa-study-shortcuts" aria-label="Study and exam preparation">
- <a class="ref-feature" href="./study-practice.html"><span>📚</span>Study &amp; Practice<small>अध्ययन सामग्री और अभ्यास</small></a>
- <a class="ref-feature" href="./exams.html"><span>🎓</span>Exam Preparation<small>सभी परीक्षाओं की तैयारी</small></a>
+<section class="gonexa-study-folders" aria-label="Study and exam preparation">
+ <details class="homepage-folder gonexa-content-folder" id="study-practice-main">
+  <summary><span>📚</span><strong>Study &amp; Practice</strong><small>विषयवार नोट्स • डेली क्विज • मॉक टेस्ट • वीडियो</small><b>＋</b></summary>
+  <div class="gonexa-content-frame"><iframe title="Study and Practice सामग्री" src="./study-practice.html" loading="lazy"></iframe></div>
+ </details>
+ <details class="homepage-folder gonexa-content-folder" id="exam-preparation-main">
+  <summary><span>🎓</span><strong>Exam Preparation</strong><small>UPSC • SSC • Railway • Banking • NEET • JEE • राज्य परीक्षाएँ</small><b>＋</b></summary>
+  <div class="gonexa-content-frame"><iframe title="Exam Preparation सामग्री" src="./exams.html" loading="lazy"></iframe></div>
+ </details>
 </section>
 
 <!-- Books Library: curated legal/free reading resources -->
