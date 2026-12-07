@@ -29,6 +29,15 @@
       list.innerHTML = '<p>अभी feed लोड नहीं हो सकी। कृपया थोड़ी देर बाद refresh करें या official portals खोलें।</p>';
     }
   }
+  const refreshButton = document.getElementById("refreshGovernmentJobs");
+  refreshButton?.addEventListener("click", async () => {
+    refreshButton.disabled = true;
+    refreshButton.textContent = "अपडेट लोड हो रहे हैं…";
+    await loadJobs();
+    refreshButton.disabled = false;
+    refreshButton.textContent = "↻ अपडेट रीफ्रेश करें";
+  });
+
   notifyButton?.addEventListener("click", async () => {
     if (!("Notification" in window)) { alert("इस browser में notifications supported नहीं हैं।"); return; }
     const permission = await Notification.requestPermission();
