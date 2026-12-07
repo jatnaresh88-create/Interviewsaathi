@@ -2658,6 +2658,73 @@ html body .ref-categories { display:none!important; }
  setTimeout(placeDashboard,0);
 })();
 </script>
+
+<style id="gonexa-government-portal-material-folders-style">
+.gonexa-material-folder{display:block!important;max-width:1320px;margin:12px auto!important;padding:0 16px!important}
+.gonexa-material-folder>summary{display:flex!important;align-items:center;gap:12px;list-style:none;cursor:pointer;padding:17px 20px!important;border:1px solid #e4e5f2!important;border-radius:15px!important;background:linear-gradient(105deg,#f0edff 0%,#fff5ef 100%)!important;box-shadow:0 5px 18px #24365b0b!important;color:#292b58!important}
+.gonexa-material-folder>summary::-webkit-details-marker{display:none}
+.gonexa-material-folder>summary .gmf-icon{display:grid;place-items:center;flex:0 0 34px;height:34px;font-size:23px}
+.gonexa-material-folder>summary strong{font-size:17px;font-weight:850}
+.gonexa-material-folder>summary .gmf-plus{margin-left:auto;color:#e77b50;font-size:25px;font-weight:500;line-height:1}
+.gonexa-material-folder[open]>summary{border-radius:15px 15px 0 0!important}
+.gonexa-material-folder[open]>summary .gmf-plus{transform:rotate(45deg)}
+.gonexa-material-content{padding:14px 0 4px}
+.gonexa-material-content>.section-title:first-child{margin-top:8px}
+@media(max-width:600px){.gonexa-material-folder{padding:0 10px!important;margin:10px auto!important}.gonexa-material-folder>summary{padding:14px!important;gap:8px}.gonexa-material-folder>summary strong{font-size:15px}.gonexa-material-content{padding-top:10px}}
+</style>
+<script id="gonexa-government-portal-material-folders">
+(function(){
+ function arrange(){
+  if(document.getElementById('gonexa-material-folders')) return;
+  const gov=document.getElementById('government-jobs');
+  const exam=document.getElementById('exam-results');
+  if(!gov||!exam||!gov.parentElement||gov.parentElement!==exam.parentElement) return;
+  const parent=gov.parentElement;
+  const host=document.createElement('div');
+  host.id='gonexa-material-folders';
+  host.setAttribute('aria-label','GoNexa study and career resources');
+  parent.insertBefore(host,exam);
+
+  function folder(id,icon,label,nodes){
+   const box=document.createElement('details');
+   box.className='gonexa-material-folder';
+   box.id=id;
+   const summary=document.createElement('summary');
+   const ico=document.createElement('span');ico.className='gmf-icon';ico.textContent=icon;
+   const title=document.createElement('strong');title.textContent=label;
+   const plus=document.createElement('span');plus.className='gmf-plus';plus.setAttribute('aria-hidden','true');plus.textContent='+';
+   summary.append(ico,title,plus);
+   const content=document.createElement('div');content.className='gonexa-material-content';
+   nodes.filter(Boolean).forEach(node=>content.appendChild(node));
+   box.append(summary,content);host.appendChild(box);
+  }
+  function pair(selector){
+   const head=document.querySelector(selector);
+   return head?[head,head.nextElementSibling]:[];
+  }
+  function range(start,stop){
+   const first=document.querySelector(start),last=document.querySelector(stop);
+   if(!first||!last||first.parentElement!==last.parentElement)return [];
+   const out=[];let node=first;
+   while(node&&node!==last){const next=node.nextElementSibling;out.push(node);node=next;}
+   return out;
+  }
+  folder('gmf-daily-news','📰','Daily News | आज की ताज़ा खबरें',pair('#daily-news'));
+  folder('gmf-exam-results','🎓','India Exam Results | सभी परीक्षाओं के परिणाम',pair('#exam-results'));
+  folder('gmf-interview-preparation','📚','Complete Interview Preparation – Hindi & English',range('#interview-library','#my-performance'));
+  folder('gmf-interview-readiness','🎯','Interview Readiness Planner | इंटरव्यू तैयारी प्लानर',[
+   ...pair('#my-performance'),...pair('#readiness-planner')
+  ]);
+  folder('gmf-answer-practice','✍️','Interview Answer Practice',pair('#ai-assistant'));
+  const why=[...document.querySelectorAll('h2.section-title')].find(el=>el.textContent.trim()==='Why GoNexa?');
+  folder('gmf-why-gonexa','💡','Why GoNexa?',why?[why,why.nextElementSibling]:[]);
+  const toolkit=document.getElementById('career-toolkit');
+  folder('gmf-career-toolkit','🚀','Career Toolkit & Practice Tools',toolkit?[toolkit]:[]);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrange,{once:true});
+ else arrange();
+})();
+</script>
 </body>
 </html>
 
