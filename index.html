@@ -900,7 +900,7 @@ body{background:#f2f6fc!important;color:#102544}
 <body>
 
 <header class="site-header"><div class="brand-lockup">
-<a class="brand-logo" href="index.html" aria-label="GoNexa Home"><img src="./assets/GoNexa-header-logo.svg" alt="GoNexa — Jobs, Interview, Career Growth" width="390" height="81"></a>
+<a class="brand-logo" href="index.html" aria-label="GoNexa Home"><img src="./assets/interviewsaathi-header-logo.svg" alt="GoNexa — Jobs, Interview, Career Growth" width="390" height="81"></a>
 <div class="header-career-scene"><img src="./assets/career-header.webp" alt="Job updates, interview questions, career growth and skills practice"></div>
   <div class="hero-laptop"><span>✦</span><b>IS</b></div>
   <div class="hero-platform"></div>
@@ -2999,3 +2999,26 @@ document.addEventListener('DOMContentLoaded',function(){
 .homepage-folder-content{padding:12px 0 0}
 @media(max-width:600px){.homepage-folder{padding:0 10px;margin:12px auto}.homepage-folder>summary{padding:13px;gap:9px}.homepage-folder>summary>span{flex-basis:43px;height:43px;font-size:23px}.homepage-folder>summary>strong{font-size:15px}.homepage-folder>summary>small{display:none}.homepage-folder>summary>b{margin-left:auto;flex-shrink:0}}
 </style>
+
+<style id="gonexa-launch-cleanup">
+/* Launch cleanup: remove the not-yet-launched premium UI and keep the exam hero full width. */
+.ref-premium,.ref-premium-card,.premium-nav-link,.premium-hero-cta,.pd-premium,#earn-with-us{display:none!important}
+.ref-hero-row{grid-template-columns:minmax(0,1fr)!important}
+/* Keep category shortcuts compact and icon-led on the home page. */
+.ref-categories .ref-cat{font-size:0!important;min-height:68px}
+.ref-categories .ref-cat span{font-size:29px!important;margin:0!important}
+/* The main GoNexa search is the single search entry point. */
+.ref-search,.google-search-panel,.pd-google{display:none!important}
+</style>
+<script id="gonexa-duplicate-section-cleanup">
+document.addEventListener('DOMContentLoaded',function(){
+  function keepFirst(selector){
+    const nodes=[...document.querySelectorAll(selector)];
+    nodes.slice(1).forEach(node=>node.remove());
+  }
+  keepFirst('.ref-categories');
+  keepFirst('.ref-middle');
+  keepFirst('.ref-features');
+  keepFirst('#popular-searches');
+});
+</script>
