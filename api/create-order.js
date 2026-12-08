@@ -39,6 +39,7 @@ module.exports = async function handler(req, res) {
   const plan = plans[req.body && req.body.plan];
   if (!plan) return res.status(400).json({ error: "Invalid payment plan" });
   if (plan.indiaOnly && country !== "IN") return res.status(403).json({ error: "₹5 and ₹149 plans are available only in India." });
+  if (plan.internationalOnly && country === "IN") return res.status(403).json({ error: "International USD courses are available only outside India. Hindi Academy content is free in India." });
 
 
   try {
