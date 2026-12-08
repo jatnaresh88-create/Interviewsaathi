@@ -2623,7 +2623,7 @@ document.addEventListener('DOMContentLoaded',function(){
   if(!token){if(state)state.textContent='कोई सक्रिय सदस्यता नहीं है। ₹5 Trial या ₹149 Premium चुनें।';return;}
   if(check){check.disabled=true;check.textContent='Checking…';}
   try{
-   const response=await fetch(apiBase+'/api/check-access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token})});
+   const response=await fetch(apiBase+'/check-access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token})});
    const data=await response.json().catch(()=>({}));
    if(!response.ok||!data.active){
     localStorage.removeItem(tokenKey);
