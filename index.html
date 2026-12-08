@@ -13,7 +13,7 @@ crossorigin="anonymous"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="assets/adda225-logo.svg">
 <link rel="apple-touch-icon" href="assets/adda225-logo.svg">
-<link rel="stylesheet" href="./assets/css/adda225-homepage-hd.css?v=20261208-navfit">
+<link rel="stylesheet" href="./assets/css/adda225-homepage-hd.css?v=20261208-single-site-trial-v1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1805,7 +1805,8 @@ img,video,iframe,canvas,svg{max-width:100%}
   <p>✓ Complete Interview Q&amp;A</p>
   <div class="adda225-premium-price">₹149 / 30 दिन</div>
   <div class="adda225-premium-price adda225-trial-price">₹5 / 1 दिन Trial</div>
-  <a class="adda225-premium-action" href="#earn-with-us">💳 Premium Payment विकल्प देखें →</a>
+  <button type="button" class="adda225-trial-cta" id="topTrialPayBtn">🚀 ₹5 Trial अभी शुरू करें</button>
+  <a class="adda225-premium-action" href="#earn-with-us">👑 ₹149 Premium Payment देखें →</a>
  </article>
 </section>
 
@@ -2570,6 +2571,7 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
  const status=document.getElementById("paymentStatus");
  const premiumBtn=document.getElementById("premiumPayBtn");
  const trialBtn=document.getElementById("trialPayBtn");
+ const topTrialBtn=document.getElementById("topTrialPayBtn");
  const apiBase="https://interviewsaathi.jatnaresh88.workers.dev";
  const savedAccess=localStorage.getItem("a225_access_token");
  if(!savedAccess && status) status.textContent="₹5 Trial या ₹149 Premium चुनें। सुरक्षित भुगतान ऑर्डर तैयार होगा।";
@@ -2622,6 +2624,7 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
  }
  premiumBtn&&premiumBtn.addEventListener("click",()=>startPayment("premium_monthly"));
  trialBtn&&trialBtn.addEventListener("click",()=>startPayment("trial"));
+ topTrialBtn&&topTrialBtn.addEventListener("click",()=>trialBtn&&trialBtn.click());
 })();
 </script>
 
