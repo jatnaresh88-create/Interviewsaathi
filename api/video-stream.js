@@ -40,7 +40,7 @@ function validToken(token, secret) {
   if (expected.length !== supplied.length || !crypto.timingSafeEqual(expected, supplied)) return false;
   try {
     const data = JSON.parse(Buffer.from(parts[0], "base64url").toString("utf8"));
-    return data.access === "iha-video" && /^[A-Z]{2}$/.test(data.country) && Number(data.exp) > Math.floor(Date.now() / 1000);
+    return data.access === "iha-video" && data.paid === true && /^[A-Z]{2}$/.test(data.country) && Number(data.exp) > Math.floor(Date.now() / 1000);
   } catch (_) {
     return false;
   }
@@ -60,7 +60,7 @@ module.exports = async function handler(req, res) {
 
   try {
     const upstreamUrl = "https://commons.wikimedia.org/wiki/Special:Redirect/file/" + encodeURIComponent(filename);
-    const headers = {};
+    const headers = { "User-Agent": "ADDA225 Hindi Learning Platform/1.0 (video playback; contact: support@adda225.com)", "Accept": "video/webm,video/*;q=0.9,*/*;q=0.8" };
     if (req.headers.range) headers.Range = req.headers.range;
     const upstream = await fetch(upstreamUrl, { method: req.method, headers, redirect: "follow" });
     if (!upstream.ok && upstream.status !== 206) {
