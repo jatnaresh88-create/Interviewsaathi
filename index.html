@@ -4728,6 +4728,56 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>
 
+
+<style id="adda225-mobile-final-fix">
+html,body{max-width:100%;overflow-x:hidden!important}
+*,*::before,*::after{box-sizing:border-box}
+img,video,iframe,canvas,svg{max-width:100%}
+@media(max-width:760px){
+ body{font-size:14px!important;line-height:1.5}
+ .ref-head{min-width:0!important;width:100%!important;padding:9px 10px!important;gap:8px!important}
+ .ref-head .ref-brand{min-width:0!important;max-width:100%!important}
+ .ref-brand-name{font-size:clamp(20px,6vw,26px)!important;letter-spacing:-.5px!important;overflow-wrap:anywhere}
+ .ref-brand-name .brand-tagline-color{font-size:8px!important;letter-spacing:.3px!important}
+ .ref-head .ref-search,#adda225-top-header .ref-search{width:100%!important;min-width:0!important;max-width:100%!important;flex:1 1 100%!important;margin:0!important}
+ .ref-nav,.site-nav{max-width:100%!important;overflow-x:auto!important;white-space:nowrap!important}
+ .ref-dashboard,.container,.career-tools,.gonexa-study-folders,.homepage-folder{width:100%!important;max-width:100%!important;margin-left:auto!important;margin-right:auto!important;padding-left:10px!important;padding-right:10px!important}
+ .adda225-welcome,.adda225-home-panels,.hero-inner,.revenue-grid{grid-template-columns:minmax(0,1fr)!important}
+ .adda225-welcome{padding:16px 13px!important;gap:12px!important}
+ .adda225-welcome h1,.hero h2{font-size:clamp(21px,6vw,28px)!important;line-height:1.2!important}
+ body h2,body .section-title,body .ref-title{font-size:clamp(18px,5vw,23px)!important;line-height:1.3!important}
+ body h3{font-size:clamp(15px,4.2vw,18px)!important;line-height:1.35}
+ p,li{overflow-wrap:anywhere}
+ .revenue-section{width:100%!important;max-width:100%!important;margin:14px auto!important;padding:14px 12px!important;border-radius:14px!important;display:block!important}
+ #earn-with-us.revenue-section{display:block!important;visibility:visible!important;opacity:1!important;scroll-margin-top:12px}
+ #earn-with-us .revenue-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ #earn-with-us .revenue-card{min-width:0!important;width:100%!important;padding:14px!important}
+ #earn-with-us #premiumPayBtn,#earn-with-us #trialPayBtn{display:block!important;width:100%!important;margin:9px 0 0!important;min-height:46px!important;font-size:15px!important}
+ #earn-with-us #paymentStatus{font-size:12px!important;overflow-wrap:anywhere}
+ #adda225-premium-entry{display:inline-flex!important;width:auto;max-width:100%;font-size:13px!important;padding:9px 11px!important}
+ .payment-quick-access{left:10px!important;right:10px!important;bottom:10px!important}
+ .payment-quick-access a{width:100%!important;min-height:46px;padding:11px 12px!important;font-size:14px!important}
+ .ref-categories,.adda225-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:380px){
+ .ref-brand-name{font-size:19px!important}
+ .payment-quick-access a{font-size:12px!important}
+ .ref-dashboard,.container,.career-tools,.gonexa-study-folders,.homepage-folder{padding-left:8px!important;padding-right:8px!important}
+}
+</style>
+<script id="adda225-premium-anchor-fix">
+document.addEventListener('click',function(event){
+ var link=event.target.closest('a[href="#earn-with-us"],button[data-premium-target]');
+ if(!link)return;
+ var section=document.getElementById('earn-with-us');
+ if(!section)return;
+ event.preventDefault();
+ section.style.setProperty('display','block','important');
+ section.style.setProperty('visibility','visible','important');
+ section.scrollIntoView({behavior:'smooth',block:'start'});
+},{passive:false});
+</script>
+
 </body>
 
 </html>
