@@ -1,4 +1,4 @@
--- GoNexa Previous Papers Premium: Supabase schema
+-- ADDA225 Previous Papers Premium: Supabase schema
 -- Run in Supabase SQL Editor before enabling Razorpay subscriptions.
 
 create table if not exists public.paper_subscriptions (
