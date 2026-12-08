@@ -5,6 +5,12 @@
 .hindi-consonants{font-size:clamp(25px,4.5vw,32px)!important;letter-spacing:3px!important;line-height:2!important}
 @media(max-width:480px){.hindi-alphabet{font-size:30px!important;letter-spacing:4px!important}.hindi-consonants{font-size:27px!important;letter-spacing:2px!important}}
 </style></head><body><main class="wrap"><a class="back" href="../../index.html">← ADDA225 हिंदी सेक्शन पर वापस जाएँ</a><header class="hero"><div class="flag">🇲🇺</div><h1>मॉरीशस · Mauritius</h1><p>मॉरीशस में हिंदी भाषा, परिवार और सांस्कृतिक विरासत सीखने वालों के लिए</p><span class="tag">देश-विशेष हिंदी अध्ययन सामग्री</span></header>
+<section id="iha-text-course-gate" style="margin:20px 0;padding:20px;border:1px solid #d9c9ff;border-radius:16px;background:linear-gradient(135deg,#f8f4ff,#fff);text-align:center">
+ <div style="font-size:32px">🔐</div><h2 style="margin:6px 0;color:#173b78">International Hindi Text Course</h2>
+ <p id="iha-text-gate-message" style="color:#52627a">इस पाठ्यक्रम की सामग्री खोलने के लिए अपना $99 Text Course access verify करें।</p>
+ <a href="../../index.html#iha-international-courses" style="display:inline-block;padding:12px 18px;border-radius:10px;background:#174b9a;color:white;text-decoration:none;font-weight:800">Buy Text Course · $99</a>
+ <p style="font-size:12px;color:#64748b;margin:10px 0 0">पहले से खरीद चुके हैं? उसी browser में course access अपने-आप जाँचा जाएगा।</p>
+</section>
 <section class="section"><h2>📚 इस फोल्डर में क्या सीखेंगे?</h2><div class="grid"><article class="card"><h3>📖 विषय</h3><p>परिवार, सामुदायिक जीवन, परंपरा और सांस्कृतिक कार्यक्रम से जुड़े शब्द और पाठ।</p></article><article class="card"><h3>🗣️ बातचीत</h3><p>रोज़मर्रा की स्थितियों में सही और विनम्र हिंदी बोलना।</p></article><article class="card"><h3>✍️ पढ़ना और लिखना</h3><p>अनुच्छेद पढ़ना, नए शब्द समझना और अपने वाक्य बनाना।</p></article><article class="card"><h3>🧠 अभ्यास और टेस्ट</h3><p>लिखित गतिविधियाँ और समझ जाँचने के लिए छोटा क्विज़।</p></article></div></section>
 <section class="section"><h2>📘 पाठ 1: परिवार</h2><div class="reading"><p>भाषा हमारी सांस्कृतिक विरासत का महत्वपूर्ण हिस्सा है। परिवार में बड़ों से बातचीत करके, कहानियाँ सुनकर और गीतों का अभ्यास करके बच्चे भाषा से जुड़ते हैं। सामुदायिक कार्यक्रमों में भाग लेने से आत्मविश्वास बढ़ता है और परंपराओं का सम्मान करना सीखते हैं।</p></div></section>
 <section class="section"><h2>🔤 उपयोगी हिंदी शब्दावली</h2><table class="words"><thead><tr><th>हिंदी शब्द</th><th>अर्थ और उपयोग</th></tr></thead><tbody><tr><td><strong>विरासत</strong></td><td>पीढ़ियों से मिली संस्कृति</td></tr><tr><td><strong>परंपरा</strong></td><td>लंबे समय से चली आ रही रीति</td></tr><tr><td><strong>समुदाय</strong></td><td>एक साथ रहने वाले लोगों का समूह</td></tr><tr><td><strong>उत्सव</strong></td><td>खुशी का विशेष आयोजन</td></tr><tr><td><strong>भजन</strong></td><td>भक्ति गीत</td></tr><tr><td><strong>कहानी</strong></td><td>घटनाओं का रोचक वर्णन</td></tr><tr><td><strong>संवाद</strong></td><td>दो या अधिक लोगों की बातचीत</td></tr><tr><td><strong>भाषा</strong></td><td>विचार व्यक्त करने का माध्यम</td></tr><tr><td><strong>सम्मान</strong></td><td>आदर</td></tr><tr><td><strong>स्मृति</strong></td><td>याद</td></tr><tr><td><strong>मंच</strong></td><td>कार्यक्रम प्रस्तुत करने का स्थान</td></tr><tr><td><strong>भागीदारी</strong></td><td>किसी काम में शामिल होना</td></tr></tbody></table></section>
@@ -93,4 +99,24 @@
 <button type="button" onclick="(function(){var a=['a','a','b'],s=0;for(var i=1;i<=3;i++){var v=document.querySelector('input[name=&quot;mauritius-q'+i+'&quot;]:checked');if(!v){document.getElementById('mauritius-score').textContent='कृपया तीनों प्रश्नों के उत्तर चुनें।';return;}if(v.value===a[i-1])s++;}document.getElementById('mauritius-score').textContent='आपका स्कोर: '+s+'/3';})()">उत्तर जाँचें</button>
 <p id="mauritius-score" aria-live="polite"></p>
 </div></details>
-</section></main><footer>ADDA225 · Your Career, Our Mission.</footer></body></html>
+</section></main><footer>ADDA225 · Your Career, Our Mission.</footer><script id="iha-text-course-access-check">
+(async function(){
+ const content=[...document.querySelectorAll('main.wrap > section.section')];
+ const gate=document.getElementById('iha-text-course-gate');
+ const message=document.getElementById('iha-text-gate-message');
+ content.forEach(section=>section.hidden=true);
+ try{
+  const token=localStorage.getItem('adda225_iha_text_token');
+  if(!token)throw new Error('Text Course खरीदने के बाद इसी browser में वापस आएँ।');
+  const response=await fetch('https://interviewsaathi-lq17w8zsb-interviewsaathi.vercel.app/api/verify-course-token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,access:'iha-text'})});
+  const result=await response.json();
+  if(!response.ok||!result.valid)throw new Error(result.error||'Course access verify नहीं हो पाया।');
+  content.forEach(section=>section.hidden=false);
+  if(gate)gate.hidden=true;
+ }catch(error){
+  if(gate)gate.hidden=false;
+  if(message)message.textContent=error.message||'Course access verify नहीं हो पाया।';
+ }
+})();
+</script>
+</body></html>
