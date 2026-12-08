@@ -4954,6 +4954,64 @@ document.addEventListener('click',function(event){
  .adda225-hindi-folder>.homepage-folder-content{padding:13px!important}
 }
 </style>
+
+<style id="adda225-prepayment-launch-mode">
+/* Launch without Razorpay checkout until the account review is complete. */
+#earn-with-us,#earn-with-us.revenue-section,
+#earn-with-us #premiumPayBtn,#earn-with-us #trialPayBtn,
+#earn-with-us #paymentStatus,#adda225-premium-entry{
+  display:none!important;visibility:hidden!important;pointer-events:none!important;
+}
+.adda225-premium-panel .premium-review-note{
+  display:block;margin:10px 0 0;padding:10px 12px;border-radius:10px;
+  background:#fff5e9;border:1px solid #ffd8b2;color:#713d12;
+  font-size:14px;font-weight:750;line-height:1.5;
+}
+.adda225-hindi-folder{grid-column:1/-1!important;width:100%!important}
+@media(max-width:700px){.adda225-premium-panel .premium-review-note{font-size:13px}}
+</style>
+<script id="adda225-launch-layout-final">
+document.addEventListener('DOMContentLoaded',function(){
+  var hindi=document.getElementById('gmf-hindi-academy');
+  var panels=document.querySelector('.adda225-home-panels');
+  if(hindi&&panels)panels.parentNode.insertBefore(hindi,panels);
+  var premium=document.querySelector('.adda225-premium-panel');
+  if(premium){
+    var cta=premium.querySelector('a[href="#earn-with-us"]');
+    if(cta){
+      cta.removeAttribute('href');
+      cta.removeAttribute('onclick');
+      cta.setAttribute('aria-disabled','true');
+      cta.style.pointerEvents='none';
+      cta.textContent='Premium Access · जल्द उपलब्ध होगा';
+    }
+    if(!premium.querySelector('.premium-review-note')){
+      var note=document.createElement('p');
+      note.className='premium-review-note';
+      note.setAttribute('role','status');
+      note.textContent='पेमेंट सुविधा Razorpay की समीक्षा पूरी होने के बाद शुरू होगी।';
+      premium.appendChild(note);
+    }
+  }
+  var entry=document.getElementById('adda225-premium-entry');
+  if(entry)entry.remove();
+  var payment=document.getElementById('earn-with-us');
+  if(payment){
+    payment.hidden=true;
+    payment.style.setProperty('display','none','important');
+    payment.style.setProperty('visibility','hidden','important');
+  }
+  ['premiumPayBtn','trialPayBtn','paymentStatus'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el){
+      el.disabled=true;
+      el.style.setProperty('display','none','important');
+      el.style.setProperty('visibility','hidden','important');
+    }
+  });
+});
+</script>
+
 </body>
 
 </html>
