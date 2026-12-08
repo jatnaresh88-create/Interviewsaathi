@@ -5021,6 +5021,31 @@ footer{padding:28px 16px!important}
 }
 </style>
 
+
+<!-- ADDA225 FREE LAUNCH: hide all paid plans and payment entry points; keep learning content available. -->
+<style id="adda225-free-access">
+#earn-with-us,.adda225-premium-panel,#adda225-premium-entry,
+.premium-nav-link,.premium-hero-cta,.pd-premium,.ref-premium,
+.ref-premium-card,.premium-reference-bar,.payment-quick-access,
+.adda225-trial-cta,[data-payment],[data-premium-checkout],
+a[href*="create-order"],a[href*="payment"],button[id*="PayBtn"],
+button[id*="trial"],button[id*="premiumPay"]{display:none!important}
+</style>
+<script id="adda225-free-access-cleanup">
+(function(){
+  const selectors = '#earn-with-us,.adda225-premium-panel,#adda225-premium-entry,.premium-nav-link,.premium-hero-cta,.pd-premium,.ref-premium,.ref-premium-card,.premium-reference-bar,.payment-quick-access,.adda225-trial-cta,[data-payment],[data-premium-checkout],a[href*="create-order"],a[href*="payment"],button[id*="PayBtn"],button[id*="trial"],button[id*="premiumPay"]';
+  function removePaidUI(){
+    document.querySelectorAll(selectors).forEach(el=>el.remove());
+    document.querySelectorAll('a,button').forEach(el=>{
+      const label=(el.innerText||el.getAttribute('aria-label')||'').trim();
+      if(/₹\s*5\s*(trial)?|₹\s*149|premium\s*(access|plan|subscription)|buy\s*premium|upgrade\s*to\s*premium|पेमेंट|भुगतान|प्रीमियम खरीदें/i.test(label)) el.remove();
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',removePaidUI,{once:true}); else removePaidUI();
+  new MutationObserver(removePaidUI).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+
 </body>
 
 </html>
