@@ -2570,7 +2570,7 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
  const status=document.getElementById("paymentStatus");
  const premiumBtn=document.getElementById("premiumPayBtn");
  const trialBtn=document.getElementById("trialPayBtn");
- const apiBase="https://interviewsaathi-web.vercel.app/api";
+ const apiBase="https://interviewsaathi.jatnaresh88.workers.dev";
  const savedAccess=localStorage.getItem("a225_access_token");
  if(!savedAccess && status) status.textContent="₹5 Trial या ₹149 Premium चुनें। सुरक्षित भुगतान ऑर्डर तैयार होगा।";
  if(savedAccess){
@@ -2631,7 +2631,7 @@ document.addEventListener('DOMContentLoaded',function(){
  const state=document.getElementById('premiumAccessState');
  const check=document.getElementById('checkPremiumAccessBtn');
  const message=document.getElementById('paymentStatus');
- const apiBase="https://interviewsaathi-web.vercel.app/api";
+ const apiBase="https://interviewsaathi.jatnaresh88.workers.dev";
  async function refresh(){
   const token=localStorage.getItem(tokenKey);
   if(!token){if(state)state.textContent='कोई सक्रिय सदस्यता नहीं है। ₹5 Trial या ₹149 Premium चुनें।';return;}
