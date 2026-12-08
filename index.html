@@ -1602,6 +1602,13 @@ document.addEventListener('DOMContentLoaded',function(){
 .iha-video-source{display:inline-flex!important;align-items:center;gap:7px;margin-top:4px}
 .iha-video-source:focus-visible{outline:3px solid #ffb020;outline-offset:3px}
 </style>
+
+<style id="iha-video-card-fix">
+.iha-video-card{background:#fff;border:1px solid #dce5f2;border-radius:14px;padding:14px;margin:14px 0;box-shadow:0 4px 14px #17255412}
+.iha-video-card h4{margin:0 0 10px;color:#17345d;font-size:17px}
+.iha-video-card video{min-height:210px;object-fit:contain}
+.iha-video-card .iha-video-credit{font-size:12px;color:#64748b;margin:8px 0 0}
+</style>
 </head>
 <body>
 <section id="adda225-full-screenshot-preview" style="width:100%;margin:0 auto 18px;padding:8px;background:#f4f2fb;text-align:center;box-sizing:border-box"><img src="/assets/adda225-full-reference.jpg" alt="ADDA225 full homepage reference screenshot" style="display:block;width:100%;height:auto;max-width:1600px;margin:0 auto;border-radius:10px;box-shadow:0 4px 18px #17255422"></section>
@@ -1763,25 +1770,27 @@ document.addEventListener('DOMContentLoaded',function(){
  </div>
  <div id="iha-india-free-note" hidden><b>🇮🇳 India Free Access:</b> टेक्स्ट और वीडियो कोर्स बिना भुगतान उपलब्ध हैं।</div>
 </div>
-<section class="iha-video-learning" id="iha-video-gate" aria-label="Hindi video lessons" hidden>
- <div class="iha-video-heading"><span>▶️</span><div><h3>हिंदी वीडियो पाठशाला</h3><p>हिंदी व्याकरण और भाषा सीखने के वीडियो</p></div></div>
- <div class="iha-video-frame">
-  <video controls preload="none" playsinline style="width:100%;height:100%;object-fit:contain;background:#111">
-   <source src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Lesson_1_-_What_is_Hindi_Wikipedia.webm" type="video/webm">
-   आपका ब्राउज़र यह वीडियो नहीं चला पा रहा। नीचे दिए गए मूल स्रोत लिंक से वीडियो खोलें।
+<section class="iha-video-learning" id="iha-video-gate" aria-label="Hindi video lessons">
+ <div class="iha-video-heading"><span>▶️</span><div><h3>हिंदी वीडियो पाठशाला</h3><p>बच्चों और शुरुआती विद्यार्थियों के लिए हिंदी परिचय एवं लेखन पाठ</p></div></div>
+ <div class="iha-video-card">
+  <h4>पाठ 1: हिन्दी विकिपीडिया का परिचय</h4>
+  <video controls preload="metadata" playsinline webkit-playsinline style="display:block;width:100%;max-height:420px;background:#111;border-radius:12px">
+   <source src="https://upload.wikimedia.org/wikipedia/commons/4/41/Lesson_1_-_What_is_Hindi_Wikipedia.webm" type="video/webm">
+   आपका ब्राउज़र WebM वीडियो नहीं चला पा रहा। नीचे मूल वीडियो खोलें।
   </video>
+  <a class="iha-video-source" href="https://commons.wikimedia.org/wiki/File:Lesson_1_-_What_is_Hindi_Wikipedia.webm" target="_blank" rel="noopener noreferrer">वीडियो अलग से खोलें ↗</a>
+  <p class="iha-video-credit">निर्माता: Centre for Internet and Society / Access To Knowledge Programme · CC BY-SA 4.0</p>
  </div>
- <p class="iha-video-note">अब YouTube की पुरानी/अनुपलब्ध प्लेलिस्ट हटाकर Wikimedia Commons पर उपलब्ध हिंदी भाषा-सम्बंधित मुक्त वीडियो लगाए गए हैं।</p>
- <a class="iha-video-source" href="https://commons.wikimedia.org/wiki/File:Lesson_1_-_What_is_Hindi_Wikipedia.webm" target="_blank" rel="noopener noreferrer">पहला पाठ · मूल वीडियो खोलें ↗</a>
- <p class="iha-video-credit">वीडियो श्रृंखला: Learn to edit Hindi Wikipedia · लाइसेंस: Creative Commons Attribution-ShareAlike 4.0</p>
- <div class="iha-video-heading"><span>▶️</span><div><h3>हिंदी सीखें · Creative Commons वीडियो</h3><p>लाइसेंस और निर्माता श्रेय सहित</p></div></div>
- <p class="iha-video-note">इन वीडियो के लाइसेंस पेज पर CC BY-SA 4.0 दर्ज है। निर्माता को श्रेय दें और लाइसेंस शर्तों का पालन करें।</p>
- <div class="iha-video-frame"><video controls preload="metadata" playsinline style="width:100%;height:100%;object-fit:contain;background:#111"><source src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Devanagari_ULS_input.webm" type="video/webm">आपका ब्राउज़र WebM वीडियो नहीं चला पा रहा।</video></div>
- <p class="iha-video-credit">1. देवनागरी टाइपिंग डेमो · <a href="https://commons.wikimedia.org/wiki/File:Devanagari_ULS_input.webm" target="_blank" rel="noopener noreferrer">मूल वीडियो और लाइसेंस</a></p>
- <div class="iha-video-frame"><video controls preload="metadata" playsinline style="width:100%;height:100%;object-fit:contain;background:#111"><source src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Lesson_2_-_How_to_write_in_Hindi_Wikipedia.webm" type="video/webm">आपका ब्राउज़र WebM वीडियो नहीं चला पा रहा।</video></div>
- <p class="iha-video-credit">2. हिंदी विकिपीडिया में कैसे लिखें · <a href="https://commons.wikimedia.org/wiki/File:Lesson_2_-_How_to_write_in_Hindi_Wikipedia.webm" target="_blank" rel="noopener noreferrer">मूल वीडियो और लाइसेंस</a></p>
- <div class="iha-video-frame"><video controls preload="metadata" playsinline style="width:100%;height:100%;object-fit:contain;background:#111"><source src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Lesson_3_-_How_to_type_in_Hindi_on_Wikipedia.webm" type="video/webm">आपका ब्राउज़र WebM वीडियो नहीं चला पा रहा।</video></div>
- <p class="iha-video-credit">3. हिंदी में टाइप कैसे करें · <a href="https://commons.wikimedia.org/wiki/File:Lesson_3_-_How_to_type_in_Hindi_on_Wikipedia.webm" target="_blank" rel="noopener noreferrer">मूल वीडियो और लाइसेंस</a></p>
+ <div class="iha-video-card">
+  <h4>पाठ 2: हिन्दी में लिखना सीखें</h4>
+  <video controls preload="metadata" playsinline webkit-playsinline style="display:block;width:100%;max-height:420px;background:#111;border-radius:12px">
+   <source src="https://upload.wikimedia.org/wikipedia/commons/1/14/Lesson_2_-_How_to_write_in_Hindi_Wikipedia.webm" type="video/webm">
+   आपका ब्राउज़र WebM वीडियो नहीं चला पा रहा। नीचे मूल वीडियो खोलें।
+  </video>
+  <a class="iha-video-source" href="https://commons.wikimedia.org/wiki/File:Lesson_2_-_How_to_write_in_Hindi_Wikipedia.webm" target="_blank" rel="noopener noreferrer">वीडियो अलग से खोलें ↗</a>
+  <p class="iha-video-credit">निर्माता: Centre for Internet and Society / Access To Knowledge Programme · CC BY-SA 4.0</p>
+ </div>
+ <p class="iha-video-note">ये Wikimedia Commons पर उपलब्ध मूल वीडियो फाइलें हैं। वीडियो चलाने के लिए Play दबाएँ; जरूरत पड़ने पर “वीडियो अलग से खोलें” लिंक इस्तेमाल करें।</p>
 </section>
 <script>
 (function(){
