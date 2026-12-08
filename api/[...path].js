@@ -30,7 +30,7 @@ async function readRawBody(req) {
 
 module.exports = async function handler(req, res) {
   const parsed = new URL(req.url || "/", "http://localhost");
-  const match = parsed.pathname.match(/^\\/api\\/([^/]+)\\/?$/);
+  const match = parsed.pathname.match(/^\/api\/([^/]+)\/?$/);
   const route = match ? match[1] : "";
   const target = handlers[route];
   if (!target) return res.status(404).json({ error: "API route not found" });
