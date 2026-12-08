@@ -34,7 +34,7 @@ jobs:
         shell: bash
         run: |
           grep -q 'ADDA225' contact.html
-          grep -q 'adda225-shell-v22' sw.js
+          grep -q 'adda225-shell-v23' sw.js
           if grep -RIn 'GoNexa' --include='*.html' --include='*.svg' --include='*.css' .; then
             echo 'Legacy GoNexa branding remains in public site files.'
             exit 1
