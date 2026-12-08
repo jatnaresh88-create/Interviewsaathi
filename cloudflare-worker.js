@@ -100,17 +100,15 @@ async function verifyPayment(request, env, origin, country) {
   }
 
   try {
-    const expected = base64url(await hmac(env.RAZORPAY_KEY_SECRET, razorpay_order_id + "|" + razorpay_payment_id));
-    const supplied = String(razorpay_signature);
-    const expectedBytes = new TextEncoder().encode(expected);
-    const suppliedBytes = new TextEncoder().encode(supplied);
-    if (expectedBytes.length !== suppliedBytes.length || !crypto.subtle.timingSafeEqual) {
-      if (expected !== supplied) return json({ verified: false, error: "Payment signature verification failed" }, 400, origin);
-    } else {
-      const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.RAZORPAY_KEY_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
-      const ok = await crypto.subtle.verify("HMAC", key, fromBase64url(supplied), new TextEncoder().encode(razorpay_order_id + "|" + razorpay_payment_id));
-      if (!ok) return json({ verified: false, error: "Payment signature verification failed" }, 400, origin);
-    }
+    const signatureKey = await crypto.subtle.importKey(
+      "raw", new TextEncoder().encode(env.RAZORPAY_KEY_SECRET),
+      { name: "HMAC", hash: "SHA-256" }, false, ["verify"]
+    );
+    const signatureValid = await crypto.subtle.verify(
+      "HMAC", signatureKey, fromBase64url(String(razorpay_signature)),
+      new TextEncoder().encode(razorpay_order_id + "|" + razorpay_payment_id)
+    );
+    if (!signatureValid) return json({ verified: false, error: "Payment signature verification failed" }, 400, origin);
 
     const [order, payment] = await Promise.all([
       razorpayRequest(env, "/orders/" + encodeURIComponent(razorpay_order_id)),
