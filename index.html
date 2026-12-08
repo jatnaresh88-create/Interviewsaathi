@@ -2585,9 +2585,9 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
 <section class="revenue-section" id="earn-with-us">
  <span class="revenue-pill">FREE PUBLIC LAUNCH</span>
  <h2 class="section-title">Career Growth, Made Accessible</h2>
- <p>Abhi ADDA225 ke public resources sabhi visitors ke liye free hain. Extra paid features aur partner listings baad ke phase mein shuru honge.</p>
+ <p>ADDA225 ke public resources free hain. Premium access ke liye ₹5 ka 1-day trial ya ₹149 ka 30-day plan chun sakte hain.</p>
  <div class="revenue-grid">
-  <article class="revenue-card"><h3>⭐ Premium Membership</h3><p>Advanced interview practice, detailed preparation packs aur extra career tools.</p><strong style="display:block;font-size:25px;color:#09264b">₹149 <small style="font-size:13px;font-weight:600">/ 30 days</small></strong><button type="button" class="revenue-cta" id="premiumPayBtn">Pay ₹149 with Razorpay</button><button type="button" class="revenue-cta" id="trialPayBtn" style="margin-left:6px;background:#f07855">Try 1 day · ₹5</button><p id="paymentStatus" class="revenue-note" role="status" aria-live="polite">Secure checkout opens after the payment server is configured. Monthly pass renews manually.</p></article>
+  <article class="revenue-card"><h3>⭐ Premium Membership</h3><p>Advanced interview practice, detailed preparation packs aur extra career tools.</p><strong style="display:block;font-size:25px;color:#09264b">₹149 <small style="font-size:13px;font-weight:600">/ 30 days</small></strong><button type="button" class="revenue-cta" id="premiumPayBtn">Pay ₹149 with Razorpay</button><button type="button" class="revenue-cta" id="trialPayBtn" style="margin-left:6px;background:#f07855">Try 1 day · ₹5</button><p id="paymentStatus" class="revenue-note" role="status" aria-live="polite">₹5 = 1 दिन का Trial · ₹149 = 30 दिन का Premium. पेमेंट शुरू करने से पहले सर्वर की उपलब्धता जाँची जाएगी।</p></article>
   <article class="revenue-card"><h3>🏢 Sponsored Job Listings</h3><p>Employers ke liye clearly labelled featured vacancy placements. Har job ko publish karne se pehle verify kiya jayega.</p><a class="revenue-cta" href="./contact.html?subject=Sponsored%20Job%20Listing">Enquire for listing</a></article>
   <article class="revenue-card"><h3>🤝 Affiliate Resources</h3><p>Relevant courses aur career tools ke partner links yahan clearly disclosed honge. Sirf approved partners ke links add kiye jayenge.</p><span class="revenue-pill">Partner links coming later</span></article>
  </div>
@@ -2601,6 +2601,19 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
  const trialBtn=document.getElementById("trialPayBtn");
  const apiBase=location.hostname.endsWith("github.io")?"https://interviewsaathi-web.vercel.app": "";
  const savedAccess=localStorage.getItem("a225_access_token");
+ if(!savedAccess){
+  fetch(apiBase+"/api/create-order")
+   .then(async r=>({ok:r.ok,data:await r.json().catch(()=>({}))}))
+   .then(({ok,data})=>{
+    if(!status||savedAccess)return;
+    if(!ok)throw new Error(data.error||"Payment API is not reachable");
+    if(!data.detected)status.textContent="आपका देश पता नहीं चल पाया। कृपया सामान्य इंटरनेट कनेक्शन से दोबारा खोलें।";
+    else if(!data.isIndia)status.textContent="₹5 Trial और ₹149 Premium केवल भारत में उपलब्ध हैं।";
+    else if(!data.paymentConfigured)status.textContent="पेमेंट सर्वर पर Razorpay Key ID / Secret सेट नहीं हैं। Vercel Environment Variables जाँचें।";
+    else status.textContent="पेमेंट सर्वर तैयार है। ₹5 Trial या ₹149 Premium चुनकर सुरक्षित भुगतान शुरू करें।";
+   })
+   .catch(error=>{if(status&&!savedAccess)status.textContent="पेमेंट सर्वर उपलब्ध नहीं है: "+error.message;});
+ }
  if(savedAccess){
   fetch(apiBase+"/api/check-access",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:savedAccess})})
    .then(r=>r.json()).then(data=>{
