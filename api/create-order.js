@@ -31,13 +31,13 @@ module.exports = async function handler(req, res) {
 
   const plans = {
     trial: { amount: 500, currency: "INR", name: "india-trial", days: 1, indiaOnly: true },
-    premium_monthly: { amount: 16500, currency: "INR", name: "india-premium-30-days", days: 30, indiaOnly: true },
+    premium_monthly: { amount: 14900, currency: "INR", name: "india-premium-30-days", days: 30, indiaOnly: true },
     international_text: { amount: 9900, currency: "USD", name: "international-text-course", days: 0, internationalOnly: true },
     international_video: { amount: 15000, currency: "USD", name: "international-video-course", days: 0, internationalOnly: true }
   };
   const plan = plans[req.body && req.body.plan];
   if (!plan) return res.status(400).json({ error: "Invalid payment plan" });
-  if (plan.indiaOnly && country !== "IN") return res.status(403).json({ error: "₹5 and ₹165 plans are available only in India." });
+  if (plan.indiaOnly && country !== "IN") return res.status(403).json({ error: "₹5 and ₹149 plans are available only in India." });
 
 
   try {
