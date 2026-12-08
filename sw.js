@@ -1,4 +1,4 @@
-const CACHE_NAME = "adda225-shell-v22";
+const CACHE_NAME = "adda225-shell-v23";
 
 const APP_SHELL = [
   "./", "./index.html", "./about.html", "./author.html", "./contact.html",
@@ -7,7 +7,8 @@ const APP_SHELL = [
   "./previous-papers.html", "./navodaya.html", "./manifest.webmanifest",
   "./jobs.json", "./news.json", "./assets/js/tools.js", "./assets/js/jobs.js",
   "./assets/news.js", "./assets/professional-mobile.css",
-  "./assets/interviewsaathi-logo.svg", "./assets/app-icon.svg"
+  "./assets/adda225-logo.svg", "./assets/interviewsaathi-logo.svg", "./assets/app-icon.svg",
+  "./assets/css/adda225-homepage-hd.css"
 ];
 
 self.addEventListener("install", event => {
