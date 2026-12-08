@@ -4693,6 +4693,41 @@ details.homepage-folder .gonexa-content-frame iframe{
 })();
 </script>
 
+
+<style id="adda225-premium-visibility-fix">
+/* Restore the India trial and Premium purchase controls */
+#earn-with-us.revenue-section{display:block!important;visibility:visible!important;opacity:1!important}
+#earn-with-us .revenue-grid{display:grid!important}
+#earn-with-us #premiumPayBtn,#earn-with-us #trialPayBtn{display:inline-block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+#earn-with-us #paymentStatus{display:block!important;visibility:visible!important}
+#adda225-premium-entry{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:6px;padding:11px 16px;border:0;border-radius:12px;background:linear-gradient(110deg,#f07818,#e84d36);color:#fff!important;text-decoration:none!important;font-weight:900;font-size:14px;box-shadow:0 5px 15px #e85d3033;cursor:pointer}
+#adda225-premium-entry:focus-visible{outline:3px solid #ffbf47;outline-offset:3px}
+@media(max-width:650px){#adda225-premium-entry{width:100%;margin:8px 0;font-size:15px}}
+</style>
+<script id="adda225-premium-entry-fix">
+document.addEventListener('DOMContentLoaded',function(){
+  var entry=document.getElementById('adda225-premium-entry');
+  if(!entry){
+    entry=document.createElement('a');
+    entry.id='adda225-premium-entry';
+    entry.href='#earn-with-us';
+    entry.textContent='👑 Premium Access · ₹5 Trial';
+    var host=document.querySelector('.ref-head .header-actions')||document.querySelector('.ref-head')||document.querySelector('.site-header')||document.querySelector('header');
+    if(host)host.appendChild(entry);
+  }
+  entry.addEventListener('click',function(event){
+    var section=document.getElementById('earn-with-us');
+    if(section){event.preventDefault();section.style.setProperty('display','block','important');section.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+  var section=document.getElementById('earn-with-us');
+  if(section)section.style.setProperty('display','block','important');
+  ['premiumPayBtn','trialPayBtn'].forEach(function(id){
+    var button=document.getElementById(id);
+    if(button){button.style.setProperty('display','inline-block','important');button.style.setProperty('visibility','visible','important');}
+  });
+});
+</script>
+
 </body>
 
 </html>
