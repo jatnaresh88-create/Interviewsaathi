@@ -63,3 +63,5 @@ After deployments, test on a real Android browser:
 ## Payment boundary
 
 Razorpay order creation, payment verification, recurring mandate and webhook configuration were not modified by this checklist update.
+
+Deployment retry check: API routes are consolidated under `api/[...path].js`; route handlers are stored in `serverless/`.
