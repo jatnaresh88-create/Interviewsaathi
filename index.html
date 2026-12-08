@@ -1629,6 +1629,11 @@ document.addEventListener('DOMContentLoaded',function(){
 #earn-with-us{scroll-margin-top:18px}
 @media(min-width:900px){.payment-quick-access{left:auto;right:22px;bottom:22px}.payment-quick-access a{width:auto}}
 </style>
+<style id="adda225-hero-photo-removed">
+/* The unclear hero photo has been removed; keep the full-width text banner. */
+.adda225-welcome{grid-template-columns:minmax(0,1fr)!important}
+.adda225-welcome-art{display:none!important}
+</style>
 </head>
 <body>
 <div class="payment-quick-access"><a href="#earn-with-us" aria-label="Open ₹5 one day trial and ₹149 premium payment options">💳 ₹5 Trial शुरू करें · ₹149 Premium</a></div>
@@ -1671,7 +1676,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <ul><li>✓ Study Material &amp; Notes</li><li>✓ Live Test &amp; Mock Test</li><li>✓ Previous Year Papers</li><li>✓ Interview &amp; Government Jobs</li></ul>
   <a class="adda225-primary-cta" href="#study-practice-main">तैयारी शुरू करें <span>→</span></a>
  </div>
- <div class="adda225-welcome-art" aria-label="ADDA225 team"><img class="adda225-hero-people" src="./assets/adda225-hero-team.svg?v=1" alt="ADDA225 learning team with books, laptop and study material" width="900" height="560" loading="eager" decoding="async"></div>
+ 
 </section>
 <section class="adda225-shortcuts" aria-label="Quick access">
  <a href="#government-jobs" class="adda225-shortcut shortcut-purple"><span>🏛️</span><b>Sarkari Job</b><small>सरकारी नौकरी</small></a>
@@ -4090,36 +4095,10 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 
 
-<style id="adda225-hero-photo-final-fix">
-/* Use the actual two-person photo in the homepage hero, not the old placeholder art. */
-.adda225-welcome-art{position:relative!important;display:grid!important;place-items:center!important;min-height:132px!important;height:132px!important;overflow:hidden!important}
-.adda225-welcome-art .header-career-scene{display:none!important}
-.adda225-welcome-art:before{
- content:"";display:block;position:absolute;inset:0;
- background-image:url("./assets/adda225-hero-people.jpg");
- background-repeat:no-repeat;background-position:center;background-size:contain;
-}
-@media(max-width:390px){
- .adda225-welcome{grid-template-columns:minmax(0,1fr) minmax(108px,.82fr)!important;min-height:126px!important;gap:3px!important}
- .adda225-welcome-copy{min-width:0!important}
- .adda225-welcome h1{font-size:15px!important;line-height:1.05!important}
- .adda225-welcome p{font-size:7px!important}
- .adda225-welcome ul{font-size:6px!important;gap:1px 3px!important}
- .adda225-welcome-art{display:grid!important;min-height:112px!important;height:112px!important}
- .adda225-welcome-art:before{background-size:contain!important}
-}
-</style>
 
 
-<style id="adda225-real-hero-photo">
-.adda225-welcome{grid-template-columns:minmax(0,1fr) minmax(180px,.62fr)!important}
-.adda225-welcome-art{position:relative!important;display:flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:center!important;min-width:0!important;width:100%!important;min-height:145px!important;height:100%!important;overflow:visible!important;background:transparent!important}
-.adda225-welcome-art:before{content:none!important;display:none!important}
-.adda225-welcome-art .header-career-scene{display:none!important}
-.adda225-welcome-art .adda225-hero-people{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:auto!important;min-height:0!important;max-height:210px!important;object-fit:contain!important;object-position:center!important}
-@media(max-width:760px){.adda225-welcome{grid-template-columns:minmax(0,1fr) minmax(120px,.7fr)!important}.adda225-welcome-art{min-height:125px!important}.adda225-welcome-art .adda225-hero-people{max-height:150px!important}}
-@media(max-width:390px){.adda225-welcome{grid-template-columns:minmax(0,1fr) minmax(112px,.78fr)!important;min-height:130px!important}.adda225-welcome-art{display:flex!important;min-height:115px!important}.adda225-welcome-art .adda225-hero-people{max-height:125px!important}}
-</style>
+
+
 
 
 <style id="adda225-reference-design-final">
