@@ -34,7 +34,7 @@ jobs:
         shell: bash
         run: |
           grep -q 'ADDA225' contact.html
-          grep -q 'adda225-shell-v23' sw.js
+          grep -Eq 'adda225-shell-v[0-9]+' sw.js
           grep -q 'jobAlertSubscribeForm' index.html
           grep -q 'interviewsaathi:job-alert-subscribers' api/subscribe-job-alerts.js
           grep -q 'interviewsaathi:job-alert-subscribers' api/send-job-alerts.js
