@@ -2558,21 +2558,9 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
  const trialBtn=document.getElementById("trialPayBtn");
  const apiBase="https://interviewsaathi.jatnaresh88.workers.dev";
  const savedAccess=localStorage.getItem("a225_access_token");
- if(!savedAccess){
-  fetch(apiBase+"/api/create-order")
-   .then(async r=>({ok:r.ok,data:await r.json().catch(()=>({}))}))
-   .then(({ok,data})=>{
-    if(!status||savedAccess)return;
-    if(!ok)throw new Error(data.error||"Payment API is not reachable");
-    if(!data.detected)status.textContent="आपका देश पता नहीं चल पाया। कृपया सामान्य इंटरनेट कनेक्शन से दोबारा खोलें।";
-    else if(!data.isIndia)status.textContent="₹5 Trial और ₹149 Premium केवल भारत में उपलब्ध हैं।";
-    else if(!data.paymentConfigured)status.textContent="पेमेंट सर्वर पर Razorpay Key ID / Secret सेट नहीं हैं। Vercel Environment Variables जाँचें।";
-    else status.textContent="पेमेंट सर्वर तैयार है। ₹5 Trial या ₹149 Premium चुनकर सुरक्षित भुगतान शुरू करें।";
-   })
-   .catch(error=>{if(status&&!savedAccess)status.textContent="पेमेंट सर्वर उपलब्ध नहीं है: "+error.message;});
- }
+ if(!savedAccess && status) status.textContent="₹5 Trial या ₹149 Premium चुनें। सुरक्षित भुगतान ऑर्डर तैयार होगा।";
  if(savedAccess){
-  fetch(apiBase+"/api/check-access",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:savedAccess})})
+  fetch(apiBase+"/check-access",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:savedAccess})})
    .then(r=>r.json()).then(data=>{
     if(data.active&&status)status.textContent=(data.plan==="trial"?"₹5 Trial active until ":"Premium active until ")+new Date(data.expiresAt).toLocaleString("en-IN");
     else{localStorage.removeItem("a225_access_token");if(status)status.textContent="Your trial or premium access has expired. Choose a plan to continue.";}
@@ -2584,7 +2572,7 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
   btn.disabled=true;btn.textContent="Please wait…";
   if(status)status.textContent="Secure payment order is being prepared…";
   try{
-   const orderResponse=await fetch(apiBase+"/api/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({plan})});
+   const orderResponse=await fetch(apiBase+"/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({plan})});
    const order=await orderResponse.json().catch(()=>({}));
    if(!orderResponse.ok)throw new Error(order.error||"Could not create payment order");
    if(typeof Razorpay==="undefined")throw new Error("Razorpay Checkout did not load. Please refresh and try again.");
@@ -2596,13 +2584,13 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
     handler:async function(response){
      if(status)status.textContent="Payment received. Verifying securely with Razorpay…";
      try{
-      const verifyResponse=await fetch(apiBase+"/api/verify-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(response)});
+      const verifyResponse=await fetch(apiBase+"/verify-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(response)});
       const result=await verifyResponse.json().catch(()=>({}));
       if(!verifyResponse.ok||!result.verified)throw new Error(result.error||"Payment verification failed");
       if(result.accessToken){
        localStorage.setItem("a225_access_token",result.accessToken);
        window.dispatchEvent(new Event("adda225:access-updated"));
-       const accessCheck=await fetch(apiBase+"/api/check-access",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:result.accessToken})});
+       const accessCheck=await fetch(apiBase+"/check-access",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:result.accessToken})});
        const access=await accessCheck.json().catch(()=>({}));
        if(!accessCheck.ok||!access.active)throw new Error(access.error||"Access activation could not be confirmed");
        if(status)status.textContent=(result.access==="trial"?"₹5 Trial activated! Premium access is active for 24 hours. ":"Premium activated for 30 days. ")+"Payment ID: "+result.paymentId;
