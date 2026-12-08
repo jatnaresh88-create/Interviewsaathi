@@ -105,7 +105,7 @@ q.addEventListener('input',filter);f.addEventListener('change',filter);
    finally{if(refresh){refresh.disabled=false;refresh.textContent="Access दोबारा जाँचें";}}
  }
  function isHostedDownload(link){
-   try{const u=new URL(link.href,location.href);return u.origin===location.origin&&(link.hasAttribute("download")||/\\.pdf(?:$|[?#])/i.test(u.pathname+u.search+u.hash));}catch(_){return false;}
+   try{const u=new URL(link.href,location.href);return u.origin===location.origin&&(link.hasAttribute("download")||/\ .pdf(?:$|[?#])/i.test(u.pathname+u.search+u.hash));}catch(_){return false;}
  }
  document.addEventListener("click",async function(event){
    const link=event.target.closest("a");
