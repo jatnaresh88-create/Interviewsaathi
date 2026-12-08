@@ -46,6 +46,7 @@ module.exports = async function handler(req, res) {
     }
     let videoToken = null;
     let accessToken = null;
+    let courseToken = null;
     if (plan.access === "trial" || plan.access === "premium") {
       const payload = Buffer.from(JSON.stringify({
         access: "premium",
@@ -57,17 +58,19 @@ module.exports = async function handler(req, res) {
       const signature = crypto.createHmac("sha256", secret).update(payload).digest("base64url");
       accessToken = payload + "." + signature;
     }
-    if (plan.access === "video") {
+    if (plan.access === "text" || plan.access === "video") {
       const payload = Buffer.from(JSON.stringify({
-        access: "iha-video",
+        access: plan.access === "text" ? "iha-text" : "iha-video",
         paid: true,
         country,
+        paymentId: payment.id,
         exp: Math.floor(Date.now() / 1000) + 315360000
       })).toString("base64url");
       const signature = crypto.createHmac("sha256", secret).update(payload).digest("base64url");
-      videoToken = payload + "." + signature;
+      courseToken = payload + "." + signature;
+      if (plan.access === "video") videoToken = courseToken;
     }
-    return res.status(200).json({ verified: true, message: "Payment verified", plan: order.notes.plan, access: plan.access, paymentId: payment.id, videoToken, accessToken });
+    return res.status(200).json({ verified: true, message: "Payment verified", plan: order.notes.plan, access: plan.access, paymentId: payment.id, videoToken, courseToken, accessToken });
   } catch (error) {
     console.error("Razorpay payment verification failed:", error.message);
     return res.status(500).json({ verified: false, error: "Unable to confirm payment with Razorpay" });
