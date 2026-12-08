@@ -4993,8 +4993,12 @@ document.addEventListener('DOMContentLoaded',function(){
       premium.appendChild(note);
     }
   }
-  var entry=document.getElementById('adda225-premium-entry');
-  if(entry)entry.remove();
+  /* Remove every legacy shortcut that could reopen the hidden checkout,
+     including the duplicate Premium navigation and floating payment bar. */
+  document.querySelectorAll('a[href="#earn-with-us"]').forEach(function(link){
+    if(!premium||!premium.contains(link))link.remove();
+  });
+  document.querySelectorAll('.payment-quick-access,#adda225-premium-entry').forEach(function(el){el.remove();});
   var payment=document.getElementById('earn-with-us');
   if(payment){
     payment.hidden=true;
