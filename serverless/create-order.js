@@ -3,7 +3,8 @@ const Razorpay = require("razorpay");
 const allowedOrigins = new Set([
   "https://jatnaresh88-create.github.io",
   "https://interviewsaathi-web.vercel.app",
-  "https://interviewsaathi-lq17w8zsb-interviewsaathi.vercel.app"
+  "https://interviewsaathi-lq17w8zsb-interviewsaathi.vercel.app",
+  "https://interviewsaathi.jatnaresh88.workers.dev"
 ]);
 
 function setCors(req, res) {
