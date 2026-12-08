@@ -38,7 +38,7 @@ module.exports = async function handler(req, res) {
   const plan = plans[req.body && req.body.plan];
   if (!plan) return res.status(400).json({ error: "Invalid payment plan" });
   if (plan.indiaOnly && country !== "IN") return res.status(403).json({ error: "₹5 and ₹165 plans are available only in India." });
-  if (plan.internationalOnly && country === "IN") return res.status(403).json({ error: "International dollar courses are not sold to visitors in India. Use free India access." });
+
 
   try {
     const razorpay = new Razorpay({ key_id: keyId, key_secret: keySecret });
