@@ -1781,7 +1781,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </div>
 <div id="iha-video-locked" role="region" aria-label="Video course locked">
  <span class="lock-icon">🔒</span><h3>हिंदी वीडियो कोर्स लॉक है</h3>
- <p>सभी हिंदी वीडियो पाठ देखने के लिए Video Course खरीदें। भारत में यह कोर्स मुफ़्त है।</p>
+ <p>123+ हिंदी भाषा पाठ और 10 अतिरिक्त हिंदी डिजिटल साक्षरता वीडियो देखने के लिए Video Course खोलें। भारत में यह कोर्स मुफ़्त है।</p>
  <p><b>International price: $150 USD · One-time payment</b></p>
  <button type="button" id="iha-unlock-video">🔓 Buy Video Course · $150 USD</button>
 </div>
@@ -1919,7 +1919,7 @@ document.addEventListener('DOMContentLoaded',function(){
    if(!accessResponse.ok||!accessData.token)throw new Error(accessData.error||"Video access नहीं मिल पाया।");
    showVideos(accessData.token);
   }else if(d.detected){
-   if(msg)msg.textContent="🌎 International access: Video Course $150 USD · भुगतान के बाद सभी 10 पाठ खुलेंगे।";
+   if(msg)msg.textContent="🌎 International access: Video Course $150 USD · भुगतान के बाद सभी प्लेलिस्ट और पाठ खुलेंगे।";
    if(pay){pay.hidden=false;pay.style.display="flex";}
    const saved=localStorage.getItem("a225_iha_video_token");
    if(saved)showVideos(saved);else lockVideos();
