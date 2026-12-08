@@ -3,14 +3,16 @@
 The GitHub Pages frontend and Vercel API are separate deployments.
 
 ## 1. Vercel project
-
 Project expected by the frontend: `interviewsaathi-web`
 API base URL: `https://interviewsaathi-web.vercel.app`
 
 In Vercel → Project → Settings → Environment Variables, add the following values for Production (and Preview if you test Preview deployments). Never commit secret values to GitHub or paste them into public files.
 
-### AI Interview Coach
-- `OPENAI_API_KEY` — an active OpenAI API key with API billing/credits enabled.
+### AI Interview Coach (low-cost Gemini option)
+- `GEMINI_API_KEY` — create a free API key in [Google AI Studio](https://aistudio.google.com/app/apikey).
+- Optional: `GEMINI_MODEL` — defaults to `gemini-3.8-flash`; change only if the model is available to your API key.
+- The backend uses Gemini when `GEMINI_API_KEY` is set. If it is absent, it can continue using `OPENAI_API_KEY` as a fallback.
+- Free-tier availability and request limits apply. Google states that free-tier content may be used to improve its products; do not send sensitive personal information on the free tier. For production candidate data, review Google's paid-tier privacy terms before enabling billing.
 
 ### Sign-in and study account
 - `SUPABASE_URL`
