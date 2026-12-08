@@ -1,4 +1,4 @@
-const CACHE_NAME = "gonexa-shell-v21";
+const CACHE_NAME = "adda225-shell-v22";
 
 const APP_SHELL = [
   "./", "./index.html", "./about.html", "./author.html", "./contact.html",
@@ -17,7 +17,7 @@ self.addEventListener("install", event => {
 
 self.addEventListener("activate", event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(
-    keys.filter(key => key.startsWith("gonexa-shell-") && key !== CACHE_NAME).map(key => caches.delete(key))
+    keys.filter(key => key.startsWith("adda225-shell-") && key !== CACHE_NAME).map(key => caches.delete(key))
   )));
   self.clients.claim();
 });
