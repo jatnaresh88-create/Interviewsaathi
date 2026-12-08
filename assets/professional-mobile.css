@@ -151,16 +151,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
 
-/* Temporary launch mode: hide all paid/premium promotions until monetization is ready */
-.ref-premium,
-.ref-premium-card,
-.pd-premium,
-.premium-reference-bar,
-#earn-with-us,
-.revenue-section,
-#premiumPayBtn,
-#trialPayBtn,
-#paymentStatus{display:none!important}
+/* Premium section is visible; mobile layout is controlled by final responsive rules. */
 .ref-hero-row{grid-template-columns:minmax(0,1fr)!important}
 .ref-hero{width:100%}
 .pd-quickbar{display:block}
