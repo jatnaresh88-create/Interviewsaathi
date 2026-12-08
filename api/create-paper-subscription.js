@@ -36,7 +36,7 @@ module.exports = async function handler(req, res) {
       total_count: 120,
       quantity: 1,
       customer_notify: 1,
-      notes: { product: "GoNexa Previous Papers", supabase_user_id: user.id, billing_cycle: "15_days" }
+      notes: { product: "ADDA225 Previous Papers", supabase_user_id: user.id, billing_cycle: "15_days" }
     });
     return res.status(200).json({
       subscriptionId: subscription.id,
