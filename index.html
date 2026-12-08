@@ -1609,6 +1609,15 @@ document.addEventListener('DOMContentLoaded',function(){
 .iha-video-card video{min-height:210px;object-fit:contain}
 .iha-video-card .iha-video-credit{font-size:12px;color:#64748b;margin:8px 0 0}
 </style>
+
+<style id="iha-video-paywall-style">
+#iha-video-locked{display:none;margin:14px 0;padding:20px;border:2px dashed #d69b35;border-radius:16px;background:linear-gradient(135deg,#fff8e8,#fff);text-align:center;color:#563b12}
+#iha-video-locked .lock-icon{font-size:34px;display:block;margin-bottom:8px}
+#iha-video-locked h3{margin:5px 0 8px;font-size:20px}
+#iha-video-locked p{margin:6px 0 12px;font-size:14px}
+#iha-video-locked button{border:0;border-radius:10px;padding:12px 20px;background:#174ea6;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+#iha-video-locked button:disabled{opacity:.6}
+</style>
 </head>
 <body>
 <section id="adda225-full-screenshot-preview" style="width:100%;margin:0 auto 18px;padding:8px;background:#f4f2fb;text-align:center;box-sizing:border-box"><img src="/assets/adda225-full-reference.jpg" alt="ADDA225 full homepage reference screenshot" style="display:block;width:100%;height:auto;max-width:1600px;margin:0 auto;border-radius:10px;box-shadow:0 4px 18px #17255422"></section>
@@ -1770,7 +1779,13 @@ document.addEventListener('DOMContentLoaded',function(){
  </div>
  <div id="iha-india-free-note" hidden><b>🇮🇳 India Free Access:</b> टेक्स्ट और वीडियो कोर्स बिना भुगतान उपलब्ध हैं।</div>
 </div>
-<section class="iha-video-learning" id="iha-video-gate" aria-label="Hindi video lessons">
+<div id="iha-video-locked" role="region" aria-label="Video course locked">
+ <span class="lock-icon">🔒</span><h3>हिंदी वीडियो कोर्स लॉक है</h3>
+ <p>सभी हिंदी वीडियो पाठ देखने के लिए Video Course खरीदें। भारत में यह कोर्स मुफ़्त है।</p>
+ <p><b>International price: $150 USD · One-time payment</b></p>
+ <button type="button" id="iha-unlock-video">🔓 Buy Video Course · $150 USD</button>
+</div>
+<section class="iha-video-learning" id="iha-video-gate" aria-label="Hindi video lessons" hidden>
  <div class="iha-video-heading"><span>▶️</span><div><h3>हिंदी वीडियो पाठशाला</h3><p>बच्चों और शुरुआती विद्यार्थियों के लिए हिंदी परिचय एवं लेखन पाठ</p></div></div>
  <div class="iha-video-card">
   <h4>पाठ 1: हिन्दी विकिपीडिया का परिचय</h4>
@@ -1798,7 +1813,10 @@ document.addEventListener('DOMContentLoaded',function(){
  const msg=document.getElementById("iha-country-message"), pay=document.getElementById("iha-international-payments"), free=document.getElementById("iha-india-free-note"), videos=document.getElementById("iha-video-gate");
  const textBtn=document.getElementById("iha-buy-text"), videoBtn=document.getElementById("iha-buy-video");
  let country="";
- function showVideos(){if(videos){videos.hidden=false;videos.querySelectorAll("iframe,video").forEach(v=>{if(v.tagName==="IFRAME"&&v.dataset.src){v.src=v.dataset.src;}});}}
+ const locked=document.getElementById("iha-video-locked"), unlockBtn=document.getElementById("iha-unlock-video");
+ function showVideos(){if(videos)videos.hidden=false;if(locked)locked.style.display="none";}
+ function lockVideos(){if(videos)videos.hidden=true;if(locked)locked.style.display="block";}
+ if(unlockBtn&&videoBtn)unlockBtn.addEventListener("click",()=>videoBtn.click());
  async function payCourse(plan,btn){
   if(!country || country==="IN") return;
   const old=btn.textContent;btn.disabled=true;btn.textContent="Please wait…";
@@ -1822,10 +1840,10 @@ document.addEventListener('DOMContentLoaded',function(){
  fetch(base+"/api/create-order").then(r=>r.json()).then(d=>{
   country=d.country||"";
   if(d.isIndia){if(msg)msg.textContent="🇮🇳 भारत में हैं: Text और Video Course दोनों मुफ़्त हैं।";if(free)free.hidden=false;showVideos();}
-  else if(d.detected){if(msg)msg.textContent="🌎 International access: Text Course $99 USD और Video Course $150 USD। भुगतान के बाद संबंधित कोर्स खुलेगा।";if(pay){pay.hidden=false;pay.style.display="flex";} }
+  else if(d.detected){if(msg)msg.textContent="🌎 International access: Text Course $99 USD और Video Course $150 USD। Video lessons भुगतान के बाद खुलेंगे।";if(pay){pay.hidden=false;pay.style.display="flex";}if(sessionStorage.getItem("a225_iha_video_paid")==="yes")showVideos();else lockVideos();}
   else if(msg)msg.textContent="आपका देश सत्यापित नहीं हो पाया। कोर्स एक्सेस के लिए सामान्य इंटरनेट कनेक्शन से दोबारा खोलें।";
  }).catch(()=>{if(msg)msg.textContent="देश की जाँच अभी उपलब्ध नहीं है। सुरक्षित कोर्स एक्सेस के लिए बाद में पुनः प्रयास करें।";});
- if(sessionStorage.getItem("a225_iha_video_paid")==="yes"&&country!=="IN")showVideos();
+ // Access is granted after India-free detection or verified international video payment.
 })();
 </script>
 
