@@ -47,6 +47,7 @@ module.exports = async function handler(req, res) {
     if (plan.access === "video") {
       const payload = Buffer.from(JSON.stringify({
         access: "iha-video",
+        paid: true,
         country,
         exp: Math.floor(Date.now() / 1000) + 315360000
       })).toString("base64url");
