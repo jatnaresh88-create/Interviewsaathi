@@ -2570,7 +2570,7 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
  const status=document.getElementById("paymentStatus");
  const premiumBtn=document.getElementById("premiumPayBtn");
  const trialBtn=document.getElementById("trialPayBtn");
- const apiBase="https://interviewsaathi.jatnaresh88.workers.dev";
+ const apiBase="https://interviewsaathi-lq17w8zsb-interviewsaathi.vercel.app/api";
  const savedAccess=localStorage.getItem("a225_access_token");
  if(!savedAccess && status) status.textContent="₹5 Trial या ₹149 Premium चुनें। सुरक्षित भुगतान ऑर्डर तैयार होगा।";
  if(savedAccess){
@@ -2617,7 +2617,7 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
    });
    checkout.on("payment.failed",function(response){if(status)status.textContent="Payment failed: "+((response.error&&response.error.description)||"Please try again.");});
    checkout.open();
-  }catch(error){if(status)status.textContent="Payment setup issue: "+error.message+". Check Cloudflare Worker deployment and Razorpay environment variables.";}
+  }catch(error){if(status)status.textContent="Payment setup issue: "+error.message+". Check the payment API deployment and Razorpay server environment variables.";}
   finally{btn.disabled=false;btn.textContent=original;}
  }
  premiumBtn&&premiumBtn.addEventListener("click",()=>startPayment("premium_monthly"));
@@ -2631,7 +2631,7 @@ document.addEventListener('DOMContentLoaded',function(){
  const state=document.getElementById('premiumAccessState');
  const check=document.getElementById('checkPremiumAccessBtn');
  const message=document.getElementById('paymentStatus');
- const apiBase="https://interviewsaathi.jatnaresh88.workers.dev";
+ const apiBase="https://interviewsaathi-lq17w8zsb-interviewsaathi.vercel.app/api";
  async function refresh(){
   const token=localStorage.getItem(tokenKey);
   if(!token){if(state)state.textContent='कोई सक्रिय सदस्यता नहीं है। ₹5 Trial या ₹149 Premium चुनें।';return;}
