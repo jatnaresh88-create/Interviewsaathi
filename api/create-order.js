@@ -21,7 +21,7 @@ module.exports = async function handler(req, res) {
   if (req.method === "OPTIONS") return res.status(204).end();
   const country = String(req.headers["x-vercel-ip-country"] || "").toUpperCase();
   if (req.method === "GET") {
-    return res.status(200).json({ country, isIndia: country === "IN", detected: /^[A-Z]{2}$/.test(country) });
+    return res.status(200).json({ country, isIndia: country === "IN", detected: /^[A-Z]{2}$/.test(country), paymentConfigured: Boolean(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET) });
   }
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
