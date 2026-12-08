@@ -29,16 +29,16 @@ jobs:
           node -e "for (const f of ['jobs.json','news.json','manifest.webmanifest']) { JSON.parse(require('fs').readFileSync(f,'utf8')); console.log('Valid JSON:', f); }"
       - name: Verify essential API routes
         run: |
-          node -e "const fs=require('fs'); for (const f of ['api/create-order.js','api/verify-payment.js','api/check-access.js','api/ai-chat.js','api/health.js','api/subscribe-job-alerts.js']) { if (!fs.existsSync(f)) throw new Error('Missing required route: '+f); console.log('Found:',f); }"
+          node -e "const fs=require('fs'); const entry='api/[...path].js'; if(!fs.existsSync(entry)) throw new Error('Missing consolidated API entry: '+entry); const s=fs.readFileSync(entry,'utf8'); for(const route of ['create-order','verify-payment','check-access','ai-chat','health','subscribe-job-alerts']) { if(!s.includes('"'+route+'"')) throw new Error('Missing API route mapping: '+route); console.log('Found API route:',route); } for(const f of ['serverless/create-order.js','serverless/verify-payment.js','serverless/check-access.js','serverless/ai-chat.js','serverless/health.js','serverless/subscribe-job-alerts.js']) { if(!fs.existsSync(f)) throw new Error('Missing handler: '+f); }"
       - name: Verify ADDA225 branding and cache refresh
         shell: bash
         run: |
           grep -q 'ADDA225' contact.html
           grep -Eq 'adda225-shell-v[0-9]+' sw.js
           grep -q 'jobAlertSubscribeForm' index.html
-          grep -q 'interviewsaathi:job-alert-subscribers' api/subscribe-job-alerts.js
-          grep -q 'interviewsaathi:job-alert-subscribers' api/send-job-alerts.js
-          test -f api/send-job-alerts.js
+          grep -q 'interviewsaathi:job-alert-subscribers' serverless/subscribe-job-alerts.js
+          grep -q 'interviewsaathi:job-alert-subscribers' serverless/send-job-alerts.js
+          test -f serverless/send-job-alerts.js
           if grep -RIn 'GoNexa' --include='*.html' --include='*.svg' --include='*.css' .; then
             echo 'Legacy GoNexa branding remains in public site files.'
             exit 1
