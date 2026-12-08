@@ -30,7 +30,7 @@ module.exports = async function handler(req, res) {
     const [order, payment] = await Promise.all([razorpay.orders.fetch(razorpay_order_id), razorpay.payments.fetch(razorpay_payment_id)]);
     const plans = {
       "india-trial": { amount: 500, currency: "INR", country: "IN", access: "trial" },
-      "india-premium-30-days": { amount: 16500, currency: "INR", country: "IN", access: "premium" },
+      "india-premium-30-days": { amount: 14900, currency: "INR", country: "IN", access: "premium" },
       "international-text-course": { amount: 9900, currency: "USD", access: "text" },
       "international-video-course": { amount: 15000, currency: "USD", access: "video" }
     };
