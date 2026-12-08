@@ -1620,8 +1620,17 @@ document.addEventListener('DOMContentLoaded',function(){
 </style>
 
 <!-- Vercel redeploy trigger: ensure latest trial and payment UI is included. -->
+
+<style id="payment-quick-access-style">
+.payment-quick-access{position:fixed;z-index:99999;left:12px;right:12px;bottom:12px;display:flex;justify-content:center;pointer-events:none}
+.payment-quick-access a{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:8px;width:min(100%,520px);padding:14px 18px;border-radius:999px;background:linear-gradient(100deg,#e85d22,#f39a25);color:#fff;text-decoration:none;font-size:16px;font-weight:900;box-shadow:0 8px 28px #17255455;border:2px solid #fff}
+.payment-quick-access a:focus{outline:3px solid #26346f;outline-offset:3px}
+#earn-with-us{scroll-margin-top:18px}
+@media(min-width:900px){.payment-quick-access{left:auto;right:22px;bottom:22px}.payment-quick-access a{width:auto}}
+</style>
 </head>
 <body>
+<div class="payment-quick-access"><a href="#earn-with-us" aria-label="Open ₹5 one day trial and ₹149 premium payment options">💳 ₹5 Trial शुरू करें · ₹149 Premium</a></div>
 <section id="adda225-full-screenshot-preview" style="width:100%;margin:0 auto 18px;padding:8px;background:#f4f2fb;text-align:center;box-sizing:border-box"><img src="/assets/adda225-full-reference.jpg" alt="ADDA225 full homepage reference screenshot" style="display:block;width:100%;height:auto;max-width:1600px;margin:0 auto;border-radius:10px;box-shadow:0 4px 18px #17255422"></section>
 
 
