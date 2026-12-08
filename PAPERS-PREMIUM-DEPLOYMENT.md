@@ -1,7 +1,7 @@
-# GoNexa Previous Papers Premium — ₹49 / 15 days
+# ADDA225 Previous Papers Premium — ₹49 / 15 days
 
 ## Important deployment status
-These files provide the recurring-subscription backend foundation. Do not enable live billing until Supabase and Razorpay are configured and the full test checklist passes. The current previous-papers page is an official-source directory; external government PDFs are hosted by those authorities and cannot be access-controlled by GoNexa. Only PDFs hosted and served by GoNexa through a server-side entitlement check can be paywalled.
+These files provide the recurring-subscription backend foundation. Do not enable live billing until Supabase and Razorpay are configured and the full test checklist passes. The current previous-papers page is an official-source directory; external government PDFs are hosted by those authorities and cannot be access-controlled by ADDA225. Only PDFs hosted and served by ADDA225 through a server-side entitlement check can be paywalled.
 
 ## Supabase setup
 1. Create/choose the Supabase project and enable Email OTP sign-in. Add `https://jatnaresh88-create.github.io/Interviewsaathi/previous-papers.html` to Supabase Auth's allowed redirect URLs.
