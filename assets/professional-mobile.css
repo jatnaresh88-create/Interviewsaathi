@@ -91,7 +91,7 @@ footer{padding:18px 12px!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 
-/* GoNexa Premium Experience — unified professional visual system */
+/* ADDA225 Premium Experience — unified professional visual system */
 :root{--gx-ink:#102544;--gx-navy:#09264b;--gx-blue:#1764c0;--gx-orange:#ff650d;--gx-muted:#68788f;--gx-line:#e5ebf3;--gx-bg:#f4f7fb;--gx-shadow:0 10px 30px rgba(9,38,75,.07);--gx-radius:18px}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{background:var(--gx-bg)!important;color:var(--gx-ink)!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;line-height:1.6}
@@ -186,9 +186,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   font-weight:900;
   letter-spacing:.4px;
   box-shadow:0 2px 9px #ff650d26;
-  animation:gonexaNewSpin 4s linear infinite;
+  animation:adda225NewSpin 4s linear infinite;
 }
-@keyframes gonexaNewSpin{to{transform:rotate(360deg)}}
+@keyframes adda225NewSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){
   #daily-news.section-title::after,
   #government-jobs.section-title::after{animation:none}
