@@ -4731,18 +4731,37 @@ document.addEventListener('DOMContentLoaded',function(){
     entry.id='adda225-premium-entry';
     entry.href='#earn-with-us';
     entry.textContent='👑 Premium Access · ₹5 Trial';
-    var host=document.querySelector('.ref-head .header-actions')||document.querySelector('.ref-head')||document.querySelector('.site-header')||document.querySelector('header');
-    if(host)host.appendChild(entry);
   }
+  /* Put the link in the visible header. The old .site-header is hidden by the
+     current homepage stylesheet, so appending there made the Premium link invisible. */
+  var host=document.querySelector('#adda225-top-header .ref-top-actions')||
+           document.querySelector('#adda225-top-header')||
+           document.querySelector('.ref-top-actions')||
+           document.querySelector('.ref-head')||
+           document.querySelector('header:not(.site-header)');
+  if(host && entry.parentElement!==host)host.appendChild(entry);
+  entry.setAttribute('href','#earn-with-us');
   entry.addEventListener('click',function(event){
     var section=document.getElementById('earn-with-us');
-    if(section){event.preventDefault();section.style.setProperty('display','block','important');section.scrollIntoView({behavior:'smooth',block:'start'});}
+    if(section){
+      event.preventDefault();
+      section.style.setProperty('display','block','important');
+      section.style.setProperty('visibility','visible','important');
+      section.scrollIntoView({behavior:'smooth',block:'start'});
+    }
   });
   var section=document.getElementById('earn-with-us');
-  if(section)section.style.setProperty('display','block','important');
+  if(section){
+    section.style.setProperty('display','block','important');
+    section.style.setProperty('visibility','visible','important');
+  }
   ['premiumPayBtn','trialPayBtn'].forEach(function(id){
     var button=document.getElementById(id);
-    if(button){button.style.setProperty('display','inline-block','important');button.style.setProperty('visibility','visible','important');}
+    if(button){
+      button.style.setProperty('display','inline-flex','important');
+      button.style.setProperty('visibility','visible','important');
+      button.style.setProperty('pointer-events','auto','important');
+    }
   });
 });
 </script>
