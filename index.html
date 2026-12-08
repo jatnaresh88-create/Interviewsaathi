@@ -1717,8 +1717,22 @@ img,video,iframe,canvas,svg{max-width:100%}
  #adda225-premium-entry{width:auto!important;margin:0!important;padding:6px 8px!important;font-size:10px!important}
 }
 </style>
+
+<style id="adda225-brand-splash-style">
+#adda225-brand-splash{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 38%,#102f60 0,#071a38 48%,#030b1c 100%);opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+#adda225-brand-splash.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+#adda225-brand-splash .splash-inner{width:min(92vw,620px);text-align:center;animation:adda225SplashIn .8s cubic-bezier(.2,.8,.2,1) both}
+#adda225-brand-splash img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;filter:drop-shadow(0 12px 38px #008cff45)}
+#adda225-brand-splash .splash-line{width:120px;height:3px;margin:20px auto 0;border-radius:9px;background:linear-gradient(90deg,#05bfff,#ff9a00);animation:adda225Pulse 1.4s ease-in-out infinite}
+@keyframes adda225SplashIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes adda225Pulse{0%,100%{opacity:.45;transform:scaleX(.72)}50%{opacity:1;transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){#adda225-brand-splash,.splash-inner,.splash-line{animation:none!important;transition:none!important}}
+</style>
+
 </head>
 <body>
+<div id="adda225-brand-splash" role="status" aria-label="Loading Adda225"><div class="splash-inner"><img src="assets/adda225-logo.svg?v=international-1" alt="Adda225 - Jobs, Interview, Exams, Skills and Career"><div class="splash-line"></div></div></div>
+
 <div class="payment-quick-access"><a href="#earn-with-us" aria-label="Open ₹5 one day trial and ₹149 premium payment options">💳 ₹5 Trial शुरू करें · ₹149 Premium</a></div>
 <header class="site-header">
  <div class="brand-lockup">
@@ -4940,6 +4954,17 @@ body button,body a.revenue-cta,body .jobs-btn{font-size:16px!important;min-heigh
  document.addEventListener('click',function(event){const button=event.target.closest('.iha-buy-course');if(button)buyCourse(button);});
 })();
 </script>
+<script id="adda225-brand-splash-script">
+(function(){
+ var splash=document.getElementById('adda225-brand-splash');
+ if(!splash)return;
+ var done=false;
+ function closeSplash(){if(done)return;done=true;splash.classList.add('is-leaving');window.setTimeout(function(){if(splash&&splash.parentNode)splash.parentNode.removeChild(splash)},650);}
+ window.addEventListener('load',function(){window.setTimeout(closeSplash,1900)},{once:true});
+ window.setTimeout(closeSplash,4500);
+})();
+</script>
+
 </body>
 
 </html>
