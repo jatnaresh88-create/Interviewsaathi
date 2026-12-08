@@ -21,7 +21,7 @@ module.exports = function handler(req, res) {
   const configured = name => Boolean(process.env[name]);
   const services = {
     payments: configured("RAZORPAY_KEY_ID") && configured("RAZORPAY_KEY_SECRET"),
-    aiCoach: configured("OPENAI_API_KEY"),
+    aiCoach: configured("GEMINI_API_KEY") || configured("OPENAI_API_KEY"),
     signIn: configured("SUPABASE_URL") && configured("SUPABASE_ANON_KEY"),
     jobAlertStorage: configured("UPSTASH_REDIS_REST_URL") && configured("UPSTASH_REDIS_REST_TOKEN"),
     jobAlertEmail: configured("RESEND_API_KEY") && configured("INTERVIEWSAATHI_FROM_EMAIL"),
@@ -31,6 +31,7 @@ module.exports = function handler(req, res) {
     ok: true,
     status: services.payments ? "payments_configured" : "payments_not_configured",
     services,
+    aiProvider: configured("GEMINI_API_KEY") ? "gemini" : configured("OPENAI_API_KEY") ? "openai" : "not_configured",
     checkedAt: new Date().toISOString()
   });
 };
