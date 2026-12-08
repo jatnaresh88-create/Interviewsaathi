@@ -151,20 +151,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
 
-/* Temporary launch mode: hide all paid/premium promotions until monetization is ready */
-.ref-premium,
-.ref-premium-card,
-.pd-premium,
-.premium-reference-bar,
-#earn-with-us,
-.revenue-section,
-#premiumPayBtn,
-#trialPayBtn,
-#paymentStatus{display:none!important}
+/* Paid access controls must remain visible; mobile layout stays compact. */
+.ref-premium,.ref-premium-card,.pd-premium,.premium-reference-bar{display:flex!important;visibility:visible!important;opacity:1!important}
+#earn-with-us,.revenue-section{display:block!important;visibility:visible!important;opacity:1!important}
+#earn-with-us #premiumPayBtn,#earn-with-us #trialPayBtn{display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+#earn-with-us #paymentStatus{display:block!important;visibility:visible!important}
 .ref-hero-row{grid-template-columns:minmax(0,1fr)!important}
 .ref-hero{width:100%}
 .pd-quickbar{display:block}
 .pd-google{width:100%;max-width:none}
+@media(max-width:600px){
+ #earn-with-us .revenue-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ #earn-with-us .revenue-card{min-width:0!important;width:100%!important}
+ #earn-with-us #premiumPayBtn,#earn-with-us #trialPayBtn{display:flex!important;width:100%!important;min-height:46px!important;justify-content:center!important}
+}
 
 
 /* Rotating NEW badges beside the Daily News and Daily Job folder headings */
