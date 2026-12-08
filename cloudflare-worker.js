@@ -22,9 +22,8 @@ function json(data, status = 200, origin = "") {
 function base64url(bytes) {
   let binary = "";
   for (const byte of bytes) binary += String.fromCharCode(byte);
-  return btoa(binary).replace(/=/g, "").replace(/\\+/g, "-").replace(/\\//g, "_");
+  return btoa(binary).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
 }
-
 function fromBase64url(value) {
   const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
   const binary = atob(normalized + "=".repeat((4 - normalized.length % 4) % 4));
@@ -179,7 +178,17 @@ export default {
     const origin = request.headers.get("Origin") || "";
     const country = (request.cf?.country || request.headers.get("CF-IPCountry") || "").toUpperCase();
 
-    if (request.method === "OPTIONS") return json({}, 204, origin);
+    if (request.method === "OPTIONS") {
+      const headers = new Headers({
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type"
+      });
+      if (ALLOWED_ORIGINS.has(origin)) {
+        headers.set("Access-Control-Allow-Origin", origin);
+        headers.set("Vary", "Origin");
+      }
+      return new Response(null, { status: 204, headers });
+    }
     if (request.method === "GET" && url.pathname === "/") {
       const configured = Boolean(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET);
       return json({ status: "online", service: "InterviewSaathi Razorpay", paymentConfigured: configured, country }, 200, origin);
