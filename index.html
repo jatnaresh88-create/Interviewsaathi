@@ -1687,6 +1687,12 @@ img,video,iframe,canvas,svg{max-width:100%}
 }
 </style>
 
+<style id="iha-international-course-cards">
+.iha-international-courses{margin:16px 0 20px;padding:17px;border:1px solid #d8e4f6;border-radius:18px;background:linear-gradient(145deg,#f4f8ff,#fff 62%,#fff8ec);box-shadow:0 7px 20px #17345d12}
+.iha-international-heading{display:flex;align-items:center;gap:11px;margin-bottom:14px}.iha-international-heading>span{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#e6efff;font-size:25px}.iha-international-heading h3{margin:0;color:#173b78;font-size:20px}.iha-international-heading p{margin:2px 0 0;color:#5d6d86;font-size:13px}
+.iha-international-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.iha-course-card{min-width:0;padding:16px;border:1px solid #dce5f2;border-radius:14px;background:#fff;box-shadow:0 4px 12px #17345c0b}.iha-course-icon{font-size:26px}.iha-course-card h4{margin:5px 0;color:#203f78;font-size:18px}.iha-course-card p{margin:0 0 10px;color:#58677e;font-size:13px;line-height:1.5}.iha-course-price{display:block;margin:8px 0 12px;color:#173b78;font-size:26px}.iha-course-price small{font-size:11px;color:#64748b;font-weight:600}.iha-buy-course{width:100%;min-height:46px;border:0;border-radius:10px;background:linear-gradient(100deg,#174b9a,#6b3bd2);color:#fff;font-size:14px;font-weight:850;cursor:pointer;padding:10px}.iha-buy-course:disabled{opacity:.6;cursor:wait}.iha-course-note{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#eef5ff;color:#385477;font-size:13px;line-height:1.5}#iha-course-status{margin:8px 0 0;font-size:13px;font-weight:700;color:#174b9a}#iha-course-access{padding:12px;margin-top:10px;border-radius:10px;background:#eaf8ef;color:#176b3a;font-weight:700}
+@media(max-width:600px){.iha-international-courses{padding:13px}.iha-international-grid{grid-template-columns:1fr}.iha-course-card{padding:14px}.iha-international-heading h3{font-size:18px}}
+</style>
 </head>
 <body>
 <div class="payment-quick-access"><a href="#earn-with-us" aria-label="Open ₹5 one day trial and ₹149 premium payment options">💳 ₹5 Trial शुरू करें · ₹149 Premium</a></div>
@@ -1771,17 +1777,17 @@ img,video,iframe,canvas,svg{max-width:100%}
 <summary><span>🌐</span><strong>Hindi Open Content | International Hindi Academy</strong><small>6 देशों की हिंदी सामग्री · खोलें</small><b>＋</b></summary>
 <div class="homepage-folder-content">
 <p class="iha-folder-intro">देश चुनें और उसी देश के अनुसार हिंदी पाठ, शब्दावली, वर्कशीट और टेस्ट खोलें।</p>
-<div class="iha-premium-lock" id="iha-premium-lock" role="region" aria-label="Premium Hindi courses">
- <div class="iha-premium-lock-icon">🔒</div>
- <div class="iha-premium-lock-copy">
-  <strong>Hindi Text Course + Video Course</strong>
-  <span>123+ वीडियो पाठ, हिंदी पाठ्य सामग्री, वर्कशीट और अभ्यास — ADDA225 Premium में उपलब्ध</span>
+<section class="iha-international-courses" id="iha-international-courses" aria-label="International Hindi Academy courses">
+ <div class="iha-international-heading"><span>🌍</span><div><h3>International Hindi Academy</h3><p>भारत के बाहर के learners के लिए अलग-अलग कोर्स</p></div></div>
+ <div class="iha-international-grid">
+  <article class="iha-course-card"><div class="iha-course-icon">📘</div><h4>Hindi Text Course</h4><p>पाठ्य सामग्री, पढ़ने-लिखने के अभ्यास और worksheets</p><strong class="iha-course-price">$99 <small>USD · one-time</small></strong><button type="button" class="iha-buy-course" data-iha-plan="international_text">Buy Text Course · $99</button></article>
+  <article class="iha-course-card"><div class="iha-course-icon">🎬</div><h4>Hindi Video Course</h4><p>वीडियो आधारित हिंदी सीखने का कोर्स</p><strong class="iha-course-price">$150 <small>USD · one-time</small></strong><button type="button" class="iha-buy-course" data-iha-plan="international_video">Buy Video Course · $150</button></article>
  </div>
- <span class="iha-premium-lock-tag">PREMIUM</span>
- <p>यह सामग्री Premium सदस्यता लेने के बाद खुलेगी। अभी कोर्स लॉक है।</p>
-</div>
-<section class="iha-video-learning" id="iha-video-gate" aria-label="Hindi video course" hidden>
+ <p class="iha-course-note">🇮🇳 भारत में हिंदी अकादमी की सामग्री मुफ़्त है। ये USD कोर्स केवल भारत के बाहर उपलब्ध हैं। Razorpay पर international payments सक्रिय होना आवश्यक है।</p>
+ <p id="iha-course-status" role="status" aria-live="polite"></p>
+ <div id="iha-course-access" hidden></div>
 </section>
+<section class="iha-video-learning" id="iha-video-gate" aria-label="Hindi video course" hidden></section>
 <div class="iha-country-grid">
 <a href="hindi-academy/india/"><span>🇮🇳</span><b>India · भारत</b><small>सभी पाठ मुफ़्त</small></a>
 <a href="hindi-academy/mauritius/"><span>🇲🇺</span><b>Mauritius · मॉरीशस</b><small>School & Heritage Hindi</small></a>
@@ -4850,6 +4856,42 @@ body button,body a.revenue-cta,body .jobs-btn{font-size:16px!important;min-heigh
  #earn-with-us #premiumPayBtn,#earn-with-us #trialPayBtn{display:flex!important;width:100%!important;margin:10px 0 0!important}
 }
 </style>
+<script id="iha-international-course-checkout">
+(function(){
+ const statusEl=()=>document.getElementById('iha-course-status');
+ const say=(message)=>{const el=statusEl();if(el)el.textContent=message;};
+ async function loadRazorpay(){
+  if(window.Razorpay)return;
+  await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=resolve;s.onerror=()=>reject(new Error('Razorpay checkout could not load'));document.head.appendChild(s);});
+ }
+ async function buyCourse(button){
+  const plan=button.dataset.ihaPlan;
+  button.disabled=true;say('देश और भुगतान जानकारी जाँची जा रही है…');
+  try{
+   const countryRes=await fetch('https://interviewsaathi-lq17w8zsb-interviewsaathi.vercel.app/api/create-order',{method:'GET'});
+   const countryInfo=await countryRes.json();
+   if(countryInfo.country==='IN')throw new Error('भारत में Hindi Academy की सामग्री मुफ़्त है। ये USD कोर्स भारत के बाहर उपलब्ध हैं।');
+   if(!countryInfo.detected)throw new Error('आपका देश सत्यापित नहीं हो पाया। VPN बंद करके दोबारा प्रयास करें।');
+   if(!countryInfo.paymentConfigured)throw new Error('Payment gateway अभी server पर configure नहीं है।');
+   const response=await fetch('https://interviewsaathi-lq17w8zsb-interviewsaathi.vercel.app/api/create-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan})});
+   const order=await response.json();if(!response.ok)throw new Error(order.error||'Order नहीं बन पाया।');
+   await loadRazorpay();
+   const checkout=new Razorpay({key:order.keyId,amount:order.amount,currency:order.currency,name:'ADDA225 · International Hindi Academy',description:plan==='international_text'?'Hindi Text Course':'Hindi Video Course',order_id:order.orderId,handler:async function(payment){
+    say('Payment verify हो रहा है…');
+    const verify=await fetch('https://interviewsaathi-lq17w8zsb-interviewsaathi.vercel.app/api/verify-payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payment)});
+    const result=await verify.json();if(!verify.ok||!result.verified)throw new Error(result.error||'Payment verification failed');
+    const token=result.courseToken;if(!token)throw new Error('Payment verified, लेकिन course access token नहीं मिला। Support से संपर्क करें।');
+    const key=plan==='international_text'?'adda225_iha_text_token':'adda225_iha_video_token';localStorage.setItem(key,token);
+    const access=document.getElementById('iha-course-access');if(access){access.hidden=false;access.textContent=(plan==='international_text'?'Hindi Text Course':'Hindi Video Course')+' का भुगतान सफलतापूर्वक verify हो गया है। आपका course access token इस browser में सुरक्षित रखा गया है।';}
+    say('Payment successful और verified. धन्यवाद!');
+   },modal:{ondismiss:function(){say('Checkout बंद किया गया। Payment पूरा नहीं हुआ तो दोबारा प्रयास करें।');}}});
+   checkout.on('payment.failed',function(){say('Payment पूरा नहीं हो पाया। कृपया दोबारा प्रयास करें।');});checkout.open();
+  }catch(error){say(error.message||'कुछ गलत हुआ। कृपया बाद में प्रयास करें.');}
+  finally{button.disabled=false;}
+ }
+ document.addEventListener('click',function(event){const button=event.target.closest('.iha-buy-course');if(button)buyCourse(button);});
+})();
+</script>
 </body>
 
 </html>
