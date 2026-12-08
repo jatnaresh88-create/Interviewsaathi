@@ -1,4 +1,4 @@
-# InterviewSaathi / GoNexa — launch configuration checklist
+# InterviewSaathi / ADDA225 — launch configuration checklist
 
 The GitHub Pages frontend and Vercel API are separate deployments.
 
