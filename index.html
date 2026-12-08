@@ -2556,7 +2556,7 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
  const status=document.getElementById("paymentStatus");
  const premiumBtn=document.getElementById("premiumPayBtn");
  const trialBtn=document.getElementById("trialPayBtn");
- const apiBase=location.hostname.endsWith("vercel.app")?"":"https://interviewsaathi-lq17w8zsb-interviewsaathi.vercel.app";
+ const apiBase=location.hostname.endsWith("vercel.app")?"":"https://interviewsaathi-web.vercel.app";
  const savedAccess=localStorage.getItem("a225_access_token");
  if(!savedAccess){
   fetch(apiBase+"/api/create-order")
@@ -2629,7 +2629,7 @@ document.addEventListener('DOMContentLoaded',function(){
  const state=document.getElementById('premiumAccessState');
  const check=document.getElementById('checkPremiumAccessBtn');
  const message=document.getElementById('paymentStatus');
- const apiBase=location.hostname.endsWith('vercel.app')?'':'https://interviewsaathi-lq17w8zsb-interviewsaathi.vercel.app';
+ const apiBase=location.hostname.endsWith('vercel.app')?'':'https://interviewsaathi-web.vercel.app';
  async function refresh(){
   const token=localStorage.getItem(tokenKey);
   if(!token){if(state)state.textContent='कोई सक्रिय सदस्यता नहीं है। ₹5 Trial या ₹149 Premium चुनें।';return;}
@@ -2749,7 +2749,7 @@ result.style.display="block";
 result.style.whiteSpace="pre-wrap";
 result.textContent="आपके जवाब का विश्लेषण किया जा रहा है…";
 try{
- const response=await fetch("https://interviewsaathi-lq17w8zsb-interviewsaathi.vercel.app/api/ai-chat",{
+ const response=await fetch("https://interviewsaathi-web.vercel.app/api/ai-chat",{
   method:"POST",headers:{"Content-Type":"application/json"},
   body:JSON.stringify({role:position,question,answer,language})
  });
@@ -4928,17 +4928,17 @@ body button,body a.revenue-cta,body .jobs-btn{font-size:16px!important;min-heigh
   const plan=button.dataset.ihaPlan;
   button.disabled=true;say('देश और भुगतान जानकारी जाँची जा रही है…');
   try{
-   const countryRes=await fetch('https://interviewsaathi-lq17w8zsb-interviewsaathi.vercel.app/api/create-order',{method:'GET'});
+   const countryRes=await fetch('https://interviewsaathi-web.vercel.app/api/create-order',{method:'GET'});
    const countryInfo=await countryRes.json();
    if(countryInfo.country==='IN')throw new Error('भारत में Hindi Academy की सामग्री मुफ़्त है। ये USD कोर्स भारत के बाहर उपलब्ध हैं।');
    if(!countryInfo.detected)throw new Error('आपका देश सत्यापित नहीं हो पाया। VPN बंद करके दोबारा प्रयास करें।');
    if(!countryInfo.paymentConfigured)throw new Error('Payment gateway अभी server पर configure नहीं है।');
-   const response=await fetch('https://interviewsaathi-lq17w8zsb-interviewsaathi.vercel.app/api/create-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan})});
+   const response=await fetch('https://interviewsaathi-web.vercel.app/api/create-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan})});
    const order=await response.json();if(!response.ok)throw new Error(order.error||'Order नहीं बन पाया।');
    await loadRazorpay();
    const checkout=new Razorpay({key:order.keyId,amount:order.amount,currency:order.currency,name:'ADDA225 · International Hindi Academy',description:plan==='international_text'?'Hindi Text Course':'Hindi Video Course',order_id:order.orderId,handler:async function(payment){
     say('Payment verify हो रहा है…');
-    const verify=await fetch('https://interviewsaathi-lq17w8zsb-interviewsaathi.vercel.app/api/verify-payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payment)});
+    const verify=await fetch('https://interviewsaathi-web.vercel.app/api/verify-payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payment)});
     const result=await verify.json();if(!verify.ok||!result.verified)throw new Error(result.error||'Payment verification failed');
     const token=result.courseToken;if(!token)throw new Error('Payment verified, लेकिन course access token नहीं मिला। Support से संपर्क करें।');
     const key=plan==='international_text'?'adda225_iha_text_token':'adda225_iha_video_token';localStorage.setItem(key,token);
