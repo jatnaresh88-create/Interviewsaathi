@@ -1708,6 +1708,21 @@ img,video,iframe,canvas,svg{max-width:100%}
 .iha-international-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.iha-course-card{min-width:0;padding:16px;border:1px solid #dce5f2;border-radius:14px;background:#fff;box-shadow:0 4px 12px #17345c0b}.iha-course-icon{font-size:26px}.iha-course-card h4{margin:5px 0;color:#203f78;font-size:18px}.iha-course-card p{margin:0 0 10px;color:#58677e;font-size:13px;line-height:1.5}.iha-course-price{display:block;margin:8px 0 12px;color:#173b78;font-size:26px}.iha-course-price small{font-size:11px;color:#64748b;font-weight:600}.iha-buy-course{width:100%;min-height:46px;border:0;border-radius:10px;background:linear-gradient(100deg,#174b9a,#6b3bd2);color:#fff;font-size:14px;font-weight:850;cursor:pointer;padding:10px}.iha-buy-course:disabled{opacity:.6;cursor:wait}.iha-course-note{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#eef5ff;color:#385477;font-size:13px;line-height:1.5}#iha-course-status{margin:8px 0 0;font-size:13px;font-weight:700;color:#174b9a}#iha-course-access{padding:12px;margin-top:10px;border-radius:10px;background:#eaf8ef;color:#176b3a;font-weight:700}
 @media(max-width:600px){.iha-international-courses{padding:13px}.iha-international-grid{grid-template-columns:1fr}.iha-course-card{padding:14px}.iha-international-heading h3{font-size:18px}}
 </style>
+<style id="adda225-auth-premium-mobile-fix">
+.premium-access-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding:12px;border:1px solid #dbe4f2;border-radius:12px;background:#f7f9ff;font-size:14px}
+.premium-access-status button{margin-left:auto;padding:8px 12px;font-size:13px}
+@media(max-width:650px){
+ #adda225-top-header{display:flex!important;flex-wrap:wrap!important;gap:7px!important;align-items:center!important}
+ #adda225-top-header .ref-brand{order:0!important;flex:1 1 auto!important}
+ #adda225-top-header .ref-top-actions{order:1!important;flex:0 1 auto!important;display:flex!important;flex-wrap:wrap!important;justify-content:flex-end!important;gap:4px!important;max-width:100%!important}
+ #adda225-top-header .ref-search{order:2!important;flex:1 1 100%!important;width:100%!important;max-width:100%!important;margin:0!important}
+ .ref-top-actions .youtube-nav-link{display:inline-flex!important;align-items:center!important;gap:4px!important;font-size:11px!important;padding:6px 7px!important}
+ .ref-top-actions .youtube-logo-icon{width:19px!important;height:15px!important}
+ .ref-top-actions .ref-bell{display:none!important}
+ .ref-top-actions .ref-auth-button,.ref-top-actions .ref-login-button{min-height:30px!important;padding:6px 8px!important;font-size:10px!important}
+ #adda225-premium-entry{width:auto!important;margin:0!important;padding:6px 8px!important;font-size:10px!important}
+}
+</style>
 </head>
 <body>
 <div class="payment-quick-access"><a href="#earn-with-us" aria-label="Open ₹5 one day trial and ₹149 premium payment options">💳 ₹5 Trial शुरू करें · ₹149 Premium</a></div>
@@ -2529,7 +2544,11 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
  <h2 class="section-title">Career Growth, Made Accessible</h2>
  <p>ADDA225 ke public resources free hain. Premium access ke liye ₹5 ka 1-day trial ya ₹149 ka 30-day plan chun sakte hain.</p>
  <div class="revenue-grid">
-  <article class="revenue-card"><h3>⭐ Premium Membership</h3><p>Advanced interview practice, detailed preparation packs aur extra career tools.</p><strong style="display:block;font-size:25px;color:#09264b">₹149 <small style="font-size:13px;font-weight:600">/ 30 days</small></strong><button type="button" class="revenue-cta" id="premiumPayBtn">Pay ₹149 with Razorpay</button><button type="button" class="revenue-cta" id="trialPayBtn" style="margin-left:6px;background:#f07855">Try 1 day · ₹5</button><p id="paymentStatus" class="revenue-note" role="status" aria-live="polite">₹5 = 1 दिन का Trial · ₹149 = 30 दिन का Premium. पेमेंट शुरू करने से पहले सर्वर की उपलब्धता जाँची जाएगी।</p></article>
+  <article class="revenue-card"><h3>⭐ Premium Membership</h3><p>Advanced interview practice, detailed preparation packs aur extra career tools.</p><strong style="display:block;font-size:25px;color:#09264b">₹149 <small style="font-size:13px;font-weight:600">/ 30 days</small></strong><button type="button" class="revenue-cta" id="premiumPayBtn">Pay ₹149 with Razorpay</button><button type="button" class="revenue-cta" id="trialPayBtn" style="margin-left:6px;background:#f07855">Try 1 day · ₹5</button><p id="paymentStatus" class="revenue-note" role="status" aria-live="polite">₹5 = 1 दिन का Trial · ₹149 = 30 दिन का Premium. पेमेंट शुरू करने से पहले सर्वर की उपलब्धता जाँची जाएगी।</p>
+   <div id="premiumAccessStatus" class="premium-access-status" aria-live="polite">
+    <strong>Premium Access:</strong> <span id="premiumAccessState">आपकी सदस्यता जाँची जा रही है…</span>
+    <button type="button" id="checkPremiumAccessBtn">Check Access</button>
+   </div></article>
   <article class="revenue-card"><h3>🏢 Sponsored Job Listings</h3><p>Employers ke liye clearly labelled featured vacancy placements. Har job ko publish karne se pehle verify kiya jayega.</p><a class="revenue-cta" href="./contact.html?subject=Sponsored%20Job%20Listing">Enquire for listing</a></article>
   <article class="revenue-card"><h3>🤝 Affiliate Resources</h3><p>Relevant courses aur career tools ke partner links yahan clearly disclosed honge. Sirf approved partners ke links add kiye jayenge.</p><span class="revenue-pill">Partner links coming later</span></article>
   <article class="revenue-card"><h3>📄 Resume &amp; LinkedIn Services</h3><p>Job seekers ke liye professional resume formatting, profile improvement aur cover-letter support. Service shuru hone par price pehle se clearly bataya jayega.</p><a class="revenue-cta" href="./contact.html?subject=Resume%20and%20LinkedIn%20Service">Request this service</a></article>
@@ -2589,6 +2608,7 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
       if(!verifyResponse.ok||!result.verified)throw new Error(result.error||"Payment verification failed");
       if(result.accessToken){
        localStorage.setItem("a225_access_token",result.accessToken);
+       window.dispatchEvent(new Event("adda225:access-updated"));
        const accessCheck=await fetch(apiBase+"/api/check-access",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:result.accessToken})});
        const access=await accessCheck.json().catch(()=>({}));
        if(!accessCheck.ok||!access.active)throw new Error(access.error||"Access activation could not be confirmed");
@@ -2610,6 +2630,39 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
 })();
 </script>
 
+<script id="adda225-premium-access-status-script">
+document.addEventListener('DOMContentLoaded',function(){
+ const tokenKey='a225_access_token';
+ const state=document.getElementById('premiumAccessState');
+ const check=document.getElementById('checkPremiumAccessBtn');
+ const message=document.getElementById('paymentStatus');
+ const apiBase=location.hostname.endsWith('github.io')?'https://interviewsaathi-web.vercel.app':'';
+ async function refresh(){
+  const token=localStorage.getItem(tokenKey);
+  if(!token){if(state)state.textContent='कोई सक्रिय सदस्यता नहीं है। ₹5 Trial या ₹149 Premium चुनें।';return;}
+  if(check){check.disabled=true;check.textContent='Checking…';}
+  try{
+   const response=await fetch(apiBase+'/api/check-access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token})});
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok||!data.active){
+    localStorage.removeItem(tokenKey);
+    if(state)state.textContent='Trial / Premium की अवधि समाप्त है। नया प्लान चुनें।';
+    if(message)message.textContent=data.error||'आपकी Premium सदस्यता सक्रिय नहीं है।';
+    return;
+   }
+   const plan=data.plan==='trial'?'₹5 Trial':'₹149 Premium';
+   if(state)state.textContent=plan+' सक्रिय है · '+new Date(data.expiresAt).toLocaleString('hi-IN');
+  }catch(error){
+   if(state)state.textContent='Access जाँच नहीं हो सकी। इंटरनेट कनेक्शन जाँचकर दोबारा प्रयास करें।';
+  }finally{
+   if(check){check.disabled=false;check.textContent='Check Access';}
+  }
+ }
+ if(check)check.addEventListener('click',refresh);
+ window.addEventListener('adda225:access-updated',refresh);
+ refresh();
+});
+</script>
 <!-- AdSense placement slots: activate only after AdSense approval and publisher/slot IDs are configured. -->
 <div class="ad-slot" data-ad-slot="home-top" hidden aria-label="Advertisement"></div>
 <div class="ad-slot" data-ad-slot="content-inline" hidden aria-label="Advertisement"></div>
