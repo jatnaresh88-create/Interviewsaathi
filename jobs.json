@@ -1,8 +1,18 @@
 {
-  "generated_at": "2026-12-08T02:07:52.518057+00:00",
+  "generated_at": "2026-12-08T18:36:25.937380+00:00",
   "coverage": "India",
   "source_policy": "Official portal directory + third-party RSS discovery; every aggregator item requires official verification.",
   "jobs": [
+    {
+      "id": "69196822aeb792e0ce",
+      "title": "BEL IT Recruitment 2026 - Apply Online for 23 Temporary Posts | Last Date 09-12-2026",
+      "summary": "BEL IT Recruitment 2026 Apply Online for 23 Vacancies: Bharat Electronics Limited (BEL), a Navratna Company under the Ministry of Defence, has released Advertisement No. 6050/HR/HLS&SCB2026-27 for recruitment of 23 temporary IT professionals for its Homeland Security and Smart City Business SBU for the NexGen UP112 project in Uttar Pradesh. The BEL IT Vacancy 2026 Online applications are invited from eligible Engineering Graduates candidates. The Online registration started on 24 November 2026 a",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2026/11/bel-it-recruitment.html",
+      "published_at": "2026-12-08T10:17:01+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
     {
       "id": "60f4e83b140604175e",
       "title": "Govt Jobs for Diploma Holders 2026 (3552+ Vacancies Opening)",
@@ -240,16 +250,6 @@
       "source_name": "Indian Government Jobs (RSS aggregator)",
       "source_url": "https://www.indgovtjobs.in/2026/11/kathak-kendra-recruitment.html",
       "published_at": "2026-12-06T16:03:36+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "0e84669155bd55934a",
-      "title": "DVC Executive Trainee Recruitment 2026 through GATE 2025 - Apply Online for 108 Posts | Last Date 06-12-2026",
-      "summary": "DVC Executive Trainee Recruitment through GATE 2026: Damodar Valley Corporation (DVC) invites online applications for Special Drive Recruitment of Engineering Graduates as Executive Trainees (ETs) in Mechanical, Electrical, Civil, C&I and Mining disciplines through GATE 2025. Online applications are invited from eligible candidates. The DVC ET 2026 Online registration started on 06 November 2026 and the last date to apply is 06 December 2026. On this page, candidates can find all important detai",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2026/11/dvc-executive-trainee-recruitment.html",
-      "published_at": "2026-12-05T18:06:48+00:00",
       "status": "review_required",
       "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
     }
