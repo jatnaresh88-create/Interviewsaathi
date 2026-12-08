@@ -1693,7 +1693,7 @@ document.addEventListener('DOMContentLoaded',function(){
     </div>
   </details>
 </section>
-<aside class="ref-premium-card"><h3>👑 ADDA225 Premium</h3><p>✓ AI Interview Practice</p><p>✓ Premium Q&A</p><p>✓ Resume Templates</p><p>✓ Ad Free Experience</p><strong>₹149 / Month</strong><a href="#earn-with-us">Get Premium Now →</a></aside></div>
+<aside class="ref-premium-card"><h3>👑 ADDA225 Premium</h3><p>✓ AI Interview Practice</p><p>✓ Premium Q&A</p><p>✓ Resume Templates</p><p>✓ Ad Free Experience</p><strong>₹165 / Month</strong><a href="#earn-with-us">Get Premium Now →</a></aside></div>
 
 <section class="gonexa-study-folders" aria-label="Study and exam preparation">
  <details class="homepage-folder gonexa-content-folder" id="study-practice-main">
@@ -1753,51 +1753,69 @@ document.addEventListener('DOMContentLoaded',function(){
 <summary><span>🌐</span><strong>Hindi Open Content | International Hindi Academy</strong><small>6 देशों की हिंदी सामग्री · खोलें</small><b>＋</b></summary>
 <div class="homepage-folder-content">
 <p class="iha-folder-intro">देश चुनें और उसी देश के अनुसार हिंदी पाठ, शब्दावली, वर्कशीट और टेस्ट खोलें।</p>
-<div class="iha-pricing-policy" role="note" aria-label="Hindi International Course pricing">
-  <div class="iha-price international"><span>📚</span><div><strong>International Text Course</strong><small>पूरा टेक्स्ट कोर्स · One-Time Payment</small></div><b>$99 USD</b></div>
-  <div class="iha-price international"><span>🎬</span><div><strong>International Video Course</strong><small>पूरा वीडियो कोर्स · One-Time Payment</small></div><b>$150 USD</b></div>
-  <p class="iha-pricing-note">ये अंतरराष्ट्रीय कोर्स की एकमुश्त प्रस्तावित फीस हैं। खरीदने पर संबंधित पूरा कोर्स मिलेगा। भुगतान और एक्सेस सत्यापन जल्द जोड़ा जाएगा। भारत के विद्यार्थियों के लिए सामग्री निःशुल्क रहेगी।</p>
-</div>
-<section class="iha-video-learning" aria-label="Hindi video lessons">
- <div class="iha-video-heading">
-  <span>▶️</span><div><h3>हिंदी वीडियो पाठशाला</h3><p>हिंदी व्याकरण और भाषा सीखने के वीडियो</p></div>
+<div class="iha-pricing-policy" id="iha-course-access" role="region" aria-label="Hindi International Course access">
+ <div class="iha-price international"><span>📚</span><div><strong>Text Course</strong><small id="iha-text-desc">भारत में मुफ़्त · अन्य देशों में $99 USD</small></div><b id="iha-text-price">FREE / $99</b></div>
+ <div class="iha-price international"><span>🎬</span><div><strong>Video Course</strong><small id="iha-video-desc">भारत में मुफ़्त · अन्य देशों में $150 USD</small></div><b id="iha-video-price">FREE / $150</b></div>
+ <p class="iha-pricing-note" id="iha-country-message" role="status">आपका देश जाँचा जा रहा है… भारत के विद्यार्थियों के लिए दोनों कोर्स मुफ़्त हैं। भारत के बाहर डॉलर में भुगतान लागू होगा।</p>
+ <div id="iha-international-payments" hidden style="display:none;gap:10px;flex-wrap:wrap;margin:12px 0">
+  <button type="button" class="revenue-cta" id="iha-buy-text">Buy Text Course · $99 USD</button>
+  <button type="button" class="revenue-cta" id="iha-buy-video">Buy Video Course · $150 USD</button>
  </div>
+ <div id="iha-india-free-note" hidden><b>🇮🇳 India Free Access:</b> टेक्स्ट और वीडियो कोर्स बिना भुगतान उपलब्ध हैं।</div>
+</div>
+<section class="iha-video-learning" id="iha-video-gate" aria-label="Hindi video lessons" hidden>
+ <div class="iha-video-heading"><span>▶️</span><div><h3>हिंदी वीडियो पाठशाला</h3><p>हिंदी व्याकरण और भाषा सीखने के वीडियो</p></div></div>
  <div class="iha-video-frame">
   <iframe src="https://www.youtube.com/embed/videoseries?list=PLeJWk1Bw6uGufX12EzN46OPC1-DDpKP1W" title="Hindi grammar learning video playlist" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
  </div>
- <p class="iha-video-note">यह वीडियो प्लेलिस्ट University of British Columbia के Open Educational Resources प्रोजेक्ट में Creative Commons लाइसेंस वाली बताई गई है। वीडियो मुख्यतः अंग्रेज़ी में हैं और उनमें हिंदी के उदाहरण हैं। निर्माता को उचित श्रेय दें; किसी वीडियो का डाउनलोड या दोबारा अपलोड न करें।</p>
+ <p class="iha-video-note">यह प्लेलिस्ट University of British Columbia के Open Educational Resources प्रोजेक्ट से जुड़ी है। उपयोग से पहले मूल स्रोत की लाइसेंस शर्तें देखें।</p>
  <a class="iha-video-source" href="https://www.youtube.com/playlist?list=PLeJWk1Bw6uGufX12EzN46OPC1-DDpKP1W" target="_blank" rel="noopener noreferrer">पूरी वीडियो प्लेलिस्ट YouTube पर खोलें ↗</a>
  <p class="iha-video-credit">स्रोत: <a href="https://oerfund.open.ubc.ca/4127-2/" target="_blank" rel="noopener noreferrer">University of British Columbia · OER Fund</a></p>
+ <div class="iha-video-heading"><span>▶️</span><div><h3>हिंदी सीखें · Creative Commons वीडियो</h3><p>लाइसेंस और निर्माता श्रेय सहित</p></div></div>
+ <p class="iha-video-note">इन वीडियो के लाइसेंस पेज पर CC BY-SA 4.0 दर्ज है। निर्माता को श्रेय दें और लाइसेंस शर्तों का पालन करें।</p>
+ <div class="iha-video-frame"><video controls preload="metadata" playsinline style="width:100%;height:100%;object-fit:contain;background:#111"><source src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Devanagari_ULS_input.webm" type="video/webm">आपका ब्राउज़र WebM वीडियो नहीं चला पा रहा।</video></div>
+ <p class="iha-video-credit">1. देवनागरी टाइपिंग डेमो · <a href="https://commons.wikimedia.org/wiki/File:Devanagari_ULS_input.webm" target="_blank" rel="noopener noreferrer">मूल वीडियो और लाइसेंस</a></p>
+ <div class="iha-video-frame"><video controls preload="metadata" playsinline style="width:100%;height:100%;object-fit:contain;background:#111"><source src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Lesson_2_-_How_to_write_in_Hindi_Wikipedia.webm" type="video/webm">आपका ब्राउज़र WebM वीडियो नहीं चला पा रहा।</video></div>
+ <p class="iha-video-credit">2. हिंदी विकिपीडिया में कैसे लिखें · <a href="https://commons.wikimedia.org/wiki/File:Lesson_2_-_How_to_write_in_Hindi_Wikipedia.webm" target="_blank" rel="noopener noreferrer">मूल वीडियो और लाइसेंस</a></p>
+ <div class="iha-video-frame"><video controls preload="metadata" playsinline style="width:100%;height:100%;object-fit:contain;background:#111"><source src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Lesson_3_-_How_to_type_in_Hindi_on_Wikipedia.webm" type="video/webm">आपका ब्राउज़र WebM वीडियो नहीं चला पा रहा।</video></div>
+ <p class="iha-video-credit">3. हिंदी में टाइप कैसे करें · <a href="https://commons.wikimedia.org/wiki/File:Lesson_3_-_How_to_type_in_Hindi_on_Wikipedia.webm" target="_blank" rel="noopener noreferrer">मूल वीडियो और लाइसेंस</a></p>
 </section>
-
-<section class="iha-video-learning iha-video-extra" aria-label="Verified Creative Commons Hindi videos">
- <div class="iha-video-heading">
-  <span>▶️</span><div><h3>हिंदी सीखें · सत्यापित Creative Commons वीडियो</h3><p>Wikimedia Commons पर CC BY-SA 4.0 लाइसेंस वाले वीडियो</p></div>
- </div>
- <p class="iha-video-note">इन वीडियो के लाइसेंस पेज पर Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0) दर्ज है। इस लाइसेंस में व्यावसायिक उपयोग की अनुमति है, बशर्ते मूल निर्माता को उचित श्रेय दें, लाइसेंस का लिंक दें और बदलाव किए हों तो बताएँ। यदि वीडियो को बदलकर/रीमिक्स करके साझा करें तो उसी या संगत लाइसेंस के तहत साझा करना होगा।</p>
- <div class="iha-video-frame">
-  <video controls preload="metadata" playsinline style="width:100%;height:100%;object-fit:contain;background:#111">
-   <source src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Devanagari_ULS_input.webm" type="video/webm">
-   आपका ब्राउज़र WebM वीडियो नहीं चला पा रहा। <a href="https://commons.wikimedia.org/wiki/File:Devanagari_ULS_input.webm" target="_blank" rel="noopener noreferrer">वीडियो Wikimedia Commons पर खोलें</a>.
-  </video>
- </div>
- <p class="iha-video-credit"><b>1. देवनागरी टाइपिंग डेमो · 35 सेकंड</b><br>निर्माता: Saurmandal · <a href="https://commons.wikimedia.org/wiki/File:Devanagari_ULS_input.webm" target="_blank" rel="noopener noreferrer">मूल वीडियो और लाइसेंस</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>
- <div class="iha-video-frame">
-  <video controls preload="metadata" playsinline style="width:100%;height:100%;object-fit:contain;background:#111">
-   <source src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Lesson_2_-_How_to_write_in_Hindi_Wikipedia.webm" type="video/webm">
-   आपका ब्राउज़र WebM वीडियो नहीं चला पा रहा। <a href="https://commons.wikimedia.org/wiki/File:Lesson_2_-_How_to_write_in_Hindi_Wikipedia.webm" target="_blank" rel="noopener noreferrer">वीडियो Wikimedia Commons पर खोलें</a>.
-  </video>
- </div>
- <p class="iha-video-credit"><b>2. हिंदी विकिपीडिया में कैसे लिखें · 7 मिनट 50 सेकंड</b><br>निर्माता दल: Centre for Internet and Society · <a href="https://commons.wikimedia.org/wiki/File:Lesson_2_-_How_to_write_in_Hindi_Wikipedia.webm" target="_blank" rel="noopener noreferrer">मूल वीडियो और लाइसेंस</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>
- <div class="iha-video-frame">
-  <video controls preload="metadata" playsinline style="width:100%;height:100%;object-fit:contain;background:#111">
-   <source src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Lesson_3_-_How_to_type_in_Hindi_on_Wikipedia.webm" type="video/webm">
-   आपका ब्राउज़र WebM वीडियो नहीं चला पा रहा। <a href="https://commons.wikimedia.org/wiki/File:Lesson_3_-_How_to_type_in_Hindi_on_Wikipedia.webm" target="_blank" rel="noopener noreferrer">वीडियो Wikimedia Commons पर खोलें</a>.
-  </video>
- </div>
- <p class="iha-video-credit"><b>3. हिंदी में टाइप कैसे करें · 4 मिनट 32 सेकंड</b><br>निर्माता दल: Centre for Internet and Society · <a href="https://commons.wikimedia.org/wiki/File:Lesson_3_-_How_to_type_in_Hindi_on_Wikipedia.webm" target="_blank" rel="noopener noreferrer">मूल वीडियो और लाइसेंस</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>
- <p class="iha-video-credit">नोट: ये तीनों वीडियो लाइसेंस पेज पर CC BY-SA 4.0 के अंतर्गत सूचीबद्ध हैं। हमने पुराने अप्रमाणित YouTube चैनल/प्लेलिस्ट लिंक हटा दिए हैं।</p>
-</section>
+<script>
+(function(){
+ const base=location.hostname.endsWith("github.io")?"https://interviewsaathi-web.vercel.app":"";
+ const msg=document.getElementById("iha-country-message"), pay=document.getElementById("iha-international-payments"), free=document.getElementById("iha-india-free-note"), videos=document.getElementById("iha-video-gate");
+ const textBtn=document.getElementById("iha-buy-text"), videoBtn=document.getElementById("iha-buy-video");
+ let country="";
+ function showVideos(){if(videos){videos.hidden=false;videos.querySelectorAll("iframe,video").forEach(v=>{if(v.tagName==="IFRAME"&&v.dataset.src){v.src=v.dataset.src;}});}}
+ async function payCourse(plan,btn){
+  if(!country || country==="IN") return;
+  const old=btn.textContent;btn.disabled=true;btn.textContent="Please wait…";
+  try{
+   const r=await fetch(base+"/api/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({plan})});
+   const o=await r.json();if(!r.ok)throw new Error(o.error||"Order creation failed");
+   if(typeof Razorpay==="undefined")throw new Error("Razorpay Checkout load नहीं हुआ।");
+   const checkout=new Razorpay({key:o.keyId,amount:o.amount,currency:o.currency,order_id:o.orderId,name:"ADDA225",description:plan==="international_text"?"International Hindi Text Course":"International Hindi Video Course",theme:{color:"#315bff"},handler:async function(response){
+    const vr=await fetch(base+"/api/verify-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(response)});
+    const result=await vr.json();if(!vr.ok||!result.verified)throw new Error(result.error||"Payment verification failed");
+    if(plan==="international_video"){sessionStorage.setItem("a225_iha_video_paid","yes");showVideos();}
+    if(plan==="international_text")sessionStorage.setItem("a225_iha_text_paid","yes");
+    if(msg)msg.textContent="भुगतान सत्यापित हुआ। आपका कोर्स इस ब्राउज़र सत्र में खुल गया है।";
+   }});
+   checkout.on("payment.failed",e=>{if(msg)msg.textContent="Payment failed: "+(e.error?.description||"Please try again");});checkout.open();
+  }catch(e){if(msg)msg.textContent=e.message;}
+  finally{btn.disabled=false;btn.textContent=old;}
+ }
+ if(textBtn)textBtn.addEventListener("click",()=>payCourse("international_text",textBtn));
+ if(videoBtn)videoBtn.addEventListener("click",()=>payCourse("international_video",videoBtn));
+ fetch(base+"/api/create-order").then(r=>r.json()).then(d=>{
+  country=d.country||"";
+  if(d.isIndia){if(msg)msg.textContent="🇮🇳 भारत में हैं: Text और Video Course दोनों मुफ़्त हैं।";if(free)free.hidden=false;showVideos();}
+  else if(d.detected){if(msg)msg.textContent="🌎 International access: Text Course $99 USD और Video Course $150 USD। भुगतान के बाद संबंधित कोर्स खुलेगा।";if(pay){pay.hidden=false;pay.style.display="flex";} }
+  else if(msg)msg.textContent="आपका देश सत्यापित नहीं हो पाया। कोर्स एक्सेस के लिए सामान्य इंटरनेट कनेक्शन से दोबारा खोलें।";
+ }).catch(()=>{if(msg)msg.textContent="देश की जाँच अभी उपलब्ध नहीं है। सुरक्षित कोर्स एक्सेस के लिए बाद में पुनः प्रयास करें।";});
+ if(sessionStorage.getItem("a225_iha_video_paid")==="yes"&&country!=="IN")showVideos();
+})();
+</script>
 
 <div class="iha-country-grid">
 <a href="hindi-academy/mauritius/"><span>🇲🇺</span><b>Mauritius · मॉरीशस</b><small>School & Heritage Hindi</small></a>
@@ -2243,13 +2261,13 @@ document.addEventListener('DOMContentLoaded',function(){
 <script id="reference-dashboard-script">
 document.addEventListener('click',function(e){const a=e.target.closest('[data-ref-cat]');if(!a)return;const sel=document.getElementById('jobCategoryFilter');if(sel){sel.value=a.getAttribute('data-ref-cat');const btn=document.getElementById('jobCategorySearchBtn');if(btn)btn.click();}});
 </script>
-<nav class="site-nav" aria-label="Main navigation"><a href="#jobs">Jobs⌄</a><a href="#interview-library">Interview⌄</a><a href="#career-toolkit">Preparation⌄</a><a href="#daily-news">News & Updates</a><a href="#jobs">Free Access</a><a href="#about-author">About Author</a><a href="./services.html">Aadhaar / Banking / EPFO</a><a class="premium-nav-link" href="#earn-with-us">💎 Premium ₹149</a></nav>
+<nav class="site-nav" aria-label="Main navigation"><a href="#jobs">Jobs⌄</a><a href="#interview-library">Interview⌄</a><a href="#career-toolkit">Preparation⌄</a><a href="#daily-news">News & Updates</a><a href="#jobs">Free Access</a><a href="#about-author">About Author</a><a href="./services.html">Aadhaar / Banking / EPFO</a><a class="premium-nav-link" href="#earn-with-us">💎 Premium ₹165</a></nav>
 <a class="ai-orbit-button" href="#ai-assistant" aria-label="Open AI interview practice" title="Go to Interview Answer Practice"><span class="ai-orbit-ring" aria-hidden="true"></span><span class="ai-orbit-core">AI</span><span class="ai-orbit-label">Practice</span></a>
 
 <section class="hero" id="top"><div class="hero-inner">
 <div class="hero-copy"><span class="hero-kicker">Jobs + Interview + Career — All in One Platform</span><h2>Best Job & Interview Platform to Start <em>Your Career</em></h2>
 <p>Latest job openings, company-wise interview questions, Hindi & English answers, preparation tips and career guidance — all in one place.</p>
-<div class="hero-ctas"><button type="button" onclick="document.getElementById('jobs').scrollIntoView({behavior:'smooth'})">▣ Explore Jobs →</button><button type="button" class="outline-cta" onclick="document.getElementById('interview-library').scrollIntoView({behavior:'smooth'})">▶ Interview Questions</button><button type="button" class="premium-hero-cta" onclick="document.getElementById('earn-with-us').scrollIntoView({behavior:'smooth'})">💎 Get Premium ₹149</button></div>
+<div class="hero-ctas"><button type="button" onclick="document.getElementById('jobs').scrollIntoView({behavior:'smooth'})">▣ Explore Jobs →</button><button type="button" class="outline-cta" onclick="document.getElementById('interview-library').scrollIntoView({behavior:'smooth'})">▶ Interview Questions</button><button type="button" class="premium-hero-cta" onclick="document.getElementById('earn-with-us').scrollIntoView({behavior:'smooth'})">💎 Get Premium ₹165</button></div>
 <div class="hero-trust"><span>✓ Job Source Links</span><span>✦ Expert Answers</span><span>♟ Career Support</span></div></div>
 <div class="hero-3d-scene" aria-label="3D career illustration">
   <div class="float-card float-job"><span>💼</span><b>Job Updates</b></div>
@@ -2432,7 +2450,7 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
  <h2 class="section-title">Career Growth, Made Accessible</h2>
  <p>Abhi ADDA225 ke public resources sabhi visitors ke liye free hain. Extra paid features aur partner listings baad ke phase mein shuru honge.</p>
  <div class="revenue-grid">
-  <article class="revenue-card"><h3>⭐ Premium Membership</h3><p>Advanced interview practice, detailed preparation packs aur extra career tools.</p><strong style="display:block;font-size:25px;color:#09264b">₹149 <small style="font-size:13px;font-weight:600">/ 30 days</small></strong><button type="button" class="revenue-cta" id="premiumPayBtn">Pay ₹149 with Razorpay</button><button type="button" class="revenue-cta" id="trialPayBtn" style="margin-left:6px;background:#f07855">Try 1 day · ₹5</button><p id="paymentStatus" class="revenue-note" role="status" aria-live="polite">Secure checkout opens after the payment server is configured. Monthly pass renews manually.</p></article>
+  <article class="revenue-card"><h3>⭐ Premium Membership</h3><p>Advanced interview practice, detailed preparation packs aur extra career tools.</p><strong style="display:block;font-size:25px;color:#09264b">₹165 <small style="font-size:13px;font-weight:600">/ 30 days</small></strong><button type="button" class="revenue-cta" id="premiumPayBtn">Pay ₹165 with Razorpay</button><button type="button" class="revenue-cta" id="trialPayBtn" style="margin-left:6px;background:#f07855">Try 1 day · ₹5</button><p id="paymentStatus" class="revenue-note" role="status" aria-live="polite">Secure checkout opens after the payment server is configured. Monthly pass renews manually.</p></article>
   <article class="revenue-card"><h3>🏢 Sponsored Job Listings</h3><p>Employers ke liye clearly labelled featured vacancy placements. Har job ko publish karne se pehle verify kiya jayega.</p><a class="revenue-cta" href="./contact.html?subject=Sponsored%20Job%20Listing">Enquire for listing</a></article>
   <article class="revenue-card"><h3>🤝 Affiliate Resources</h3><p>Relevant courses aur career tools ke partner links yahan clearly disclosed honge. Sirf approved partners ke links add kiye jayenge.</p><span class="revenue-pill">Partner links coming later</span></article>
  </div>
@@ -3069,7 +3087,7 @@ document.addEventListener('DOMContentLoaded',function(){
  const nav=document.querySelector('.site-nav');
  if(!nav||document.getElementById('pdQuickbar'))return;
  const quick=document.createElement('section');quick.className='pd-quickbar';quick.id='pdQuickbar';
- quick.innerHTML='<form class="pd-google" action="https://www.google.com/search" method="get" target="_blank" role="search"><span class="pd-google-mark" aria-hidden="true">G</span><input type="search" name="q" aria-label="Search Google" placeholder="Search Google or the web..."><button type="submit">Search ↗</button></form><a class="pd-premium" href="#earn-with-us"><span>👑 <b>ADDA225 Premium</b><span>Guided practice · Resume · Career tools</span></span><strong>₹149/mo</strong></a>';
+ quick.innerHTML='<form class="pd-google" action="https://www.google.com/search" method="get" target="_blank" role="search"><span class="pd-google-mark" aria-hidden="true">G</span><input type="search" name="q" aria-label="Search Google" placeholder="Search Google or the web..."><button type="submit">Search ↗</button></form><a class="pd-premium" href="#earn-with-us"><span>👑 <b>ADDA225 Premium</b><span>Guided practice · Resume · Career tools</span></span><strong>₹165/mo</strong></a>';
  nav.insertAdjacentElement('afterend',quick);
  const jobs=document.querySelector('#jobCategoryGrid');
  if(jobs&&!document.getElementById('pdLowerGrid')){
