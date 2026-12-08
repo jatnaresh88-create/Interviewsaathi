@@ -38,7 +38,7 @@ module.exports = async function handler(req, res) {
     const country = String(req.headers["x-vercel-ip-country"] || "").toUpperCase();
     if (!plan || order.amount !== plan.amount || order.currency !== plan.currency ||
         (plan.country && (order.notes.country !== "IN" || country !== "IN")) ||
-        (!plan.country && (!order.notes.country || order.notes.country === "IN" || country === "IN")) ||
+        (!plan.country && (!order.notes.country || order.notes.country !== country)) ||
         payment.order_id !== order.id || payment.amount !== order.amount ||
         payment.currency !== order.currency || payment.status !== "captured") {
       return res.status(400).json({ verified: false, error: "Payment amount, country or capture status could not be confirmed" });
