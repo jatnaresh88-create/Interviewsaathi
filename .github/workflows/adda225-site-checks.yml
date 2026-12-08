@@ -1,0 +1,41 @@
+name: ADDA225 Site Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          find . -path './.git' -prune -o -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
+      - name: Validate JSON data and manifest
+        run: |
+          node -e "for (const f of ['jobs.json','news.json','manifest.webmanifest']) { JSON.parse(require('fs').readFileSync(f,'utf8')); console.log('Valid JSON:', f); }"
+      - name: Verify essential API routes
+        run: |
+          node -e "const fs=require('fs'); for (const f of ['api/create-order.js','api/verify-payment.js','api/check-access.js','api/ai-chat.js','api/health.js','api/subscribe-job-alerts.js']) { if (!fs.existsSync(f)) throw new Error('Missing required route: '+f); console.log('Found:',f); }"
+      - name: Verify ADDA225 branding and cache refresh
+        shell: bash
+        run: |
+          grep -q 'ADDA225' contact.html
+          grep -q 'adda225-shell-v22' sw.js
+          if grep -RIn 'GoNexa' --include='*.html' --include='*.svg' --include='*.css' .; then
+            echo 'Legacy GoNexa branding remains in public site files.'
+            exit 1
+          fi
