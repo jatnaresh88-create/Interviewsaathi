@@ -1870,8 +1870,14 @@ document.addEventListener('DOMContentLoaded',function(){
   if(videos){videos.querySelectorAll("video").forEach(v=>{v.pause();v.removeAttribute("src");v.load();});videos.hidden=true;}
   if(locked)locked.style.display="block";
  }
+ function hasPaidVideoToken(token){
+  try{
+   const payload=JSON.parse(atob(token.split(".")[0].replace(/-/g,"+").replace(/_/g,"/")));
+   return payload.access==="iha-video" && payload.paid===true;
+  }catch(_){return false;}
+ }
  function showVideos(token){
-  if(!token){lockVideos();return;}
+  if(!hasPaidVideoToken(token)){localStorage.removeItem("a225_iha_video_token");lockVideos();return;}
   localStorage.setItem("a225_iha_video_token",token);
   if(videos){
    videos.hidden=false;
@@ -1913,7 +1919,7 @@ document.addEventListener('DOMContentLoaded',function(){
    if(msg)msg.textContent="Video Course: $150 USD · भुगतान के बाद सभी प्लेलिस्ट और पाठ खुलेंगे।";
    if(pay){pay.hidden=false;pay.style.display="flex";}
    const saved=localStorage.getItem("a225_iha_video_token");
-   if(saved)showVideos(saved);else lockVideos();
+   if(saved && hasPaidVideoToken(saved))showVideos(saved);else{localStorage.removeItem("a225_iha_video_token");lockVideos();}
   }else if(msg)msg.textContent="आपका देश सत्यापित नहीं हो पाया। कोर्स खरीदने के लिए सामान्य इंटरनेट कनेक्शन से दोबारा खोलें।";
  }).catch(e=>{lockVideos();if(msg)msg.textContent=e.message||"देश की जाँच अभी उपलब्ध नहीं है। सुरक्षित कोर्स एक्सेस के लिए बाद में पुनः प्रयास करें।";});
 })();
