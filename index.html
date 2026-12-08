@@ -4507,6 +4507,63 @@ body .iha-country-grid a b{font-size:19px!important}
 @media(max-width:600px){.iha-video-learning{padding:12px}.iha-video-heading h3{font-size:18px}}
 </style>
 
+
+<style id="adda225-folder-tap-repair">
+/* Reliable tap targets for every homepage accordion on touch screens */
+details.homepage-folder>summary,
+details.gonexa-content-folder>summary,
+details.books-home-folder>summary{
+  position:relative!important;
+  z-index:5!important;
+  display:flex!important;
+  width:100%!important;
+  min-height:58px!important;
+  cursor:pointer!important;
+  pointer-events:auto!important;
+  touch-action:manipulation!important;
+  user-select:none!important;
+}
+details.homepage-folder[open]>.gonexa-content-frame,
+details.homepage-folder[open]>.homepage-folder-content{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+}
+details.homepage-folder .gonexa-content-frame iframe{
+  display:block!important;
+  width:100%!important;
+  border:0!important;
+  background:#fff!important;
+}
+</style>
+<script id="adda225-folder-tap-repair-script">
+(function(){
+  if(window.__adda225FolderTapRepair)return;
+  window.__adda225FolderTapRepair=true;
+  document.addEventListener('click',function(event){
+    const summary=event.target.closest('details.homepage-folder>summary,details.books-home-folder>summary');
+    if(!summary)return;
+    const folder=summary.parentElement;
+    if(!folder||folder.tagName!=='DETAILS')return;
+    event.preventDefault();
+    folder.open=!folder.open;
+    summary.setAttribute('aria-expanded',folder.open?'true':'false');
+    const frame=folder.querySelector(':scope > .gonexa-content-frame iframe');
+    if(folder.open&&frame){
+      const src=frame.getAttribute('src');
+      if(src&&!frame.getAttribute('data-folder-loaded')){
+        frame.setAttribute('data-folder-loaded','true');
+        frame.src=src;
+      }
+    }
+  },true);
+  document.querySelectorAll('details.homepage-folder>summary,details.books-home-folder>summary').forEach(function(summary){
+    summary.setAttribute('aria-expanded',summary.parentElement.open?'true':'false');
+  });
+})();
+</script>
+
 </body>
 
 </html>
