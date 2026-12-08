@@ -2253,8 +2253,21 @@ img,video,iframe,canvas,svg{max-width:100%}
       <textarea id="cv-experience" rows="3" placeholder="Work Experience (कंपनी, पद, अवधि और जिम्मेदारियाँ)"></textarea>
       <textarea id="cv-skills" rows="2" placeholder="Skills (comma से अलग करें)"></textarea>
       <button type="button" id="cv-generate">Resume Preview / PDF</button>
-      <div class="tool-output" id="cv-output"></div>
-      <p class="tool-muted">Resume आपके डिवाइस पर तैयार होगा; जानकारी वेबसाइट के सर्वर पर भेजी नहीं जाती।</p>
+      <div class="tool-output" id="cv-output" aria-live="polite"></div>
+      <p class="tool-muted">Resume आपके डिवाइस पर तैयार होगा; जानकारी वेबसाइट के सर्वर पर भेजी नहीं जाती। PDF के लिए Print में “Save as PDF” चुनें।</p>
+    </article>
+    <article class="tool-card" id="linkedin-helper">
+      <h3>📌 LinkedIn Profile Assistant</h3>
+      <p>अपनी जानकारी भरें और LinkedIn के लिए Professional Headline और About सेक्शन तैयार करें।</p>
+      <input id="li-name" placeholder="आपका नाम">
+      <input id="li-role" placeholder="Job Role / पद (जैसे Store Manager, BDM)">
+      <input id="li-experience" placeholder="कुल अनुभव (जैसे 10 years Retail Experience)">
+      <input id="li-skills" placeholder="Skills (Sales, Team Handling, Inventory...)">
+      <input id="li-location" placeholder="Preferred Location (Delhi NCR, Jaipur...)">
+      <button type="button" id="li-generate">Create LinkedIn Profile Text</button>
+      <div class="tool-output" id="li-output" aria-live="polite"></div>
+      <a class="tool-link-button" href="https://www.linkedin.com/" target="_blank" rel="noopener">Open LinkedIn Profile ↗</a>
+      <p class="tool-muted">यह टूल आपके लिए प्रोफाइल टेक्स्ट तैयार करता है। इसे कॉपी करके LinkedIn के Edit Profile में पेस्ट करें।</p>
     </article>
 
     <article class="tool-card" id="latest-jobs">
@@ -4849,6 +4862,56 @@ document.addEventListener('click',function(event){
  section.style.setProperty('visibility','visible','important');
  section.scrollIntoView({behavior:'smooth',block:'start'});
 },{passive:false});
+</script>
+
+
+<style id="adda225-resume-linkedin-tools">
+#resume-maker .tool-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#resume-maker input,#resume-maker textarea,#linkedin-helper input{width:100%;min-width:0;margin:6px 0;padding:12px;border:1px solid #ccd7e7;border-radius:9px;font:inherit}
+#resume-maker .tool-output,#linkedin-helper .tool-output{display:none;margin-top:12px;padding:14px;border:1px solid #dce5f2;border-radius:12px;background:#f7f9ff;color:#172b4d;overflow-wrap:anywhere}
+#resume-maker .tool-output.show,#linkedin-helper .tool-output.show{display:block}
+#resume-maker .resume-sheet{background:#fff;color:#17233d;padding:22px;border:1px solid #dbe3ef;border-radius:8px}
+#resume-maker .resume-sheet h2{margin:0 0 4px;color:#173b73}
+#resume-maker .resume-sheet h3{margin:16px 0 5px;border-bottom:1px solid #dce3ed;padding-bottom:4px}
+#resume-maker .resume-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#linkedin-helper .li-result{white-space:pre-wrap;background:#fff;padding:12px;border-radius:8px;margin:8px 0;border:1px solid #e0e7f1}
+#linkedin-helper .tool-link-button{display:inline-block;margin-top:10px;padding:11px 15px;background:#1769c2;color:#fff;border-radius:9px;text-decoration:none;font-weight:800}
+@media(max-width:600px){#resume-maker .tool-row{grid-template-columns:1fr}}
+@media print{body *{visibility:hidden!important}#resume-maker .resume-sheet,#resume-maker .resume-sheet *{visibility:visible!important}#resume-maker .resume-sheet{position:absolute;left:0;top:0;width:100%;border:0}}
+</style>
+<script id="adda225-resume-linkedin-functional">
+(function(){
+ function val(id){var el=document.getElementById(id);return el?(el.value||'').trim():''}
+ var generate=document.getElementById('cv-generate'), output=document.getElementById('cv-output');
+ if(generate&&output&&!generate.dataset.ready){
+  generate.dataset.ready='1';
+  generate.addEventListener('click',function(){
+   var name=val('cv-name'),phone=val('cv-phone'),email=val('cv-email'),city=val('cv-city'),role=val('cv-role'),summary=val('cv-summary'),education=val('cv-education'),experience=val('cv-experience'),skills=val('cv-skills');
+   if(!name||!role){output.classList.add('show');output.textContent='कृपया कम से कम अपना नाम और जिस पद के लिए आवेदन कर रहे हैं, वह भरें।';return;}
+   function section(title,text){return text?'<h3>'+title+'</h3><p>'+text.replace(/\n/g,'<br>')+'</p>':''}
+   function esc(t){return t.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+   output.innerHTML='<div class="resume-sheet"><h2>'+esc(name)+'</h2><strong>'+esc(role)+'</strong><p>'+[phone,email,city].filter(Boolean).map(esc).join(' · ')+'</p>'+section('PROFESSIONAL SUMMARY',esc(summary))+section('WORK EXPERIENCE',esc(experience))+section('EDUCATION',esc(education))+section('KEY SKILLS',esc(skills))+'</div><div class="resume-actions"><button type="button" id="cv-print-now">Print / Save as PDF</button></div>';
+   output.classList.add('show');
+   var printBtn=document.getElementById('cv-print-now');if(printBtn)printBtn.addEventListener('click',function(){window.print()});
+  });
+ }
+ var liBtn=document.getElementById('li-generate'),liOut=document.getElementById('li-output');
+ if(liBtn&&liOut&&!liBtn.dataset.ready){
+  liBtn.dataset.ready='1';
+  liBtn.addEventListener('click',function(){
+   var name=val('li-name'),role=val('li-role'),exp=val('li-experience'),skills=val('li-skills'),location=val('li-location');
+   if(!name||!role){liOut.classList.add('show');liOut.textContent='कृपया नाम और Job Role भरें।';return;}
+   var headline=role+(exp?' | '+exp:'')+(location?' | '+location:'')+' | Open to Opportunities';
+   var about='I am '+name+', a professional focused on '+role+'. '+(exp?'I bring '+exp+'. ':'')+(skills?'My key skills include '+skills+'. ':'')+(location?'I am interested in opportunities in '+location+'. ':'')+'I am committed to delivering results, learning continuously and contributing to business growth.';
+   liOut.innerHTML='<strong>LinkedIn Headline</strong><div class="li-result" id="li-headline-text"></div><button type="button" id="li-copy-headline">Copy Headline</button><strong style="display:block;margin-top:12px">About Section</strong><div class="li-result" id="li-about-text"></div><button type="button" id="li-copy-about">Copy About</button>';
+   document.getElementById('li-headline-text').textContent=headline;
+   document.getElementById('li-about-text').textContent=about;
+   liOut.classList.add('show');
+   document.getElementById('li-copy-headline').addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(headline).then(function(){this.textContent='Copied!'} .bind(this));});
+   document.getElementById('li-copy-about').addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(about).then(function(){this.textContent='Copied!'} .bind(this));});
+  });
+ }
+})();
 </script>
 
 </body>
