@@ -1771,13 +1771,13 @@ document.addEventListener('DOMContentLoaded',function(){
 <p class="iha-folder-intro">देश चुनें और उसी देश के अनुसार हिंदी पाठ, शब्दावली, वर्कशीट और टेस्ट खोलें।</p>
 <div class="iha-pricing-policy" id="iha-course-access" role="region" aria-label="Hindi International Course access">
  <div class="iha-price international"><span>📚</span><div><strong>Text Course</strong><small id="iha-text-desc">भारत में मुफ़्त · अन्य देशों में $99 USD</small></div><b id="iha-text-price">$99 USD</b></div>
- <div class="iha-price international"><span>🎬</span><div><strong>Video Course</strong><small id="iha-video-desc">भारत में मुफ़्त · अन्य देशों में $150 USD</small></div><b id="iha-video-price">$150 USD</b></div>
- <p class="iha-pricing-note" id="iha-country-message" role="status">आपका देश जाँचा जा रहा है… भारत के विद्यार्थियों के लिए दोनों कोर्स मुफ़्त हैं। भारत के बाहर डॉलर में भुगतान लागू होगा।</p>
+ <div class="iha-price international"><span>🎬</span><div><strong>Video Course</strong><small id="iha-video-desc">सभी देशों में $150 USD</small></div><b id="iha-video-price">$150 USD</b></div>
+ <p class="iha-pricing-note" id="iha-country-message" role="status">आपका देश जाँचा जा रहा है… वीडियो कोर्स का भुगतान $150 USD में लागू होगा।</p>
  <div id="iha-international-payments" hidden style="display:none;gap:10px;flex-wrap:wrap;margin:12px 0">
   <button type="button" class="revenue-cta" id="iha-buy-text">Buy Text Course · $99 USD</button>
   <button type="button" class="revenue-cta" id="iha-buy-video">Buy Video Course · $150 USD</button>
  </div>
- <div id="iha-india-free-note" hidden><b>🇮🇳 India Free Access:</b> टेक्स्ट और वीडियो कोर्स बिना भुगतान उपलब्ध हैं।</div>
+ 
 </div>
 <div id="iha-video-locked" role="region" aria-label="Video course locked">
  <span class="lock-icon">🔒</span><h3>हिंदी वीडियो कोर्स लॉक है</h3>
@@ -1884,7 +1884,7 @@ document.addEventListener('DOMContentLoaded',function(){
  }
  if(unlockBtn&&videoBtn)unlockBtn.addEventListener("click",()=>videoBtn.click());
  async function payCourse(plan,btn){
-  if(!country || country==="IN") return;
+  if (!country) { if(msg)msg.textContent="आपका देश सत्यापित नहीं हो पाया। कृपया दोबारा प्रयास करें।"; return; }
   const old=btn.textContent;btn.disabled=true;btn.textContent="Please wait…";
   try{
    const r=await fetch(base+"/api/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({plan})});
@@ -1909,21 +1909,12 @@ document.addEventListener('DOMContentLoaded',function(){
  lockVideos();
  fetch(base+"/api/create-order").then(r=>r.json()).then(async d=>{
   country=d.country||"";
-  if(d.isIndia){
-   if(msg)msg.textContent="🇮🇳 भारत में हैं: हिंदी वीडियो कोर्स मुफ्त उपलब्ध है।";
-   if(free)free.hidden=false;
-   const saved=localStorage.getItem("a225_iha_video_token");
-   if(saved){showVideos(saved);return;}
-   const accessResponse=await fetch(base+"/api/video-access",{method:"POST"});
-   const accessData=await accessResponse.json();
-   if(!accessResponse.ok||!accessData.token)throw new Error(accessData.error||"Video access नहीं मिल पाया।");
-   showVideos(accessData.token);
-  }else if(d.detected){
-   if(msg)msg.textContent="🌎 International access: Video Course $150 USD · भुगतान के बाद सभी प्लेलिस्ट और पाठ खुलेंगे।";
+  if(d.detected){
+   if(msg)msg.textContent="Video Course: $150 USD · भुगतान के बाद सभी प्लेलिस्ट और पाठ खुलेंगे।";
    if(pay){pay.hidden=false;pay.style.display="flex";}
    const saved=localStorage.getItem("a225_iha_video_token");
    if(saved)showVideos(saved);else lockVideos();
-  }else if(msg)msg.textContent="आपका देश सत्यापित नहीं हो पाया। कोर्स एक्सेस के लिए सामान्य इंटरनेट कनेक्शन से दोबारा खोलें।";
+  }else if(msg)msg.textContent="आपका देश सत्यापित नहीं हो पाया। कोर्स खरीदने के लिए सामान्य इंटरनेट कनेक्शन से दोबारा खोलें।";
  }).catch(e=>{lockVideos();if(msg)msg.textContent=e.message||"देश की जाँच अभी उपलब्ध नहीं है। सुरक्षित कोर्स एक्सेस के लिए बाद में पुनः प्रयास करें।";});
 })();
 </script>
