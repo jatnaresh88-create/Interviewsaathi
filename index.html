@@ -4347,6 +4347,41 @@ body .iha-country-grid a b{font-size:19px!important}
 }
 </style>
 
+
+<script id="adda225-hindi-folder-click-fix">
+/* Reliable tap/click handling for the International Hindi Academy folder */
+(function(){
+ function enableHindiFolder(){
+  var folder=document.getElementById('gmf-hindi-academy');
+  if(!folder || folder.dataset.clickFixReady==='1') return;
+  var summary=folder.querySelector(':scope > summary');
+  if(!summary) return;
+  folder.dataset.clickFixReady='1';
+  summary.setAttribute('role','button');
+  summary.setAttribute('tabindex','0');
+  summary.setAttribute('aria-controls','gmf-hindi-academy-content');
+  var content=folder.querySelector(':scope > .homepage-folder-content');
+  if(content) content.id='gmf-hindi-academy-content';
+  function sync(){summary.setAttribute('aria-expanded',folder.open?'true':'false');}
+  summary.addEventListener('click',function(event){
+   event.preventDefault();
+   folder.open=!folder.open;
+   sync();
+  });
+  summary.addEventListener('keydown',function(event){
+   if(event.key==='Enter'||event.key===' '){
+    event.preventDefault();
+    folder.open=!folder.open;
+    sync();
+   }
+  });
+  sync();
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',enableHindiFolder);
+ else enableHindiFolder();
+})();
+</script>
+
 </body>
 
 </html>
