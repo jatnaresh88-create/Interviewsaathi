@@ -103,8 +103,16 @@ async function verifyPayment(request, env, origin, country) {
       "raw", new TextEncoder().encode(env.RAZORPAY_KEY_SECRET),
       { name: "HMAC", hash: "SHA-256" }, false, ["verify"]
     );
+    const signatureHex = String(razorpay_signature);
+    if (!/^[0-9a-f]{64}$/i.test(signatureHex)) {
+      return json({ verified: false, error: "Invalid Razorpay signature format" }, 400, origin);
+    }
+    const signatureBytes = Uint8Array.from(
+      signatureHex.match(/.{2}/g),
+      byte => parseInt(byte, 16)
+    );
     const signatureValid = await crypto.subtle.verify(
-      "HMAC", signatureKey, fromBase64url(String(razorpay_signature)),
+      "HMAC", signatureKey, signatureBytes,
       new TextEncoder().encode(razorpay_order_id + "|" + razorpay_payment_id)
     );
     if (!signatureValid) return json({ verified: false, error: "Payment signature verification failed" }, 400, origin);
