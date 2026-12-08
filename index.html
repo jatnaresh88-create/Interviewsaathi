@@ -2563,7 +2563,7 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
  const status=document.getElementById("paymentStatus");
  const premiumBtn=document.getElementById("premiumPayBtn");
  const trialBtn=document.getElementById("trialPayBtn");
- const apiBase=location.hostname.endsWith("github.io")?"https://interviewsaathi-web.vercel.app": "";
+ const apiBase=location.hostname.endsWith("vercel.app")?"":"https://interviewsaathi-lq17w8zsb-interviewsaathi.vercel.app";
  const savedAccess=localStorage.getItem("a225_access_token");
  if(!savedAccess){
   fetch(apiBase+"/api/create-order")
@@ -2636,7 +2636,7 @@ document.addEventListener('DOMContentLoaded',function(){
  const state=document.getElementById('premiumAccessState');
  const check=document.getElementById('checkPremiumAccessBtn');
  const message=document.getElementById('paymentStatus');
- const apiBase=location.hostname.endsWith('github.io')?'https://interviewsaathi-web.vercel.app':'';
+ const apiBase=location.hostname.endsWith('vercel.app')?'':'https://interviewsaathi-lq17w8zsb-interviewsaathi.vercel.app';
  async function refresh(){
   const token=localStorage.getItem(tokenKey);
   if(!token){if(state)state.textContent='कोई सक्रिय सदस्यता नहीं है। ₹5 Trial या ₹149 Premium चुनें।';return;}
