@@ -29,7 +29,7 @@ jobs:
           node -e "for (const f of ['jobs.json','news.json','manifest.webmanifest']) { JSON.parse(require('fs').readFileSync(f,'utf8')); console.log('Valid JSON:', f); }"
       - name: Verify essential API routes
         run: |
-          node -e "const fs=require('fs'); const entry='api/[...path].js'; if(!fs.existsSync(entry)) throw new Error('Missing consolidated API entry: '+entry); const s=fs.readFileSync(entry,'utf8'); for(const route of ['create-order','verify-payment','check-access','ai-chat','health','subscribe-job-alerts']) { if(!s.includes('"'+route+'"')) throw new Error('Missing API route mapping: '+route); console.log('Found API route:',route); } for(const f of ['serverless/create-order.js','serverless/verify-payment.js','serverless/check-access.js','serverless/ai-chat.js','serverless/health.js','serverless/subscribe-job-alerts.js']) { if(!fs.existsSync(f)) throw new Error('Missing handler: '+f); }"
+          node -e "const fs=require('fs'); const entry='api/[...path].js'; if(!fs.existsSync(entry)) throw new Error('Missing consolidated API entry: '+entry); const s=fs.readFileSync(entry,'utf8'); for(const route of ['create-order','verify-payment','check-access','ai-chat','health','subscribe-job-alerts']) { if(!s.includes(route)) throw new Error('Missing API route mapping: '+route); console.log('Found API route:',route); } for(const f of ['serverless/create-order.js','serverless/verify-payment.js','serverless/check-access.js','serverless/ai-chat.js','serverless/health.js','serverless/subscribe-job-alerts.js']) { if(!fs.existsSync(f)) throw new Error('Missing handler: '+f); }"
       - name: Verify ADDA225 branding and cache refresh
         shell: bash
         run: |
