@@ -1750,6 +1750,17 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="iha-price international"><span>🌎</span><div><strong>International · अन्य देश</strong><small>Hindi International Premium</small></div><b>$30 / hour</b></div>
   <p class="iha-pricing-note">अंतरराष्ट्रीय हिंदी सामग्री के लिए Premium दर लागू होगी। भुगतान और एक्सेस सत्यापन जल्द जोड़ा जाएगा।</p>
 </div>
+<section class="iha-video-learning" aria-label="Hindi video lessons">
+ <div class="iha-video-heading">
+  <span>▶️</span><div><h3>हिंदी वीडियो पाठशाला</h3><p>हिंदी व्याकरण और भाषा सीखने के वीडियो</p></div>
+ </div>
+ <div class="iha-video-frame">
+  <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLeJWk1Bw6uGufX12EzN46OPC1-DDpKP1W" title="Hindi grammar learning video playlist" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+ </div>
+ <p class="iha-video-note">यह वीडियो प्लेलिस्ट University of British Columbia के Open Educational Resources प्रोजेक्ट में Creative Commons लाइसेंस वाली बताई गई है। वीडियो मुख्यतः अंग्रेज़ी में हैं और उनमें हिंदी के उदाहरण हैं। निर्माता को उचित श्रेय दें; किसी वीडियो का डाउनलोड या दोबारा अपलोड न करें।</p>
+ <a class="iha-video-source" href="https://www.youtube.com/playlist?list=PLeJWk1Bw6uGufX12EzN46OPC1-DDpKP1W" target="_blank" rel="noopener noreferrer">पूरी वीडियो प्लेलिस्ट YouTube पर खोलें ↗</a>
+ <p class="iha-video-credit">स्रोत: <a href="https://oerfund.open.ubc.ca/4127-2/" target="_blank" rel="noopener noreferrer">University of British Columbia · OER Fund</a></p>
+</section>
 <div class="iha-country-grid">
 <a href="hindi-academy/mauritius/"><span>🇲🇺</span><b>Mauritius · मॉरीशस</b><small>School & Heritage Hindi</small></a>
 <a href="hindi-academy/fiji/"><span>🇫🇯</span><b>Fiji · फ़िजी</b><small>Community Hindi</small></a>
@@ -4399,6 +4410,22 @@ body .iha-country-grid a b{font-size:19px!important}
  #gmf-hindi-academy .iha-country-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  #gmf-hindi-academy .iha-country-grid a{min-height:116px!important}
 }
+</style>
+
+
+<style id="adda225-hindi-video-learning-style">
+.iha-video-learning{margin:18px 0;padding:16px;border:2px solid #d9e6f7;border-radius:18px;background:linear-gradient(135deg,#f5f9ff,#fff 60%,#fff7e7);box-shadow:0 7px 20px #17345d12}
+.iha-video-heading{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.iha-video-heading>span{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#e11d2e;color:#fff;font-size:22px}
+.iha-video-heading h3{margin:0;color:#17345d;font-size:20px;font-weight:900}
+.iha-video-heading p{margin:2px 0 0;color:#64748b;font-size:14px}
+.iha-video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:13px;background:#111}
+.iha-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.iha-video-note{font-size:14px;line-height:1.6;color:#45546b;margin:12px 0 8px}
+.iha-video-source{display:inline-block;padding:9px 13px;border-radius:9px;background:#174c98;color:white!important;text-decoration:none!important;font-weight:800;font-size:14px}
+.iha-video-credit{font-size:12px;color:#64748b;margin:9px 0 0}
+.iha-video-credit a{color:#174c98;font-weight:700}
+@media(max-width:600px){.iha-video-learning{padding:12px}.iha-video-heading h3{font-size:18px}}
 </style>
 
 </body>
