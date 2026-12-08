@@ -38,7 +38,7 @@ jobs:
           grep -q 'jobAlertSubscribeForm' index.html
           grep -q 'interviewsaathi:job-alert-subscribers' api/subscribe-job-alerts.js
           grep -q 'interviewsaathi:job-alert-subscribers' api/send-job-alerts.js
-          grep -q 'api/send-job-alerts.js' <(find api -maxdepth 1 -type f -printf '%p\\n') || test -f api/send-job-alerts.js
+          test -f api/send-job-alerts.js
           if grep -RIn 'GoNexa' --include='*.html' --include='*.svg' --include='*.css' .; then
             echo 'Legacy GoNexa branding remains in public site files.'
             exit 1
