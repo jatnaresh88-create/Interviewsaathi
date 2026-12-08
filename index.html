@@ -1451,25 +1451,19 @@ html body .ref-discovery-grid{display:none!important;visibility:hidden!important
 </style>
 <script id="adda225-auth-navigation-bridge">
 document.addEventListener('DOMContentLoaded',function(){
- const signup=document.getElementById('refAuthOpen');
- const login=document.getElementById('refLoginOpen');
+ const accountButton=document.getElementById('refAuthOpen');
  const auth=document.getElementById('authOpen');
  const backdrop=document.getElementById('authBackdrop');
  const signupTab=document.getElementById('authSignupTab');
- const loginTab=document.getElementById('authLoginTab');
- if(!signup||!login||!backdrop)return;
- function openAuth(mode){
+ if(!accountButton||!backdrop)return;
+ accountButton.addEventListener('click',function(){
   backdrop.classList.add('show');
-  if(mode==='login'&&loginTab)loginTab.click();
-  else if(signupTab)signupTab.click();
- }
- signup.addEventListener('click',function(){openAuth('signup');});
- login.addEventListener('click',function(){openAuth('login');});
+  if(signupTab)signupTab.click();
+ });
  function sync(){
   const signedIn=auth&&auth.textContent.trim()==='My Account';
-  signup.textContent=signedIn?'My Account':'Sign Up';
-  login.hidden=!!signedIn;
-  signup.setAttribute('aria-label',signedIn?'Open your ADDA225 account':'Create an ADDA225 account');
+  accountButton.textContent=signedIn?'My Account':'Sign Up / Login';
+  accountButton.setAttribute('aria-label',signedIn?'Open your ADDA225 account':'Sign up or log in to ADDA225');
  }
  sync();
  if(auth)new MutationObserver(sync).observe(auth,{childList:true,characterData:true,subtree:true});
@@ -1742,8 +1736,7 @@ img,video,iframe,canvas,svg{max-width:100%}
 <div class="ref-top-actions">
 <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="youtube-nav-link" aria-label="YouTube खोलें"><svg class="youtube-logo-icon" viewBox="0 0 24 17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.5 2.7a3 3 0 0 0-2.1-2.1C19.5 0 12 0 12 0S4.5 0 2.6.6A3 3 0 0 0 .5 2.7 31 31 0 0 0 0 8.5a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 17 12 17 12 17s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 8.5a31 31 0 0 0-.5-5.8Z"/><path fill="#fff" d="m9.6 12.2 6.2-3.7-6.2-3.7z"/></svg><span>YouTube</span></a>
 <a href="#government-jobs" class="ref-bell" aria-label="Job notifications">♧</a>
-<button type="button" id="refAuthOpen" class="ref-auth-button">Sign Up</button>
-<button type="button" id="refLoginOpen" class="ref-login-button">Login</button>
+<button type="button" id="refAuthOpen" class="ref-auth-button ref-account-combined">Sign Up / Login</button>
 </div></header>
 <nav class="ref-nav" aria-label="Main navigation">
 <a href="#dashboard" class="active">⌂ Home</a>
