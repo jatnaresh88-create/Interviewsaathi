@@ -5,6 +5,12 @@
 .hindi-consonants{font-size:clamp(25px,4.5vw,32px)!important;letter-spacing:3px!important;line-height:2!important}
 @media(max-width:480px){.hindi-alphabet{font-size:30px!important;letter-spacing:4px!important}.hindi-consonants{font-size:27px!important;letter-spacing:2px!important}}
 </style></head><body><main class="wrap"><a class="back" href="../../index.html">← ADDA225 हिंदी सेक्शन पर वापस जाएँ</a><header class="hero"><div class="flag">🇫🇯</div><h1>फ़िजी · Fiji</h1><p>फ़िजी में हिंदी और फ़िजी हिंदी से परिचित शिक्षार्थियों के लिए</p><span class="tag">देश-विशेष हिंदी अध्ययन सामग्री</span></header>
+<section id="iha-text-course-gate" style="margin:20px 0;padding:20px;border:1px solid #d9c9ff;border-radius:16px;background:linear-gradient(135deg,#f8f4ff,#fff);text-align:center">
+ <div style="font-size:32px">🔐</div><h2 style="margin:6px 0;color:#173b78">International Hindi Text Course</h2>
+ <p id="iha-text-gate-message" style="color:#52627a">इस पाठ्यक्रम की सामग्री खोलने के लिए अपना $99 Text Course access verify करें।</p>
+ <a href="../../index.html#iha-international-courses" style="display:inline-block;padding:12px 18px;border-radius:10px;background:#174b9a;color:white;text-decoration:none;font-weight:800">Buy Text Course · $99</a>
+ <p style="font-size:12px;color:#64748b;margin:10px 0 0">पहले से खरीद चुके हैं? उसी browser में course access अपने-आप जाँचा जाएगा।</p>
+</section>
 <section class="section"><h2>📚 इस फोल्डर में क्या सीखेंगे?</h2><div class="grid"><article class="card"><h3>📖 विषय</h3><p>रोज़मर्रा की बातचीत, बाज़ार, परिवार और समुदाय से जुड़े शब्द और पाठ।</p></article><article class="card"><h3>🗣️ बातचीत</h3><p>रोज़मर्रा की स्थितियों में सही और विनम्र हिंदी बोलना।</p></article><article class="card"><h3>✍️ पढ़ना और लिखना</h3><p>अनुच्छेद पढ़ना, नए शब्द समझना और अपने वाक्य बनाना।</p></article><article class="card"><h3>🧠 अभ्यास और टेस्ट</h3><p>लिखित गतिविधियाँ और समझ जाँचने के लिए छोटा क्विज़।</p></article></div></section>
 <section class="section"><h2>📘 पाठ 1: रोज़मर्रा की बातचीत</h2><div class="reading"><p>बाज़ार में खरीदारी करते समय विनम्र भाषा का उपयोग करना अच्छा व्यवहार है। सामान की कीमत पूछें, मात्रा स्पष्ट बताएँ और अंत में धन्यवाद कहें। सही शब्दों का अभ्यास करने से रोज़मर्रा की बातचीत आसान हो जाती है।</p></div></section>
 <section class="section"><h2>🔤 उपयोगी हिंदी शब्दावली</h2><table class="words"><thead><tr><th>हिंदी शब्द</th><th>अर्थ और उपयोग</th></tr></thead><tbody><tr><td><strong>बातचीत</strong></td><td>आपस में बात करना</td></tr><tr><td><strong>दुकान</strong></td><td>सामान खरीदने की जगह</td></tr><tr><td><strong>कीमत</strong></td><td>किसी वस्तु का दाम</td></tr><tr><td><strong>मोलभाव</strong></td><td>दाम पर बातचीत</td></tr><tr><td><strong>यात्रा</strong></td><td>एक स्थान से दूसरे स्थान जाना</td></tr><tr><td><strong>समुद्र</strong></td><td>खारे पानी का विशाल जल-भाग</td></tr><tr><td><strong>मौसम</strong></td><td>हवा, बारिश और तापमान की स्थिति</td></tr><tr><td><strong>पड़ोसी</strong></td><td>पास में रहने वाला व्यक्ति</td></tr><tr><td><strong>मदद</strong></td><td>सहायता</td></tr><tr><td><strong>ज़रूरत</strong></td><td>आवश्यकता</td></tr><tr><td><strong>रास्ता</strong></td><td>जाने का मार्ग</td></tr><tr><td><strong>धन्यवाद</strong></td><td>आभार व्यक्त करने का शब्द</td></tr></tbody></table></section>
@@ -93,4 +99,24 @@
 <button type="button" onclick="(function(){var a=['a','a','b'],s=0;for(var i=1;i<=3;i++){var v=document.querySelector('input[name=&quot;fiji-q'+i+'&quot;]:checked');if(!v){document.getElementById('fiji-score').textContent='कृपया तीनों प्रश्नों के उत्तर चुनें।';return;}if(v.value===a[i-1])s++;}document.getElementById('fiji-score').textContent='आपका स्कोर: '+s+'/3';})()">उत्तर जाँचें</button>
 <p id="fiji-score" aria-live="polite"></p>
 </div></details>
-</section></main><footer>ADDA225 · Your Career, Our Mission.</footer></body></html>
+</section></main><footer>ADDA225 · Your Career, Our Mission.</footer><script id="iha-text-course-access-check">
+(async function(){
+ const content=[...document.querySelectorAll('main.wrap > section.section')];
+ const gate=document.getElementById('iha-text-course-gate');
+ const message=document.getElementById('iha-text-gate-message');
+ content.forEach(section=>section.hidden=true);
+ try{
+  const token=localStorage.getItem('adda225_iha_text_token');
+  if(!token)throw new Error('Text Course खरीदने के बाद इसी browser में वापस आएँ।');
+  const response=await fetch('https://interviewsaathi-lq17w8zsb-interviewsaathi.vercel.app/api/verify-course-token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,access:'iha-text'})});
+  const result=await response.json();
+  if(!response.ok||!result.valid)throw new Error(result.error||'Course access verify नहीं हो पाया।');
+  content.forEach(section=>section.hidden=false);
+  if(gate)gate.hidden=true;
+ }catch(error){
+  if(gate)gate.hidden=false;
+  if(message)message.textContent=error.message||'Course access verify नहीं हो पाया।';
+ }
+})();
+</script>
+</body></html>
