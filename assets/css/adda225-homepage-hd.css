@@ -114,3 +114,37 @@ body>header.site-header{display:none!important}
  .adda225-welcome h1{font-size:32px!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+
+/* 8 Dec 2026 reliability patch: crisp hero artwork and mobile-safe premium controls */
+.adda225-welcome-art{min-width:0!important;width:100%!important;overflow:hidden!important}
+.adda225-welcome-art img.adda225-hero-people{
+ display:block!important;width:100%!important;max-width:520px!important;height:auto!important;
+ max-height:340px!important;object-fit:contain!important;image-rendering:auto!important;
+}
+#earn-with-us{display:block!important;visibility:visible!important;opacity:1!important;scroll-margin-top:18px!important}
+#earn-with-us .revenue-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+#earn-with-us .revenue-card{min-width:0!important;overflow-wrap:anywhere!important}
+#earn-with-us #premiumPayBtn,#earn-with-us #trialPayBtn{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:48px!important;cursor:pointer!important;pointer-events:auto!important;
+}
+#earn-with-us #paymentStatus{display:block!important;overflow-wrap:anywhere!important}
+@media(max-width:760px){
+ .adda225-welcome{
+  grid-template-columns:minmax(0,1fr)!important;gap:12px!important;
+  min-height:0!important;padding:18px 14px!important;
+ }
+ .adda225-welcome-copy{width:100%!important;min-width:0!important}
+ .adda225-welcome-art{min-height:150px!important;max-height:none!important;order:2!important}
+ .adda225-welcome-art img.adda225-hero-people{
+  width:min(100%,420px)!important;max-height:245px!important;margin:0 auto!important;
+ }
+ .adda225-welcome ul{grid-template-columns:1fr!important}
+ #earn-with-us .revenue-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ #earn-with-us .revenue-card{width:100%!important;padding:14px!important}
+ #earn-with-us #premiumPayBtn,#earn-with-us #trialPayBtn{
+  display:flex!important;width:100%!important;margin:9px 0 0!important;
+ }
+ #earn-with-us #paymentStatus{font-size:14px!important;line-height:1.55!important}
+}
