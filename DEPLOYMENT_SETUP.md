@@ -64,4 +64,4 @@ After deployments, test on a real Android browser:
 
 Razorpay order creation, payment verification, recurring mandate and webhook configuration were not modified by this checklist update.
 
-Deployment retry check: API routes are consolidated under `api/[...path].js`; route handlers are stored in `serverless/`.
+Deployment check: Vercel should discover exactly one API Function, `api/[...path].js`. The individual route handlers live in `serverless/` and are imported by that catch-all; do not move them back into `api/`, or the Hobby 12-Function deployment limit can be exceeded.
