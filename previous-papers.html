@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>भारत के पुराने प्रश्नपत्र और Answer Key | GoNexa</title>
+<title>भारत के पुराने प्रश्नपत्र और Answer Key | ADDA225</title>
 <style>
 *{box-sizing:border-box}body{margin:0;padding:18px;font-family:Arial,sans-serif;background:#f4f7fc;color:#17233d;line-height:1.55}
 .wrap{max-width:1100px;margin:auto}.hero{background:linear-gradient(120deg,#142b55,#2864c7);color:white;padding:22px;border-radius:16px}.hero h1{margin:0 0 8px;font-size:25px}.hero p{margin:4px 0;color:#e5edff}.notice{background:#fff7e6;border:1px solid #f3d28a;padding:12px;border-radius:10px;margin:14px 0;font-size:13px}
@@ -26,7 +26,7 @@
     <button id="premium-refresh" type="button" disabled style="padding:11px 16px;border:1px solid #b7c5da;border-radius:8px;background:white;color:#173a70">Refresh Premium Status</button>
     <button id="premium-cancel" type="button" disabled style="padding:11px 16px;border:1px solid #b7c5da;border-radius:8px;background:white;color:#9b2424">Cancel AutoPay</button>
   </div>
-  <p style="font-size:12px;color:#64748b;margin-bottom:0">Cancellation can be scheduled from here. AutoPay starts only after your explicit mandate approval in Razorpay Checkout. This page currently lists official exam-board sources; external government PDFs remain hosted by those authorities. Only GoNexa-hosted paper files can be access-controlled by this Premium plan.</p>
+  <p style="font-size:12px;color:#64748b;margin-bottom:0">Cancellation can be scheduled from here. AutoPay starts only after your explicit mandate approval in Razorpay Checkout. This page currently lists official exam-board sources; external government PDFs remain hosted by those authorities. Only ADDA225-hosted paper files can be access-controlled by this Premium plan.</p>
 </section>
 
 <div class="tools"><input id="search" type="search" placeholder="राज्य या परीक्षा खोजें — जैसे Rajasthan, RAS, Police, Teacher"><select id="region"><option value="">सभी राज्य / क्षेत्र</option><option value="state">राज्य</option><option value="ut">केंद्रशासित प्रदेश</option><option value="central">केंद्र सरकार</option></select></div>
@@ -78,7 +78,7 @@
 <article class="card" data-region="ut"><h3>लक्षद्वीप</h3><p>Administration, Education, Police and local recruitment</p><div class="links"><a href="https://lakshadweep.gov.in/" target="_blank" rel="noopener">Official Administration</a></div></article>
 <article class="card" data-region="ut"><h3>दादरा और नगर हवेली तथा दमन और दीव</h3><p>UT Administration, Police, Education and Group C recruitment</p><div class="links"><a href="https://ddd.gov.in/" target="_blank" rel="noopener">Official Administration</a></div></article>
 </div>
-<p class="foot">GoNexa पर यह आधिकारिक स्रोतों की डायरेक्टरी है, सभी PDF की स्थानीय कॉपी नहीं। किसी परीक्षा का पेपर या Final Answer Key उपलब्ध न हो तो संबंधित आयोग की वेबसाइट पर बाद में प्रकाशित हो सकता है। परीक्षा की तैयारी में पेपर का वर्ष, शिफ्ट, भाषा और अंतिम उत्तर-कुंजी मिलाकर ही अभ्यास करें।</p>
+<p class="foot">ADDA225 पर यह आधिकारिक स्रोतों की डायरेक्टरी है, सभी PDF की स्थानीय कॉपी नहीं। किसी परीक्षा का पेपर या Final Answer Key उपलब्ध न हो तो संबंधित आयोग की वेबसाइट पर बाद में प्रकाशित हो सकता है। परीक्षा की तैयारी में पेपर का वर्ष, शिफ्ट, भाषा और अंतिम उत्तर-कुंजी मिलाकर ही अभ्यास करें।</p>
 </main>
 <script>
 const q=document.getElementById('search'),f=document.getElementById('region');
@@ -134,7 +134,7 @@ q.addEventListener('input',filter);f.addEventListener('change',filter);
    try{
      const r=await fetch(API+"/create-paper-subscription",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},body:JSON.stringify({})});
      const d=await r.json();if(!r.ok)throw new Error(d.error||"Subscription create nahi hua");
-     const checkout=new Razorpay({key:d.keyId,subscription_id:d.subscriptionId,name:"GoNexa",description:"Previous Papers Premium — ₹49 every 15 days",prefill:{email:d.email,name:d.name},theme:{color:"#2459ad"},handler:function(){say("Mandate response mil gaya. Verified webhook ke baad Premium status refresh karein.");}});
+     const checkout=new Razorpay({key:d.keyId,subscription_id:d.subscriptionId,name:"ADDA225",description:"Previous Papers Premium — ₹49 every 15 days",prefill:{email:d.email,name:d.name},theme:{color:"#2459ad"},handler:function(){say("Mandate response mil gaya. Verified webhook ke baad Premium status refresh karein.");}});
      checkout.on("payment.failed",function(){say("Payment/mandate authorisation complete nahi hua. Aap dobara try kar sakte hain.");});
      checkout.open();
    }catch(e){say(e.message);}finally{buyBtn.disabled=false;}
