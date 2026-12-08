@@ -2583,6 +2583,14 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
  const premiumBtn=document.getElementById("premiumPayBtn");
  const trialBtn=document.getElementById("trialPayBtn");
  const apiBase=location.hostname.endsWith("github.io")?"https://interviewsaathi-web.vercel.app": "";
+ const savedAccess=localStorage.getItem("a225_access_token");
+ if(savedAccess){
+  fetch(apiBase+"/api/check-access",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:savedAccess})})
+   .then(r=>r.json()).then(data=>{
+    if(data.active&&status)status.textContent=(data.plan==="trial"?"₹5 Trial active until ":"Premium active until ")+new Date(data.expiresAt).toLocaleString("en-IN");
+    else{localStorage.removeItem("a225_access_token");if(status)status.textContent="Your trial or premium access has expired. Choose a plan to continue.";}
+   }).catch(()=>{if(status)status.textContent="Payment access check is temporarily unavailable. Please retry."});
+ }
  async function startPayment(plan){
   const btn=plan==="premium_monthly"?premiumBtn:trialBtn;
   const original=btn.textContent;
@@ -2604,7 +2612,14 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
       const verifyResponse=await fetch(apiBase+"/api/verify-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(response)});
       const result=await verifyResponse.json().catch(()=>({}));
       if(!verifyResponse.ok||!result.verified)throw new Error(result.error||"Payment verification failed");
-      if(status)status.textContent="Payment verified successfully. Payment ID: "+result.paymentId+". Please keep this ID for support. Premium account access will be activated after member login and database setup.";
+      if(result.accessToken){
+       localStorage.setItem("a225_access_token",result.accessToken);
+       const accessCheck=await fetch(apiBase+"/api/check-access",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:result.accessToken})});
+       const access=await accessCheck.json().catch(()=>({}));
+       if(!accessCheck.ok||!access.active)throw new Error(access.error||"Access activation could not be confirmed");
+       if(status)status.textContent=(result.access==="trial"?"₹5 Trial activated! Premium access is active for 24 hours. ":"Premium activated for 30 days. ")+"Payment ID: "+result.paymentId;
+      }else if(status)status.textContent="Payment verified successfully. Payment ID: "+result.paymentId+".";
+      if(result.videoToken)localStorage.setItem("a225_iha_video_token",result.videoToken);
      }catch(error){if(status)status.textContent="Payment was submitted, but verification needs attention: "+error.message+". Please contact support with Payment ID "+(response.razorpay_payment_id||"");}
     },
     modal:{ondismiss:function(){if(status)status.textContent="Checkout closed. No confirmation was received.";}},
