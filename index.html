@@ -1742,8 +1742,8 @@ document.addEventListener('DOMContentLoaded',function(){
  </div>
 </details>
 
-<details class="homepage-folder adda225-hindi-folder" id="gmf-hindi-academy">
-<summary><span>🌐</span><strong>Hindi Open Content | International Hindi Academy</strong><small>7 Country Learning Folders</small><b>＋</b></summary>
+<details class="homepage-folder adda225-hindi-folder" id="gmf-hindi-academy" open>
+<summary><span>🌐</span><strong>Hindi Open Content | International Hindi Academy</strong><small>7 देशों की हिंदी सामग्री · खोलें</small><b>＋</b></summary>
 <div class="homepage-folder-content">
 <p class="iha-folder-intro">देश चुनें और उसी देश के अनुसार हिंदी पाठ, शब्दावली, वर्कशीट और टेस्ट खोलें।</p>
 <div class="iha-pricing-policy" role="note" aria-label="Hindi International Content pricing">
@@ -4348,39 +4348,60 @@ body .iha-country-grid a b{font-size:19px!important}
 </style>
 
 
-<script id="adda225-hindi-folder-click-fix">
-/* Reliable tap/click handling for the International Hindi Academy folder */
-(function(){
- function enableHindiFolder(){
-  var folder=document.getElementById('gmf-hindi-academy');
-  if(!folder || folder.dataset.clickFixReady==='1') return;
-  var summary=folder.querySelector(':scope > summary');
-  if(!summary) return;
-  folder.dataset.clickFixReady='1';
-  summary.setAttribute('role','button');
-  summary.setAttribute('tabindex','0');
-  summary.setAttribute('aria-controls','gmf-hindi-academy-content');
-  var content=folder.querySelector(':scope > .homepage-folder-content');
-  if(content) content.id='gmf-hindi-academy-content';
-  function sync(){summary.setAttribute('aria-expanded',folder.open?'true':'false');}
-  summary.addEventListener('click',function(event){
-   event.preventDefault();
-   folder.open=!folder.open;
-   sync();
-  });
-  summary.addEventListener('keydown',function(event){
-   if(event.key==='Enter'||event.key===' '){
-    event.preventDefault();
-    folder.open=!folder.open;
-    sync();
-   }
-  });
-  sync();
- }
- if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',enableHindiFolder);
- else enableHindiFolder();
-})();
-</script>
+
+
+
+<style id="adda225-hindi-academy-highlight">
+#gmf-hindi-academy{
+ position:relative!important;z-index:2!important;
+ margin:22px auto!important;padding:10px 12px 14px!important;
+ border:3px solid #efad19!important;border-radius:22px!important;
+ background:linear-gradient(135deg,#fff8df 0%,#fff 52%,#eef5ff 100%)!important;
+ box-shadow:0 10px 28px #b7790828!important;
+}
+#gmf-hindi-academy>summary{
+ min-height:76px!important;padding:16px!important;
+ border:2px solid #e7a914!important;border-radius:15px!important;
+ background:linear-gradient(100deg,#fff0bd,#fff8e8 48%,#eaf2ff)!important;
+ color:#753e00!important;cursor:pointer!important;
+ font-size:20px!important;font-weight:900!important;
+ position:relative!important;z-index:3!important;
+}
+#gmf-hindi-academy>summary>strong{
+ color:#713b00!important;font-size:21px!important;font-weight:950!important;
+}
+#gmf-hindi-academy>summary>span{
+ background:linear-gradient(135deg,#d98b00,#ffca42)!important;
+ color:#fff!important;
+}
+#gmf-hindi-academy>summary>small{
+ color:#784900!important;font-size:13px!important;font-weight:850!important;
+}
+#gmf-hindi-academy>summary>b{
+ background:#174c98!important;color:#fff!important;
+}
+#gmf-hindi-academy[open]>summary{border-radius:15px 15px 8px 8px!important}
+#gmf-hindi-academy .homepage-folder-content{padding:14px 5px 5px!important}
+#gmf-hindi-academy .iha-folder-intro{
+ color:#253d66!important;font-size:17px!important;font-weight:800!important;
+ background:#fff;border-left:5px solid #efad19;border-radius:9px;
+ padding:11px 13px;margin:0 0 14px!important;
+}
+#gmf-hindi-academy .iha-country-grid a{
+ min-height:125px!important;border-width:2px!important;
+ font-size:16px!important;position:relative!important;z-index:4!important;
+}
+#gmf-hindi-academy .iha-country-grid a b{font-size:17px!important;font-weight:900!important}
+#gmf-hindi-academy .iha-country-grid a small{font-size:13px!important;font-weight:700!important}
+@media(max-width:600px){
+ #gmf-hindi-academy{margin:16px 3px!important;padding:7px!important;border-width:2px!important}
+ #gmf-hindi-academy>summary{padding:12px 10px!important;gap:8px!important}
+ #gmf-hindi-academy>summary>strong{font-size:16px!important;line-height:1.35!important}
+ #gmf-hindi-academy>summary>small{display:block!important;font-size:10px!important;max-width:88px!important;white-space:normal!important;text-align:right}
+ #gmf-hindi-academy .iha-country-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #gmf-hindi-academy .iha-country-grid a{min-height:116px!important}
+}
+</style>
 
 </body>
 
