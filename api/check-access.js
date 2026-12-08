@@ -27,7 +27,7 @@ module.exports = function handler(req, res) {
     if (payload.access !== "premium" || !["trial", "premium"].includes(payload.plan) || !payload.paymentId || payload.country !== "IN" || !Number.isFinite(payload.exp) || payload.exp <= now) {
       return res.status(403).json({ active: false, error: "Trial or premium access has expired" });
     }
-    return res.status(200).json({ active: true, plan: payload.plan, expiresAt: new Date(payload.exp * 1000).toISOString(), paymentId: payload.paymentId });
+    return res.status(200).json({ active: true, plan: payload.plan, downloadAllowed: payload.plan === "premium", expiresAt: new Date(payload.exp * 1000).toISOString(), paymentId: payload.paymentId });
   } catch (_) {
     return res.status(400).json({ active: false, error: "Malformed access token" });
   }
