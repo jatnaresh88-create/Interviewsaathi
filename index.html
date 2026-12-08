@@ -1770,10 +1770,17 @@ img,video,iframe,canvas,svg{max-width:100%}
 <summary><span>🌐</span><strong>Hindi Open Content | International Hindi Academy</strong><small>6 देशों की हिंदी सामग्री · खोलें</small><b>＋</b></summary>
 <div class="homepage-folder-content">
 <p class="iha-folder-intro">देश चुनें और उसी देश के अनुसार हिंदी पाठ, शब्दावली, वर्कशीट और टेस्ट खोलें।</p>
-<div class="iha-country-intro" role="note">
- <strong>अपना देश चुनें</strong>
- <span>देश के अनुसार हिंदी पाठ और अभ्यास सामग्री खोलें।</span>
+<div class="iha-premium-lock" id="iha-premium-lock" role="region" aria-label="Premium Hindi courses">
+ <div class="iha-premium-lock-icon">🔒</div>
+ <div class="iha-premium-lock-copy">
+  <strong>Hindi Text Course + Video Course</strong>
+  <span>123+ वीडियो पाठ, हिंदी पाठ्य सामग्री, वर्कशीट और अभ्यास — ADDA225 Premium में उपलब्ध</span>
+ </div>
+ <span class="iha-premium-lock-tag">PREMIUM</span>
+ <p>यह सामग्री Premium सदस्यता लेने के बाद खुलेगी। अभी कोर्स लॉक है।</p>
 </div>
+<section class="iha-video-learning" id="iha-video-gate" aria-label="Hindi video course" hidden>
+</section>
 <div class="iha-country-grid">
 <a href="hindi-academy/india/"><span>🇮🇳</span><b>India · भारत</b><small>सभी पाठ मुफ़्त</small></a>
 <a href="hindi-academy/mauritius/"><span>🇲🇺</span><b>Mauritius · मॉरीशस</b><small>School & Heritage Hindi</small></a>
@@ -4861,6 +4868,11 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>
 
+<style id="iha-premium-course-lock-style">
+.iha-premium-lock{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:12px 0;padding:14px;border:1px solid #d9c9ff;border-radius:14px;background:linear-gradient(135deg,#f8f4ff,#fff);color:#202044}
+.iha-premium-lock-icon{font-size:26px}.iha-premium-lock-copy{display:grid;gap:4px}.iha-premium-lock-copy strong{font-size:15px}.iha-premium-lock-copy span{font-size:12px;line-height:1.5;color:#555477}.iha-premium-lock-tag{font-size:10px;font-weight:800;letter-spacing:.6px;background:#6b3bd2;color:#fff;padding:6px 8px;border-radius:20px}.iha-premium-lock p{grid-column:1/-1;margin:0;padding-top:8px;border-top:1px solid #e8defa;font-size:12px;color:#5c4b7c}
+@media(max-width:480px){.iha-premium-lock{grid-template-columns:auto 1fr;gap:8px;padding:12px}.iha-premium-lock-tag{grid-column:2;justify-self:start}.iha-premium-lock p{grid-column:1/-1}}
+</style>
 </body>
 
 </html>
