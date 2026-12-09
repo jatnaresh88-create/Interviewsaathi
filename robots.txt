@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jatnaresh88-create.github.io/Interviewsaathi/sitemap.xml
+Sitemap: https://adda225.jatnaresh88.workers.dev/sitemap.xml
