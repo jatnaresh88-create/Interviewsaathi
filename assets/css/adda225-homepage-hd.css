@@ -689,3 +689,36 @@ body::after{
   #adda225-top-header .ref-auth-button,
   #adda225-top-header .header-share-btn{padding:4px 5px!important;font-size:9px!important}
 }
+
+
+/* Navodaya Preparation shortcut immediately before YouTube */
+#adda225-top-header .ref-top-actions .navodaya-header-link{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 auto!important;white-space:nowrap!important;
+ padding:9px 12px!important;border:1px solid #d7e3f2!important;border-radius:11px!important;
+ background:#eef5ff!important;color:#123e72!important;
+ font:800 13px/1.15 Arial,sans-serif!important;text-decoration:none!important;
+ box-shadow:0 2px 7px #10254410!important;
+}
+#adda225-top-header .ref-top-actions .navodaya-header-link:focus-visible{
+ outline:3px solid #ffbd78!important;outline-offset:2px!important;
+}
+@media(max-width:650px){
+ #adda225-top-header .ref-top-actions .navodaya-header-link{
+  padding:8px 9px!important;font-size:12px!important;border-radius:9px!important;
+ }
+}
+@media(max-width:380px){
+ #adda225-top-header .ref-top-actions .navodaya-header-link{
+  padding:7px 7px!important;font-size:11px!important;
+ }
+}
+/* Use the exact same ADDA225 logo asset as the top header in the lower-right corner.
+   Keep it static so the old rotating logo cannot reappear. */
+body::after{
+ background-image:url("../mission-selection-adda225.svg?v=20261209-header-logo")!important;
+ background-position:center!important;background-repeat:no-repeat!important;
+ background-size:contain!important;animation:none!important;transform:none!important;
+}
+@media(prefers-reduced-motion:reduce){body::after{animation:none!important}}
+
