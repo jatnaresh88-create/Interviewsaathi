@@ -4958,7 +4958,7 @@ body button,body a.revenue-cta,body .jobs-btn{font-size:16px!important;min-heigh
   .job-resource-links a{font-size:13px}
   #about-author{width:min(100% - 24px,1380px);max-width:1380px;margin:28px auto}
   footer{margin-top:24px}
-  .payment-quick-access,#earn-with-us,.revenue-section,.ref-premium-card,.adda225-premium-panel,.iha-international-courses,.premium-nav-link,.premium-hero-cta,.adda225-premium-entry{display:none!important}
+  /* Payment UI remains enabled; do not hide payment sections on mobile. */
   .iha-course-card,.iha-buy-course{display:none!important}
   @media(max-width:900px){.adda225-home-panels{grid-template-columns:repeat(2,minmax(0,1fr))}.job-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:620px){
@@ -5006,7 +5006,7 @@ body button,body a.revenue-cta,body .jobs-btn{font-size:16px!important;min-heigh
   var duplicateLogin=document.getElementById('refAuthOpen');
   if(duplicateLogin)duplicateLogin.remove();
 
-  document.querySelectorAll('.payment-quick-access,#earn-with-us,.revenue-section,.ref-premium-card,.adda225-premium-panel,.iha-international-courses,.premium-nav-link,.premium-hero-cta,.adda225-premium-entry').forEach(function(el){el.remove();});
+  /* Payment UI cleanup disabled so Trial/Premium actions remain available. */
   var splash=document.getElementById('adda225-brand-splash');
   if(splash){splash.classList.add('is-leaving');window.setTimeout(function(){splash.remove();},650);}
 })();
