@@ -616,3 +616,76 @@ body::after{
 @media(max-width:650px){#adda225-ai-shortcut{right:9px;bottom:52px;padding:9px 11px;font-size:12px}}
 @media(prefers-reduced-motion:no-preference){#adda225-ai-shortcut{animation:adda225AiPulse 3s ease-in-out infinite}}
 @keyframes adda225AiPulse{0%,100%{box-shadow:0 5px 18px #102b5240}50%{box-shadow:0 5px 22px #3478d866}}
+
+
+/* ADDA225 compact unified brand header — final mobile/desktop override */
+#adda225-top-header{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  flex-wrap:nowrap!important;gap:12px!important;min-height:0!important;
+  padding:7px clamp(10px,2vw,24px)!important;
+  background:#fff!important;border-bottom:1px solid #e2e9f3!important;
+  box-shadow:0 2px 10px #09264b0c!important;
+}
+#adda225-top-header .search-brand-mark{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  flex:0 0 auto!important;width:92px!important;height:38px!important;
+  min-width:0!important;margin:0!important;border-radius:0!important;overflow:hidden!important;
+}
+#adda225-top-header .search-brand-mark img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;object-position:left center!important;border-radius:0!important;
+}
+#adda225-top-header .ref-search,
+#adda225-top-header .gonexa-top-google-search{
+  display:flex!important;align-items:center!important;flex:1 1 260px!important;
+  min-width:90px!important;max-width:430px!important;width:auto!important;
+  min-height:36px!important;margin:0!important;padding:2px 8px 2px 10px!important;
+  gap:6px!important;border:1px solid #dce5f2!important;border-radius:22px!important;
+  background:#f8faff!important;box-shadow:none!important;
+}
+#adda225-top-header .ref-google-logo{font-size:12px!important;line-height:1!important}
+#adda225-top-header .ref-search input{min-width:0!important;width:100%!important;min-height:28px!important;margin:0!important;padding:4px!important;font-size:13px!important}
+#adda225-top-header .ref-search button{min-height:28px!important;padding:3px 7px!important;font-size:17px!important}
+#adda225-top-header .ref-top-actions{
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  flex:0 0 auto!important;width:auto!important;gap:6px!important;margin:0!important;
+}
+#adda225-top-header .youtube-nav-link{display:inline-flex!important;align-items:center!important;gap:5px!important;padding:7px 8px!important;font-size:12px!important;white-space:nowrap!important}
+#adda225-top-header .youtube-logo-icon{width:20px!important;height:15px!important}
+#adda225-top-header .ref-bell{display:none!important}
+#adda225-top-header .ref-auth-button,
+#adda225-top-header .header-share-btn{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:34px!important;padding:7px 10px!important;margin:0!important;
+  border-radius:9px!important;font-size:12px!important;white-space:nowrap!important;
+}
+#adda225-top-header .ref-auth-button{background:#f07822!important;color:#fff!important;border:1px solid #f07822!important}
+#adda225-top-header .header-share-btn{background:#fff!important;color:#12345b!important;border:1px solid #cbd7e7!important}
+#adda225-top-header .adda225-google-corner-badge{display:none!important}
+.site-header .brand-logo img,
+#adda225-top-header .search-brand-mark img,
+#adda225-brand-splash img{
+  width:100%!important;max-width:100%!important;height:100%!important;
+  object-fit:contain!important;object-position:center!important;
+}
+#adda225-brand-splash img{width:min(38vw,180px)!important;max-height:180px!important}
+@media(max-width:760px){
+  #adda225-top-header{gap:6px!important;padding:6px 7px!important}
+  #adda225-top-header .search-brand-mark{width:68px!important;height:31px!important}
+  #adda225-top-header .ref-search,
+  #adda225-top-header .gonexa-top-google-search{flex:1 1 80px!important;min-width:70px!important;min-height:32px!important;padding:1px 5px!important;gap:3px!important}
+  #adda225-top-header .ref-google-logo{font-size:10px!important}
+  #adda225-top-header .ref-search input{font-size:11px!important;min-height:25px!important;padding:2px!important}
+  #adda225-top-header .ref-search button{font-size:15px!important;min-height:25px!important;padding:2px 4px!important}
+  #adda225-top-header .ref-top-actions{gap:3px!important}
+  #adda225-top-header .youtube-nav-link{padding:5px!important;font-size:0!important;gap:0!important}
+  #adda225-top-header .youtube-logo-icon{width:19px!important;height:14px!important}
+  #adda225-top-header .ref-auth-button,
+  #adda225-top-header .header-share-btn{min-height:29px!important;padding:5px 6px!important;font-size:10px!important;border-radius:7px!important}
+}
+@media(max-width:370px){
+  #adda225-top-header{gap:4px!important;padding:5px!important}
+  #adda225-top-header .search-brand-mark{width:58px!important;height:28px!important}
+  #adda225-top-header .ref-auth-button,
+  #adda225-top-header .header-share-btn{padding:4px 5px!important;font-size:9px!important}
+}
