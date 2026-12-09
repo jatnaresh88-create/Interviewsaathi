@@ -795,3 +795,74 @@ body::after{display:none!important;content:none!important;background:none!import
   #adda225-top-header .navodaya-header-link,
   .ref-top-actions .navodaya-header-link { font-size:13px!important; }
 }
+
+
+/* 9 Dec 2026: final phone-width header and compact navigation repair.
+   Keep the brand mark visible; fit Navodaya, YouTube and Share without clipping. */
+@media(max-width:700px){
+  #adda225-top-header{
+    display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+    align-items:center!important;justify-content:space-between!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    gap:5px!important;padding:6px 7px!important;overflow:hidden!important;
+  }
+  #adda225-top-header .search-brand-mark{
+    display:flex!important;visibility:visible!important;opacity:1!important;
+    flex:0 0 32px!important;width:32px!important;min-width:32px!important;
+    height:32px!important;margin:0!important;padding:1px!important;
+  }
+  #adda225-top-header .search-brand-mark img{
+    display:block!important;width:100%!important;height:100%!important;
+    max-width:100%!important;object-fit:contain!important;
+  }
+  #adda225-top-header .ref-top-actions{
+    display:flex!important;flex:1 1 auto!important;width:auto!important;
+    min-width:0!important;max-width:100%!important;flex-wrap:nowrap!important;
+    align-items:center!important;justify-content:flex-end!important;
+    gap:4px!important;margin:0!important;overflow:hidden!important;
+  }
+  #adda225-top-header .ref-top-actions .navodaya-header-link{
+    display:inline-flex!important;flex:1 1 0!important;width:auto!important;
+    min-width:0!important;max-width:100%!important;min-height:32px!important;
+    margin:0!important;padding:5px 4px!important;font-size:9px!important;
+    line-height:1.1!important;white-space:normal!important;text-align:center!important;
+    overflow-wrap:anywhere!important;word-break:normal!important;
+  }
+  #adda225-top-header .ref-top-actions .youtube-nav-link{
+    display:inline-flex!important;flex:0 0 auto!important;min-width:0!important;
+    gap:3px!important;padding:5px 4px!important;font-size:10px!important;
+    white-space:nowrap!important;
+  }
+  #adda225-top-header .ref-top-actions .youtube-logo-icon{
+    width:19px!important;height:14px!important;flex:0 0 19px!important;
+  }
+  #adda225-top-header .ref-top-actions .ref-share-corner,
+  #adda225-top-header .ref-top-actions .header-share-btn{
+    display:inline-flex!important;flex:0 0 auto!important;min-width:0!important;
+    min-height:32px!important;padding:5px 7px!important;font-size:10px!important;
+    white-space:nowrap!important;
+  }
+}
+@media(max-width:380px){
+  #adda225-top-header{gap:3px!important;padding:5px!important}
+  #adda225-top-header .search-brand-mark{
+    flex-basis:28px!important;width:28px!important;min-width:28px!important;height:28px!important;
+  }
+  #adda225-top-header .ref-top-actions{gap:3px!important}
+  #adda225-top-header .ref-top-actions .navodaya-header-link{
+    font-size:8px!important;padding:4px 2px!important;
+  }
+  #adda225-top-header .ref-top-actions .youtube-nav-link{font-size:9px!important;padding:4px 2px!important}
+  #adda225-top-header .ref-top-actions .youtube-logo-icon{width:17px!important;height:13px!important;flex-basis:17px!important}
+  #adda225-top-header .ref-top-actions .ref-share-corner,
+  #adda225-top-header .ref-top-actions .header-share-btn{font-size:9px!important;padding:4px 5px!important}
+}
+
+/* Keep the primary navigation compact and prevent long Hindi/English labels from overflowing. */
+@media(max-width:700px){
+  nav.ref-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:5px!important;padding:7px 8px!important;overflow:visible!important}
+  nav.ref-nav a{min-width:0!important;width:100%!important;min-height:38px!important;
+    padding:7px 5px!important;font-size:11px!important;line-height:1.2!important;
+    white-space:normal!important;text-align:center!important;overflow-wrap:anywhere!important}
+}
