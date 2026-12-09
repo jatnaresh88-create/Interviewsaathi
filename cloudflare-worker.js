@@ -202,9 +202,11 @@ export default {
       const configured = Boolean(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET);
       return json({ status: "online", service: "InterviewSaathi Razorpay", paymentConfigured: configured, country }, 200, origin);
     }
-    if (request.method === "POST" && url.pathname === "/create-order") return createOrder(request, env, origin, country);
-    if (request.method === "POST" && url.pathname === "/verify-payment") return verifyPayment(request, env, origin, country);
-    if (request.method === "POST" && url.pathname === "/check-access") return checkAccess(request, env, origin);
+    // Accept both direct Worker routes and the /api/* paths used by the website.
+    const routePath = url.pathname.replace(/^\/api(?=\/)/, "");
+    if (request.method === "POST" && routePath === "/create-order") return createOrder(request, env, origin, country);
+    if (request.method === "POST" && routePath === "/verify-payment") return verifyPayment(request, env, origin, country);
+    if (request.method === "POST" && routePath === "/check-access") return checkAccess(request, env, origin);
     return json({ error: "Route not found" }, 404, origin);
   }
 };
