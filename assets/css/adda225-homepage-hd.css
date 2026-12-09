@@ -760,3 +760,38 @@ body::after{display:none!important;content:none!important;background:none!import
 @media(prefers-reduced-motion:reduce){
  #dashboard::before{animation:none!important;transform:translate(-50%,-50%)!important}
 }
+
+
+/* 9 Dec 2026: keep Navodaya link from collapsing into a vertical strip on phones. */
+#adda225-top-header .navodaya-header-link,
+.ref-top-actions .navodaya-header-link {
+  display:inline-flex!important; align-items:center!important; justify-content:center!important;
+  flex:0 0 auto!important; width:auto!important; min-width:max-content!important;
+  max-width:100%!important; white-space:nowrap!important; word-break:keep-all!important;
+  overflow-wrap:normal!important; line-height:1.25!important; text-align:center!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:700px) {
+  #adda225-top-header .ref-top-actions,
+  .ref-top-actions {
+    display:flex!important; flex-wrap:wrap!important; align-items:center!important;
+    justify-content:center!important; gap:8px!important; min-width:0!important;
+  }
+  #adda225-top-header .navodaya-header-link,
+  .ref-top-actions .navodaya-header-link {
+    order:-1!important; flex:0 0 100%!important; width:100%!important;
+    min-width:0!important; min-height:38px!important; padding:8px 12px!important;
+    margin:0 auto 2px!important; white-space:nowrap!important;
+  }
+  .ref-top-actions > .youtube-nav-link,
+  .ref-top-actions > .ref-bell,
+  .ref-top-actions > .ref-auth-button,
+  .ref-top-actions > .ref-login-button,
+  .ref-top-actions > .header-share-btn {
+    flex:0 0 auto!important; min-width:max-content!important;
+  }
+}
+@media(max-width:380px) {
+  #adda225-top-header .navodaya-header-link,
+  .ref-top-actions .navodaya-header-link { font-size:13px!important; }
+}
