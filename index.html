@@ -5049,6 +5049,67 @@ button[id*="trial"],button[id*="premiumPay"]{display:none!important}
 
 <a id="adda225-ai-shortcut" href="#ai-assistant" aria-label="Open ADDA225 interview practice">✨ AI Practice</a>
 
+
+<style id="adda225-final-mobile-brand-fix">
+/* Final requested mobile polish: compact Google search, clearer YouTube, readable text */
+#adda225-top-header .ref-search,
+#adda225-top-header .gonexa-top-google-search{
+  width:min(100% - 24px,560px)!important;max-width:560px!important;
+  min-height:38px!important;margin:6px auto!important;padding:3px 8px 3px 12px!important;
+  border-radius:24px!important;gap:7px!important;box-shadow:0 2px 8px #09264b12!important;
+}
+#adda225-top-header .ref-google-logo{font-size:13px!important;line-height:1!important;letter-spacing:-.4px!important;flex:0 0 auto!important}
+#adda225-top-header .ref-search input{font-size:14px!important;min-height:30px!important;padding:5px 3px!important}
+#adda225-top-header .ref-search button{font-size:18px!important;padding:5px 9px!important;min-height:30px!important}
+#adda225-top-header .youtube-nav-link{gap:7px!important;padding:7px 11px!important;font-size:13px!important}
+#adda225-top-header .youtube-logo-icon{width:25px!important;height:18px!important;flex:0 0 25px!important}
+#adda225-top-header .ref-top-actions{gap:8px!important}
+#adda225-ai-shortcut{z-index:1400!important}
+body{font-size:16px!important}
+@media(max-width:760px){
+  html{font-size:16px!important}
+  body{font-size:16px!important;line-height:1.6!important}
+  #dashboard p,#dashboard li,#dashboard small,
+  #dashboard .adda225-home-panel p,#dashboard .homepage-folder-content p,
+  #dashboard .homepage-folder-content li,#dashboard .job-category-card p,
+  #dashboard .job-category-card li,#about-author p,
+  .ref-panel p,.ref-panel li,.tool-card p,.tool-card li{
+    font-size:15px!important;line-height:1.6!important
+  }
+  #dashboard h1{font-size:clamp(24px,6vw,30px)!important;line-height:1.3!important}
+  #dashboard h2,.section-title{font-size:22px!important;line-height:1.35!important}
+  #dashboard h3{font-size:18px!important;line-height:1.4!important}
+  #dashboard button,#dashboard a.button,#dashboard input,#dashboard select,
+  #dashboard textarea{font-size:15px!important}
+  #adda225-top-header{padding:5px 8px!important;gap:5px!important}
+  #adda225-top-header .ref-search,
+  #adda225-top-header .gonexa-top-google-search{
+    order:1!important;flex:1 1 100%!important;width:calc(100% - 12px)!important;
+    max-width:520px!important;margin:3px auto!important;min-height:36px!important
+  }
+  #adda225-top-header .ref-top-actions{
+    order:2!important;width:100%!important;justify-content:center!important;
+    gap:10px!important;margin:2px auto!important
+  }
+  #adda225-top-header .youtube-nav-link{font-size:14px!important;padding:7px 12px!important}
+  #adda225-top-header .youtube-logo-icon{width:28px!important;height:20px!important;flex-basis:28px!important}
+  .ref-nav a{font-size:13px!important;padding:10px 12px!important}
+  .adda225-shortcut b{font-size:14px!important}
+  .adda225-shortcut small{font-size:12px!important}
+}
+/* Small rotating ADDA225 corner mark on every page view */
+#adda225-corner-spinner{
+  position:fixed;right:12px;bottom:82px;z-index:1500;
+  width:43px;height:43px;border-radius:50%;display:grid;place-items:center;
+  background:#fff;border:2px solid #dce8f8;box-shadow:0 4px 16px #09264b30;
+  overflow:hidden;pointer-events:none;
+}
+#adda225-corner-spinner img{width:31px;height:31px;object-fit:contain;animation:adda225CornerSpin 5s linear infinite}
+@keyframes adda225CornerSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#adda225-corner-spinner img{animation:none!important}}
+@media(max-width:480px){#adda225-corner-spinner{right:9px;bottom:74px;width:39px;height:39px}#adda225-corner-spinner img{width:28px;height:28px}}
+</style>
+<div id="adda225-corner-spinner" aria-label="ADDA225" title="ADDA225"><img src="./assets/adda225-logo.svg" alt=""></div>
 </body>
 
 </html>
