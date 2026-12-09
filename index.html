@@ -1745,6 +1745,68 @@ img,video,iframe,canvas,svg{max-width:100%}
 #adda225-top-header .ref-share-corner{position:static!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;margin:0!important;padding:9px 13px!important;border-radius:10px!important;background:#fff!important;color:#174b91!important;border:1px solid #dce5f1!important;font-size:13px!important;font-weight:800!important;white-space:nowrap!important;box-shadow:0 3px 9px #10254412!important}
 @media(max-width:760px){#adda225-top-header .ref-top-actions{width:auto!important;margin-left:auto!important;justify-content:flex-end!important}#adda225-top-header .ref-share-corner{padding:8px 10px!important;font-size:11px!important}}
 </style>
+
+<style id="adda225-hindi-country-mobile-overlap-fix">
+/* Mobile-only repair for International Hindi Academy country cards */
+@media (max-width: 700px) {
+  #gmf-hindi-academy .homepage-folder-content { min-width: 0 !important; overflow: visible !important; }
+  #gmf-hindi-academy .iha-country-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-flow: row !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+  #gmf-hindi-academy .iha-country-grid > a {
+    position: static !important;
+    inset: auto !important;
+    float: none !important;
+    transform: none !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 76px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 12px !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+  #gmf-hindi-academy .iha-country-grid > a > span {
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    height: 42px !important;
+    margin: 0 !important;
+  }
+  #gmf-hindi-academy .iha-country-grid > a > b,
+  #gmf-hindi-academy .iha-country-grid > a > small {
+    display: block !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+    text-align: left !important;
+  }
+  #gmf-hindi-academy .iha-country-grid > a > b {
+    flex: 1 1 auto !important;
+    font-size: 15px !important;
+    line-height: 1.35 !important;
+  }
+  #gmf-hindi-academy .iha-country-grid > a > small {
+    flex: 0 1 42% !important;
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div id="adda225-brand-splash" role="status" aria-label="Loading Adda225"><div class="splash-inner"><img src="assets/mission-selection-adda225.svg?v=international-1" alt="Adda225 - Jobs, Interview, Exams, Skills and Career"><div class="splash-line"></div></div></div>
