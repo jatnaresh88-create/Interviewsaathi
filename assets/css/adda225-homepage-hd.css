@@ -582,3 +582,37 @@ body::after{
     width:23px!important;height:17px!important;flex-basis:23px!important;
   }
 }
+
+
+/* ADDA225 FINAL MOBILE POLISH — 09 Dec 2026 */
+@media(max-width:700px){
+  html{font-size:16px!important}
+  body{font-size:15px!important;line-height:1.6!important}
+  #adda225-top-header .ref-brand{width:clamp(160px,52vw,205px)!important;max-width:205px!important}
+  #adda225-top-header .ref-brand img{max-height:52px!important}
+  #adda225-top-header .ref-top-actions .youtube-logo-icon{width:27px!important;height:20px!important;flex-basis:27px!important}
+  .ref-hero h1{font-size:clamp(24px,6.4vw,30px)!important;line-height:1.22!important}
+  .ref-hero p,.ref-hero .ticks{font-size:15px!important;line-height:1.6!important}
+  .ref-nav a{font-size:13px!important;min-height:44px!important}
+  .ref-dashboard .card p,.ref-dashboard p,.homepage-folder-content p,
+  .job-item p,.interview-category details p{font-size:15px!important;line-height:1.65!important}
+  .ref-dashboard .card h3,.homepage-folder-content h3,
+  .interview-category h3{font-size:18px!important;line-height:1.4!important}
+  .section-title,h2{font-size:22px!important;line-height:1.35!important}
+  button,.jobs-btn,.app-action{font-size:14px!important;min-height:44px!important}
+  .gonexa-top-google-search{width:clamp(150px,44vw,205px)!important;max-width:205px!important}
+  body::after{width:34px!important;height:34px!important;right:8px!important;bottom:12px!important}
+}
+/* Floating shortcut opens the existing interview practice tool (not a fake AI chat) */
+#adda225-ai-shortcut{
+  position:fixed;right:12px;bottom:58px;z-index:9998;
+  display:flex;align-items:center;gap:7px;padding:10px 13px;
+  border:1px solid #d9e4ff;border-radius:999px;
+  background:linear-gradient(110deg,#263a91,#1475b8);color:#fff;
+  box-shadow:0 5px 18px #102b5240;font:700 13px/1.2 Arial,sans-serif;
+  text-decoration:none;cursor:pointer
+}
+#adda225-ai-shortcut:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
+@media(max-width:650px){#adda225-ai-shortcut{right:9px;bottom:52px;padding:9px 11px;font-size:12px}}
+@media(prefers-reduced-motion:no-preference){#adda225-ai-shortcut{animation:adda225AiPulse 3s ease-in-out infinite}}
+@keyframes adda225AiPulse{0%,100%{box-shadow:0 5px 18px #102b5240}50%{box-shadow:0 5px 22px #3478d866}}
