@@ -110,35 +110,19 @@
 <button type="button" onclick="(function(){var a=['a','a','b'],s=0;for(var i=1;i<=3;i++){var v=document.querySelector('input[name=&quot;usa-q'+i+'&quot;]:checked');if(!v){document.getElementById('usa-score').textContent='कृपया तीनों प्रश्नों के उत्तर चुनें।';return;}if(v.value===a[i-1])s++;}document.getElementById('usa-score').textContent='आपका स्कोर: '+s+'/3';})()">उत्तर जाँचें</button>
 <p id="usa-score" aria-live="polite"></p>
 </div></details>
-</section><section class="section adda225-shared-video-library" id="hindi-video-library" aria-label="सभी देशों के लिए साझा हिंदी वीडियो लाइब्रेरी">
-<style>
+</section><section class="section adda225-shared-video-library country-video-library" id="hindi-video-library" aria-label="देश के अनुसार हिंदी वीडियो लाइब्रेरी"><style>
 .adda225-shared-video-library .video-intro{color:#59677d;margin:0 0 14px}
 .adda225-shared-video-library .video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.adda225-shared-video-library .video-card{background:#fff;border:1px solid #dfe7f2;border-radius:15px;padding:14px;box-shadow:0 4px 14px #17345c0b}
+.adda225-shared-video-library .video-card{background:#fff;border:1px solid #dfe7f2;border-radius:15px;padding:14px;box-shadow:0 4px 14px #17345c0b;min-width:0}
 .adda225-shared-video-library .video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#e8eef8}
-.adda225-shared-video-library iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.adda225-shared-video-library iframe,.adda225-shared-video-library video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#111}
 .adda225-shared-video-library h3{font-size:19px;line-height:1.4;color:#254987;margin:10px 0 5px}
 .adda225-shared-video-library p{font-size:14px;color:#59677d;margin:4px 0}
 .adda225-shared-video-library a{color:#2459bd;font-weight:700}
-.adda225-shared-video-library .license-note{margin-top:14px;padding:12px 14px;background:#eef5ff;border-radius:10px;font-size:13px;color:#44546c}
+.adda225-shared-video-library .license-note{margin-top:12px;padding:10px 12px;background:#eef5ff;border-radius:10px;font-size:12px;color:#44546c}
+.adda225-shared-video-library .video-link-panel{min-height:220px;border-radius:10px;background:linear-gradient(135deg,#eaf2ff,#f4edff);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:18px}
+.adda225-shared-video-library .video-link-panel>span{font-size:32px;color:#2459bd}
+.adda225-shared-video-library .video-open{display:inline-block;margin-top:10px;padding:9px 13px;background:#2459bd;color:#fff!important;border-radius:9px;text-decoration:none}
 @media(max-width:620px){.adda225-shared-video-library .video-grid{grid-template-columns:1fr}.adda225-shared-video-library h3{font-size:18px}}
-</style>
-<h2>🎬 हिंदी वीडियो लाइब्रेरी · सभी देशों के लिए</h2>
-<p class="video-intro">भारत, मॉरीशस, फ़िजी, श्रीलंका, अमेरिका, यूके और ऑस्ट्रेलिया—सभी शिक्षार्थियों के लिए एक ही साझा वीडियो संग्रह। पहले पाठ पढ़ें, फिर वीडियो देखकर अभ्यास करें।</p>
-<div class="video-grid">
-<article class="video-card">
-<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/3S3up0xGe70" title="Devanagari Hindi Writing System - Sunil Bhatt UBC" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-<h3>1. देवनागरी लिपि और हिंदी लेखन सीखें</h3><p>हिंदी अक्षरों को पढ़ने और लिखने की शुरुआती समझ के लिए UBC की 28 वीडियो वाली मुक्त शैक्षिक श्रृंखला।</p><p>मूल वीडियो: <a href="https://www.youtube.com/watch?v=3S3up0xGe70" target="_blank" rel="noopener noreferrer">Sunil Bhatt · University of British Columbia</a></p>
-</article>
-<article class="video-card">
-<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/DrjV_bXrgic" title="Hindi Grammar Lecture Series with Sunil Bhatt - Introduction" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-<h3>2. हिंदी व्याकरण का परिचय</h3><p>हिंदी को दूसरी भाषा के रूप में सीखने के लिए व्याकरण पाठ्यक्रम का परिचय।</p><p>मूल वीडियो: <a href="https://www.youtube.com/watch?v=DrjV_bXrgic" target="_blank" rel="noopener noreferrer">Sunil's Hindi Channel · University of British Columbia</a></p>
-</article>
-<article class="video-card">
-<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLeJWk1Bw6uGufX12EzN46OPC1-DDpKP1W&index=2" title="Hindi Grammar Lecture Series with Sunil Bhatt - next lesson" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-<h3>3. हिंदी व्याकरण के अगले वीडियो पाठ</h3><p>परिचय के बाद अगला पाठ खोलें; UBC की Creative Commons श्रृंखला में अलग-अलग व्याकरण विषयों का अभ्यास करें।</p><p>मूल प्लेलिस्ट: <a href="https://www.youtube.com/playlist?list=PLeJWk1Bw6uGufX12EzN46OPC1-DDpKP1W" target="_blank" rel="noopener noreferrer">Sunil Bhatt · Hindi Grammar Lecture Series</a></p>
-</article>
-</div>
-<p class="license-note">लाइसेंस और क्रेडिट: पहले और दूसरे वीडियो UBC के मुक्त शैक्षिक संसाधनों से हैं। UBC ने देवनागरी लेखन की 28 वीडियो श्रृंखला और हिंदी व्याकरण की 68 वीडियो श्रृंखला को Creative Commons लाइसेंस के अंतर्गत प्रकाशित किया है। सभी मूल रचनाकारों के नाम और मूल लिंक दिए गए हैं। <a href="https://tlef.ubc.ca/files/gravity_forms/2-a6c07b736618b6525f6a58c62ab401b8/2024/05/2023-TLEF-SP-Final-Report-Bhatt-WEB.pdf#page=3" target="_blank" rel="noopener noreferrer">UBC का आधिकारिक लाइसेंस/श्रृंखला संदर्भ</a> · <a href="https://oerfund.open.ubc.ca/4127-2/" target="_blank" rel="noopener noreferrer">UBC का Creative Commons विवरण</a>।</p>
-</section></main><footer>ADDA225 · Your Career, Our Mission.</footer>
+</style><h2>🎬 🇺🇸 अमेरिका · Hindi in America वीडियो संग्रह</h2><p class="video-intro">अमेरिका में रहने वाले हिंदी वक्ताओं के वास्तविक साक्षात्कार और रोज़मर्रा की बोलचाल। University of Texas at Austin की इस वीडियो श्रृंखला का लाइसेंस CC BY है।</p><div class="video-grid"><article class="video-card"><div class="video-link-panel"><span>▶</span><h3>1. Hindi in America · वास्तविक बातचीत</h3><p>हिंदी वक्ताओं के पूरी तरह ट्रांसक्राइब किए गए साक्षात्कार; अनौपचारिक और आधुनिक बोलचाल सुनने के लिए वीडियो संग्रह खोलें।</p><a class="video-open" href="https://coerll.utexas.edu/coerll/oer/hindi-in-america-collection/" target="_blank" rel="noopener noreferrer">वीडियो संग्रह खोलें ↗</a></div><p class="license-note">स्रोत: <a href="https://coerll.utexas.edu/coerll/oer/hindi-in-america-collection/" target="_blank" rel="noopener noreferrer">COERLL · University of Texas at Austin</a> · लाइसेंस: CC BY</p></article></div><p class="license-note">लाइसेंस सूचना: वीडियो अपने मूल स्रोत से एम्बेड/लिंक किए गए हैं। उपयोग की शर्तें और श्रेय मूल स्रोत पर दिए गए हैं। CC BY-SA सामग्री के किसी संशोधित रूप को साझा करते समय समान/संगत लाइसेंस देना आवश्यक है।</p></section></main><footer>ADDA225 · Your Career, Our Mission.</footer>
 </body></html>
