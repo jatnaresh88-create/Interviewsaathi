@@ -541,3 +541,33 @@ body::after{
   pointer-events:none;
 }
 @media(max-width:650px){body::after{width:44px;height:44px;right:7px;bottom:7px}}
+
+
+/* ADDA225 9 Dec 2026: subtle rotating corner logo while browsing */
+body::after{
+  width:34px!important;height:34px!important;
+  right:9px!important;bottom:12px!important;
+  transform-origin:50% 50%!important;
+  animation:adda225CornerSpin 8s linear infinite!important;
+}
+@keyframes adda225CornerSpin{to{transform:rotate(360deg)}}
+@media(max-width:650px){
+  body::after{width:30px!important;height:30px!important;right:7px!important;bottom:9px!important}
+}
+@media(prefers-reduced-motion:reduce){body::after{animation:none!important}}
+
+/* Keep the Google search control compact: about half the previous visual width */
+.gonexa-top-google-search{
+  width:260px!important;max-width:min(260px,48vw)!important;
+  min-width:0!important;margin-left:auto!important;margin-right:12px!important;
+}
+@media(max-width:650px){
+  .gonexa-top-google-search{
+    width: min(260px,48vw)!important;
+    max-width:min(260px,48vw)!important;
+  }
+  #adda225-top-header .ref-search{
+    width:min(260px,48vw)!important;max-width:min(260px,48vw)!important;
+    min-width:0!important;flex:0 1 auto!important;
+  }
+}
