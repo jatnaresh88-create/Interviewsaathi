@@ -1,4 +1,4 @@
-const CACHE_NAME = "adda225-shell-v36";
+const CACHE_NAME = "adda225-shell-v37";
 
 const APP_SHELL = [
   "./", "./index.html", "./about.html", "./author.html", "./contact.html",
@@ -9,6 +9,7 @@ const APP_SHELL = [
   "./assets/news.js", "./assets/professional-mobile.css",
   "./assets/adda225-logo.svg", "./assets/interviewsaathi-logo.svg", "./assets/app-icon.svg",
   "./assets/adda225-students.webp",
+  "./assets/app-icon.svg",
   "./assets/css/adda225-homepage-hd.css"
 ];
 
