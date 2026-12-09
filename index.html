@@ -5100,17 +5100,7 @@ body{font-size:16px!important}
   .adda225-shortcut b{font-size:14px!important}
   .adda225-shortcut small{font-size:12px!important}
 }
-/* Small rotating ADDA225 corner mark on every page view */
-#adda225-corner-spinner{
-  position:fixed;right:12px;bottom:82px;z-index:1500;
-  width:43px;height:43px;border-radius:50%;display:grid;place-items:center;
-  background:#fff;border:2px solid #dce8f8;box-shadow:0 4px 16px #09264b30;
-  overflow:hidden;pointer-events:none;
-}
-#adda225-corner-spinner img{width:31px;height:31px;object-fit:contain;animation:adda225CornerSpin 5s linear infinite}
-@keyframes adda225CornerSpin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){#adda225-corner-spinner img{animation:none!important}}
-@media(max-width:480px){#adda225-corner-spinner{right:9px;bottom:74px;width:39px;height:39px}#adda225-corner-spinner img{width:28px;height:28px}}
+/* Standalone floating spinner removed: rotation is integrated into the ADDA225 logo SVG. */
 .adda225-google-prefix-logo{display:block!important;flex:0 0 23px!important;width:23px!important;height:23px!important;object-fit:cover!important;object-position:left center!important;border-radius:50%!important;border:1px solid #d9e5f5!important;background:#fff!important;margin-right:1px!important}
 @media(max-width:480px){.adda225-google-prefix-logo{width:21px!important;height:21px!important;flex-basis:21px!important}}
 
@@ -5132,7 +5122,7 @@ body{font-size:16px!important}
  .gonexa-top-google-search{margin:7px 12px!important;width:calc(100% - 24px)!important}
 }
 </style>
-<div id="adda225-corner-spinner" aria-label="ADDA225" title="ADDA225"><img src="./assets/adda225-logo.svg" alt=""></div>
+
 </body>
 
 </html>
