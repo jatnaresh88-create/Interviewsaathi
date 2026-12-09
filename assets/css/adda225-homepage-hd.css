@@ -420,3 +420,58 @@ html body #earn-with-us #paymentStatus{
 .adda225-trial-cta{display:block;width:100%;margin:4px 0 10px;padding:12px 14px;border:0;border-radius:24px;background:linear-gradient(100deg,#ed3f42,#f07855);color:#fff;font-size:14px;font-weight:900;box-shadow:0 5px 14px #ed3f4230;cursor:pointer}
 .adda225-trial-cta:focus-visible{outline:3px solid #172b55;outline-offset:3px}
 .adda225-trial-cta:disabled{opacity:.65;cursor:wait}
+
+
+/* ADDA225 header fixes: compact Google search, visible brand logo, reliable Private Job jump */
+#adda225-top-header .ref-brand{
+  display:flex!important;align-items:center!important;flex:0 0 auto!important;
+  width:clamp(170px,20vw,235px)!important;max-width:235px!important;
+  min-width:150px!important;margin:0!important;padding:0!important;
+}
+#adda225-top-header .ref-brand img{
+  display:block!important;width:100%!important;height:auto!important;
+  max-height:58px!important;object-fit:contain!important;
+}
+#adda225-top-header .ref-search{
+  flex:0 1 310px!important;width:min(310px,32vw)!important;
+  max-width:310px!important;min-width:190px!important;
+  min-height:40px!important;height:40px!important;padding:3px 9px!important;
+  gap:6px!important;border-radius:24px!important;
+}
+#adda225-top-header .ref-search input{
+  min-width:0!important;height:32px!important;padding:4px 2px!important;
+  font-size:13px!important;
+}
+#adda225-top-header .ref-search button{
+  flex:0 0 30px!important;width:30px!important;height:30px!important;
+  min-height:30px!important;padding:0!important;font-size:18px!important;
+}
+#private-job-section{scroll-margin-top:18px!important}
+@media(max-width:700px){
+  #adda225-top-header{
+    display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-areas:"brand actions" "search search"!important;
+    align-items:center!important;gap:8px!important;padding:9px 11px!important;
+  }
+  #adda225-top-header .ref-brand{
+    grid-area:brand!important;width:clamp(145px,48vw,190px)!important;
+    min-width:0!important;max-width:190px!important;
+  }
+  #adda225-top-header .ref-brand img{max-height:46px!important}
+  #adda225-top-header .ref-search{
+    grid-area:search!important;justify-self:center!important;
+    width:min(100%,270px)!important;max-width:270px!important;min-width:0!important;
+    height:38px!important;min-height:38px!important;margin:0!important;
+  }
+  #adda225-top-header .ref-search input{height:30px!important;font-size:12px!important}
+  #adda225-top-header .ref-search button{width:28px!important;height:28px!important;min-height:28px!important;flex-basis:28px!important}
+  #adda225-top-header .ref-top-actions{
+    grid-area:actions!important;width:auto!important;min-width:0!important;
+    justify-content:flex-end!important;gap:5px!important;
+  }
+}
+@media(max-width:380px){
+  #adda225-top-header .ref-brand{width:142px!important}
+  #adda225-top-header .ref-brand img{max-height:40px!important}
+  #adda225-top-header .ref-search{width:min(100%,245px)!important;max-width:245px!important}
+}
