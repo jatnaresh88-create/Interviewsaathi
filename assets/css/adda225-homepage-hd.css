@@ -866,3 +866,72 @@ body::after{display:none!important;content:none!important;background:none!import
     padding:7px 5px!important;font-size:11px!important;line-height:1.2!important;
     white-space:normal!important;text-align:center!important;overflow-wrap:anywhere!important}
 }
+
+
+/* ADDA225 Android/mobile: put YouTube and Share on a roomy second row. */
+@media (max-width: 700px) {
+  #adda225-top-header {
+    display:flex!important;
+    flex-direction:column!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:10px!important;
+    min-height:0!important;
+    height:auto!important;
+    padding:13px 12px 15px!important;
+    overflow:visible!important;
+  }
+  #adda225-top-header > .search-brand-mark {
+    order:0!important;
+    display:flex!important;
+    flex:0 0 44px!important;
+    width:44px!important;
+    min-width:44px!important;
+    height:44px!important;
+    margin:0 auto!important;
+  }
+  #adda225-top-header > .ref-top-actions {
+    order:1!important;
+    display:flex!important;
+    flex:0 0 auto!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0 auto!important;
+    align-items:center!important;
+    justify-content:center!important;
+    flex-wrap:wrap!important;
+    gap:12px!important;
+  }
+  #adda225-top-header .navodaya-header-link,
+  #adda225-top-header .ref-bell,
+  #adda225-top-header .ref-auth-button,
+  #adda225-top-header .ref-login-button { display:none!important; }
+  #adda225-top-header .youtube-nav-link,
+  #adda225-top-header .ref-share-corner {
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    flex:0 1 auto!important;
+    min-width:112px!important;
+    min-height:46px!important;
+    margin:0!important;
+    padding:11px 17px!important;
+    border-radius:12px!important;
+    font-size:14px!important;
+    line-height:1.2!important;
+    white-space:nowrap!important;
+    box-sizing:border-box!important;
+  }
+  #adda225-top-header .youtube-logo-icon {
+    width:24px!important;height:18px!important;flex:0 0 24px!important;
+  }
+}
+@media (max-width: 380px) {
+  #adda225-top-header { padding:12px 10px 14px!important;gap:9px!important; }
+  #adda225-top-header .youtube-nav-link,
+  #adda225-top-header .ref-share-corner {
+    min-width:106px!important;min-height:46px!important;
+    padding:11px 13px!important;font-size:13px!important;
+  }
+}
