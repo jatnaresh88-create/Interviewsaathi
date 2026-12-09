@@ -13,7 +13,7 @@ crossorigin="anonymous"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="assets/mission-selection-adda225.svg">
 <link rel="apple-touch-icon" href="assets/mission-selection-adda225.svg">
-<link rel="stylesheet" href="./assets/css/adda225-homepage-hd.css?v=20261209-final-mobile-polish-v1">
+<link rel="stylesheet" href="./assets/css/adda225-homepage-hd.css?v=20261209-compact-header-v2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -5127,6 +5127,32 @@ body{font-size:16px!important}
  .gonexa-top-google-search{margin:7px 12px!important;width:calc(100% - 24px)!important}
 }
 </style>
+
+
+<script id="adda225-unified-compact-header">
+(function(){
+  function fixHeader(){
+    var head=document.getElementById('adda225-top-header');
+    if(!head)return;
+    var logo=head.querySelector('.search-brand-mark');
+    var search=head.querySelector('.ref-search')||document.querySelector('body > .gonexa-top-google-search');
+    var actions=head.querySelector('.ref-top-actions');
+    if(search&&logo&&actions){
+      search.classList.add('gonexa-top-google-search');
+      head.insertBefore(search,actions);
+    }
+    var sameLogo='./assets/mission-selection-adda225.svg';
+    document.querySelectorAll('.search-brand-mark img,.site-header .brand-logo img,#adda225-brand-splash img').forEach(function(img){
+      img.setAttribute('src',sameLogo);
+      img.setAttribute('alt','ADDA225');
+    });
+    var oldBadge=head.querySelector('.adda225-google-corner-badge');
+    if(oldBadge)oldBadge.remove();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fixHeader,{once:true});
+  else fixHeader();
+})();
+</script>
 
 </body>
 
