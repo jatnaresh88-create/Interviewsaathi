@@ -725,3 +725,38 @@ body::after{
 
 /* User request: remove the floating logo in the bottom corner completely. */
 body::after{display:none!important;content:none!important;background:none!important;animation:none!important}
+
+
+/* ADDA225 subtle centered rotating watermark across the page */
+#dashboard{
+ position:relative!important;
+ isolation:isolate!important;
+}
+#dashboard::before{
+ content:""!important;
+ position:fixed!important;
+ left:50%!important;top:50%!important;
+ width:clamp(170px,38vw,330px)!important;
+ aspect-ratio:1/1!important;
+ height:auto!important;
+ transform:translate(-50%,-50%) rotate(0deg)!important;
+ transform-origin:center!important;
+ pointer-events:none!important;
+ z-index:-1!important;
+ opacity:.055!important;
+ background:url("../mission-selection-adda225.svg?v=center-watermark-1") center/contain no-repeat!important;
+ animation:adda225CenterWatermarkSpin 75s linear infinite!important;
+}
+@keyframes adda225CenterWatermarkSpin{
+ from{transform:translate(-50%,-50%) rotate(0deg)}
+ to{transform:translate(-50%,-50%) rotate(360deg)}
+}
+@media(max-width:650px){
+ #dashboard::before{
+  width:clamp(155px,48vw,245px)!important;
+  opacity:.05!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #dashboard::before{animation:none!important;transform:translate(-50%,-50%)!important}
+}
