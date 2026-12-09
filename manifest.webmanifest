@@ -3,8 +3,8 @@
   "name": "ADDA225 - Education, Exams & Career",
   "short_name": "ADDA225",
   "description": "ADDA225: Study material, competitive exams, jobs, interview preparation and career learning.",
-  "lang": "en-IN",
-  "start_url": "./",
+  "lang": "hi-IN",
+  "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
@@ -16,10 +16,24 @@
   ],
   "icons": [
     {
-      "src": "assets/adda225-logo.svg",
+      "src": "assets/app-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "परीक्षा तैयारी",
+      "url": "./exams.html"
+    },
+    {
+      "name": "इंटरव्यू तैयारी",
+      "url": "./interview-preparation.html"
+    },
+    {
+      "name": "नौकरियाँ",
+      "url": "./jobs.html"
     }
   ]
 }
