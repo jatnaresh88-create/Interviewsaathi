@@ -571,3 +571,14 @@ body::after{
     min-width:0!important;flex:0 1 auto!important;
   }
 }
+
+
+/* ADDA225: slightly larger YouTube logo in the top action bar */
+#adda225-top-header .ref-top-actions .youtube-logo-icon{
+  width:25px!important;height:18px!important;flex:0 0 25px!important;
+}
+@media(max-width:650px){
+  #adda225-top-header .ref-top-actions .youtube-logo-icon{
+    width:23px!important;height:17px!important;flex-basis:23px!important;
+  }
+}
