@@ -32,7 +32,6 @@ module.exports = async function handler(req, res) {
     const razorpay = new Razorpay({ key_id: keyId, key_secret: secret });
     const [order, payment] = await Promise.all([razorpay.orders.fetch(razorpay_order_id), razorpay.payments.fetch(razorpay_payment_id)]);
     const plans = {
-      "india-trial": { amount: 500, currency: "INR", country: "IN", access: "trial" },
       "india-premium-30-days": { amount: 14900, currency: "INR", country: "IN", access: "premium" },
       "international-text-course": { amount: 9900, currency: "USD", access: "text" },
       "international-video-course": { amount: 15000, currency: "USD", access: "video" }
@@ -49,13 +48,13 @@ module.exports = async function handler(req, res) {
     let videoToken = null;
     let accessToken = null;
     let courseToken = null;
-    if (plan.access === "trial" || plan.access === "premium") {
+    if (plan.access === "premium") {
       const payload = Buffer.from(JSON.stringify({
         access: "premium",
         plan: plan.access,
         paymentId: payment.id,
         country,
-        exp: Math.floor(Date.now() / 1000) + (plan.access === "trial" ? 86400 : 30 * 86400)
+        exp: Math.floor(Date.now() / 1000) + (30 * 86400)
       })).toString("base64url");
       const signature = crypto.createHmac("sha256", secret).update(payload).digest("base64url");
       accessToken = payload + "." + signature;
