@@ -18,7 +18,10 @@ jobs:
           java-version: '17'
       - uses: android-actions/setup-android@v3
         with:
-          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'        - name: Build APK
+          run: |
+            chmod +x gradlew
+            ./gradlew assembleDebug
             - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
