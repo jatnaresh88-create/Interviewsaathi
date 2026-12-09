@@ -64,7 +64,6 @@ async function createOrder(request, env, origin, country) {
   }
   const body = await request.json().catch(() => ({}));
   const plans = {
-    trial: { amount: 500, days: 1, label: "india-trial" },
     premium_monthly: { amount: 14900, days: 30, label: "india-premium-30-days" }
   };
   const plan = plans[body.plan];
@@ -125,7 +124,6 @@ async function verifyPayment(request, env, origin, country) {
       razorpayRequest(env, "/payments/" + encodeURIComponent(razorpay_payment_id))
     ]);
     const planMap = {
-      "india-trial": { amount: 500, days: 1, access: "trial" },
       "india-premium-30-days": { amount: 14900, days: 30, access: "premium" }
     };
     const plan = planMap[order.notes?.plan];
@@ -167,7 +165,7 @@ async function checkAccess(request, env, origin) {
     if (expected !== parts[1]) return json({ active: false, error: "Invalid access token signature" }, 401, origin);
     const payload = JSON.parse(new TextDecoder().decode(fromBase64url(parts[0])));
     const now = Math.floor(Date.now() / 1000);
-    if (payload.access !== "premium" || !["trial", "premium"].includes(payload.plan) ||
+    if (payload.access !== "premium" || payload.plan !== "premium" ||
         payload.country !== "IN" || !payload.paymentId || !Number.isFinite(payload.exp) || payload.exp <= now) {
       return json({ active: false, error: "Trial or premium access has expired" }, 403, origin);
     }
