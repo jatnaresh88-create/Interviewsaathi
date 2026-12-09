@@ -12,7 +12,6 @@ const handlers = {
   "razorpay-paper-webhook": require("../serverless/razorpay-paper-webhook.js"),
   "send-job-alerts": require("../serverless/send-job-alerts.js"),
   "subscribe-job-alerts": require("../serverless/subscribe-job-alerts.js"),
-  "trial-payment-link": require("../serverless/trial-payment-link.js"),
   "verify-course-token": require("../serverless/verify-course-token.js"),
   "verify-payment": require("../serverless/verify-payment.js"),
   "video-access": require("../serverless/video-access.js"),
