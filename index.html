@@ -1751,7 +1751,7 @@ img,video,iframe,canvas,svg{max-width:100%}
  </div>
 </header>
 <header class="ref-head" id="adda225-top-header">
-<a class="brand-logo ref-brand" href="index.html" aria-label="ADDA225 Home"><span class="ref-brand-name">ADDA<span class="brand-number">225</span><small class="brand-tagline-color"><span>JOB</span><i>·</i><span>EXAM</span><i>·</i><span>INTERVIEW</span><i>·</i><span>STUDY</span></small></span></a>
+<a class="brand-logo ref-brand" href="index.html" aria-label="ADDA225 Home"><img src="assets/adda225-header-logo.svg" alt="ADDA225 — Job, Exam, Interview and Study" loading="eager"></a>
 <form class="ref-search" action="https://www.google.com/search" method="get" target="_blank"><b class="ref-google-logo" aria-label="Google"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></b><input type="search" name="q" placeholder="Google पर खोजें..." aria-label="Search Google" required><button type="submit" aria-label="Search">⌕</button></form>
 <div class="ref-top-actions">
 <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="youtube-nav-link" aria-label="YouTube खोलें"><svg class="youtube-logo-icon" viewBox="0 0 24 17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.5 2.7a3 3 0 0 0-2.1-2.1C19.5 0 12 0 12 0S4.5 0 2.6.6A3 3 0 0 0 .5 2.7 31 31 0 0 0 0 8.5a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 17 12 17 12 17s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 8.5a31 31 0 0 0-.5-5.8Z"/><path fill="#fff" d="m9.6 12.2 6.2-3.7-6.2-3.7z"/></svg><span>YouTube</span></a>
@@ -1762,7 +1762,7 @@ img,video,iframe,canvas,svg{max-width:100%}
 <a href="#dashboard" class="active">⌂ Home</a>
 <a href="#study-practice-main">▤ Study Material⌄</a>
 <a href="#government-jobs">🏛 Sarkari Job</a>
-<a href="#jobs">▣ Private Job</a>
+<a href="#private-job-section" onclick="document.getElementById('private-job-section')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">▣ Private Job</a>
 <a href="#interview-library">♟ Interview⌄</a>
 <a href="#about-author" class="about-author-nav">👤 About Author</a>
 </nav>
@@ -2390,7 +2390,7 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
 <div class="hero-search"><input id="siteSearch" type="search" placeholder="Search jobs or interview categories..." aria-label="Search categories"><button type="button" onclick="document.getElementById('jobs').scrollIntoView({behavior:'smooth'})">Search Jobs</button></div></section>
 <div class="container">
 
-<section class="job-explorer" aria-labelledby="jobs">
+<section class="job-explorer" id="private-job-section" aria-labelledby="jobs">
   <div class="job-explorer-heading">
     <div><span class="job-eyebrow">ADDA225 CAREERS</span><h2 class="section-title" id="jobs">Find your next opportunity</h2><p>Search career categories and explore verified recruitment sources.</p></div>
     <span class="job-open-tag">Explore jobs <b>↗</b></span>
