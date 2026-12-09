@@ -13,7 +13,9 @@ function json(data, status = 200, origin = "") {
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type"
   };
-  if (ALLOWED_ORIGINS.has(origin)) {
+  // The payment API does not use cookies; allow the hosted site and Android WebView
+  // to call it even when the app origin changes between GitHub Pages and WebView.
+  if (origin && (origin === "null" || /^https:\/\//i.test(origin))) {
     headers["Access-Control-Allow-Origin"] = origin;
     headers["Vary"] = "Origin";
   }
@@ -192,13 +194,13 @@ export default {
         "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
         "Access-Control-Allow-Headers": "Content-Type"
       });
-      if (ALLOWED_ORIGINS.has(origin)) {
+      if (origin && (origin === "null" || /^https:\/\//i.test(origin))) {
         headers.set("Access-Control-Allow-Origin", origin);
         headers.set("Vary", "Origin");
       }
       return new Response(null, { status: 204, headers });
     }
-    if (request.method === "GET" && url.pathname === "/") {
+    if (request.method === "GET" && (url.pathname === "/" || url.pathname === "/health" || url.pathname === "/api/health")) {
       const configured = Boolean(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET);
       return json({ status: "online", service: "InterviewSaathi Razorpay", paymentConfigured: configured, country }, 200, origin);
     }
