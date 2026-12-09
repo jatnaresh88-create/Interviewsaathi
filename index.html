@@ -5181,8 +5181,13 @@ footer{padding:28px 16px!important}
         method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({plan:'trial'})
       });
-      const order=await orderResponse.json().catch(()=>({}));
-      if(!orderResponse.ok||!order.orderId)throw new Error(order.error||'₹5 Trial order नहीं बन पाया।');
+      const responseText=await orderResponse.text();
+      let order={};
+      try{order=JSON.parse(responseText);}catch{}
+      if(!orderResponse.ok||!order.orderId){
+        const detail=order.error||(responseText.trim()?responseText.trim().slice(0,180):'खाली जवाब');
+        throw new Error('Payment server ('+orderResponse.status+'): '+detail);
+      }
       await loadCheckout();
       const checkout=new Razorpay({
         key:order.keyId,amount:order.amount,currency:order.currency,
@@ -5518,6 +5523,6 @@ body{font-size:16px!important}
 }
 </style>
 
-<script src="./assets/js/pwa-install.js?v=20261209"></script>
+<script src="./assets/js/pwa-install.js?v=20261209-fix1"></script>
 </body>
 </html>
