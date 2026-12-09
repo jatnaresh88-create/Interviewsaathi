@@ -1747,62 +1747,40 @@ img,video,iframe,canvas,svg{max-width:100%}
 </style>
 
 <style id="adda225-hindi-country-mobile-overlap-fix">
-/* Mobile-only repair for International Hindi Academy country cards */
+/* Mobile country cards: flag on the left, readable title and subtitle stacked on the right. */
 @media (max-width: 700px) {
-  #gmf-hindi-academy .homepage-folder-content { min-width: 0 !important; overflow: visible !important; }
+  #gmf-hindi-academy .homepage-folder-content { min-width:0!important; overflow:visible!important; }
   #gmf-hindi-academy .iha-country-grid {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    grid-auto-flow: row !important;
-    gap: 10px !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    overflow: visible !important;
+    display:grid!important; grid-template-columns:minmax(0,1fr)!important;
+    grid-auto-flow:row!important; gap:10px!important; width:100%!important;
+    min-width:0!important; overflow:visible!important;
   }
   #gmf-hindi-academy .iha-country-grid > a {
-    position: static !important;
-    inset: auto !important;
-    float: none !important;
-    transform: none !important;
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    gap: 10px !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    min-height: 76px !important;
-    height: auto !important;
-    margin: 0 !important;
-    padding: 12px !important;
-    white-space: normal !important;
-    overflow: visible !important;
-    box-sizing: border-box !important;
+    position:static!important; inset:auto!important; float:none!important; transform:none!important;
+    display:grid!important; grid-template-columns:44px minmax(0,1fr)!important;
+    grid-template-rows:auto auto!important; align-items:center!important;
+    column-gap:12px!important; row-gap:3px!important;
+    width:100%!important; min-width:0!important; min-height:76px!important; height:auto!important;
+    margin:0!important; padding:12px 14px!important; white-space:normal!important;
+    overflow:visible!important; box-sizing:border-box!important;
   }
   #gmf-hindi-academy .iha-country-grid > a > span {
-    flex: 0 0 42px !important;
-    width: 42px !important;
-    height: 42px !important;
-    margin: 0 !important;
-  }
-  #gmf-hindi-academy .iha-country-grid > a > b,
-  #gmf-hindi-academy .iha-country-grid > a > small {
-    display: block !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    overflow-wrap: anywhere !important;
-    word-break: normal !important;
-    text-align: left !important;
+    grid-column:1!important; grid-row:1 / span 2!important;
+    display:grid!important; place-items:center!important;
+    width:42px!important; height:42px!important; margin:0!important; flex:none!important;
+    font-size:30px!important;
   }
   #gmf-hindi-academy .iha-country-grid > a > b {
-    flex: 1 1 auto !important;
-    font-size: 15px !important;
-    line-height: 1.35 !important;
+    grid-column:2!important; grid-row:1!important; display:block!important;
+    min-width:0!important; max-width:100%!important; margin:0!important;
+    font-size:16px!important; line-height:1.35!important; text-align:left!important;
+    white-space:normal!important; overflow-wrap:break-word!important; word-break:normal!important;
   }
   #gmf-hindi-academy .iha-country-grid > a > small {
-    flex: 0 1 42% !important;
-    font-size: 12px !important;
-    line-height: 1.35 !important;
+    grid-column:2!important; grid-row:2!important; display:block!important;
+    min-width:0!important; max-width:100%!important; margin:0!important;
+    font-size:12px!important; line-height:1.35!important; text-align:left!important;
+    white-space:normal!important; overflow-wrap:anywhere!important; word-break:normal!important;
   }
 }
 </style>
