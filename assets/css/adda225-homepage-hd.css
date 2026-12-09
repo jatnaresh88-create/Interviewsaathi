@@ -475,3 +475,38 @@ html body #earn-with-us #paymentStatus{
   #adda225-top-header .ref-brand img{max-height:40px!important}
   #adda225-top-header .ref-search{width:min(100%,245px)!important;max-width:245px!important}
 }
+
+
+/* ADDA225 finishing touches: rotating loading mark and compact corner Google search */
+#adda225-brand-splash img{
+  width:min(72vw,420px)!important;
+  margin:0 auto!important;
+  transform-origin:50% 50%;
+  animation:adda225LogoSpin 2.4s linear infinite;
+}
+@keyframes adda225LogoSpin{to{transform:rotate(360deg)}}
+#adda225-brand-splash.is-leaving img{animation:none}
+@media(prefers-reduced-motion:reduce){#adda225-brand-splash img{animation:none!important}}
+.gonexa-top-google-search{
+  width:min(250px,calc(100% - 24px))!important;
+  max-width:250px!important;
+  min-height:34px!important;
+  margin:6px 16px 6px auto!important;
+  padding:2px 7px!important;
+  gap:5px!important;
+  border-radius:22px!important;
+  box-shadow:0 2px 8px #09264b10!important;
+}
+.gonexa-top-google-search .ref-google-logo{font-size:11px!important;letter-spacing:-.6px!important}
+.gonexa-top-google-search input{font-size:11px!important;padding:5px 3px!important}
+.gonexa-top-google-search button{font-size:10px!important;padding:5px 8px!important}
+@media(max-width:650px){
+  .gonexa-top-google-search{
+    width:190px!important;max-width:calc(100% - 24px)!important;
+    min-height:30px!important;height:30px!important;
+    margin:5px 12px 5px auto!important;padding:1px 6px!important;
+  }
+  .gonexa-top-google-search .ref-google-logo{font-size:10px!important}
+  .gonexa-top-google-search input{font-size:10px!important;padding:4px 2px!important}
+  .gonexa-top-google-search button{font-size:9px!important;padding:4px 7px!important}
+}
