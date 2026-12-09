@@ -5524,5 +5524,33 @@ body{font-size:16px!important}
 </style>
 
 <script src="./assets/js/pwa-install.js?v=20261209-fix1"></script>
+
+<!-- ADDA225 launch mode: hide the ₹5 trial checkout; monthly premium can remain separate. -->
+<style id="adda225-disable-five-rupee-trial">
+  #adda225-trial-offer,
+  #trialPayBtn,
+  #adda225-premium-entry,
+  .payment-quick-access { display:none!important; }
+</style>
+<script id="adda225-disable-five-rupee-trial-script">
+(function(){
+  function removeFiveRupeeTrialLinks(){
+    document.querySelectorAll('a,button').forEach(function(el){
+      var label=(el.innerText||el.textContent||'').replace(/\\s+/g,' ').trim();
+      if(/₹\\s*5|5\\s*रुपये|five.?rupee|₹5 Trial/i.test(label)){
+        if(el.id==='premiumPayBtn') return;
+        el.remove();
+      }
+    });
+    var trial=document.getElementById('adda225-trial-offer');
+    if(trial) trial.remove();
+    var quick=document.querySelectorAll('.payment-quick-access');
+    quick.forEach(function(el){el.remove();});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',removeFiveRupeeTrialLinks,{once:true});
+  else removeFiveRupeeTrialLinks();
+})();
+</script>
+
 </body>
 </html>
