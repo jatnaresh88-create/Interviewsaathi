@@ -5154,6 +5154,60 @@ body{font-size:16px!important}
 })();
 </script>
 
+
+<!-- ADDA225 final header cleanup: remove Google search UI and keep one compact brand mark at the right corner. -->
+<style id="adda225-final-google-removal-and-logo">
+  #adda225-top-header{display:flex!important;align-items:center!important;gap:12px!important}
+  #adda225-top-header .ref-search,
+  #adda225-top-header .gonexa-top-google-search,
+  .google-search-panel,
+  .gonexa-universal-search,
+  .pd-quickbar .pd-google,
+  .pd-quickbar{display:none!important}
+  #adda225-top-header .search-brand-mark{
+    order:99!important;display:flex!important;align-items:center!important;justify-content:center!important;
+    flex:0 0 48px!important;width:48px!important;height:48px!important;margin:0 0 0 auto!important;
+    padding:2px!important;border:1px solid #dce5f0!important;border-radius:12px!important;
+    background:#fff!important;box-shadow:0 2px 8px #09264b12!important;overflow:hidden!important
+  }
+  #adda225-top-header .search-brand-mark img{
+    display:block!important;width:100%!important;height:100%!important;max-width:none!important;
+    object-fit:contain!important;animation:none!important;transform:none!important
+  }
+  #adda225-top-header .ref-top-actions{order:1!important;margin-left:auto!important}
+  @media(max-width:700px){
+    #adda225-top-header{gap:8px!important;padding:8px 10px!important;flex-wrap:nowrap!important}
+    #adda225-top-header .search-brand-mark{flex-basis:40px!important;width:40px!important;height:40px!important;margin-left:0!important}
+    #adda225-top-header .ref-top-actions{gap:6px!important;margin-left:auto!important}
+  }
+</style>
+<script id="adda225-final-google-removal">
+(function(){
+  function cleanup(){
+    var header=document.getElementById('adda225-top-header');
+    if(header){
+      var logo=header.querySelector('.search-brand-mark');
+      var actions=header.querySelector('.ref-top-actions');
+      var search=header.querySelector('.ref-search');
+      if(search)search.remove();
+      if(logo && actions){ header.appendChild(actions); header.appendChild(logo); }
+    }
+    document.querySelectorAll(
+      '.google-search-panel,.gonexa-universal-search,.pd-quickbar .pd-google,.gonexa-top-google-search,form[action*="google.com/search"]'
+    ).forEach(function(el){el.remove();});
+    document.querySelectorAll('.adda225-google-corner-badge,.adda225-google-prefix-logo').forEach(function(el){el.remove();});
+    document.querySelectorAll('#adda225-top-header .search-brand-mark img,.site-header .brand-logo img,#adda225-brand-splash img').forEach(function(img){
+      img.src='./assets/mission-selection-adda225.svg';
+      img.alt='ADDA225';
+      img.style.animation='none';
+      img.style.transform='none';
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cleanup,{once:true});
+  else cleanup();
+})();
+</script>
+
 </body>
 
 </html>
