@@ -1792,6 +1792,25 @@ img,video,iframe,canvas,svg{max-width:100%}
 }
 </style>
 
+
+<style id="adda225-responsive-photo-final">
+/* Desktop: keep the student photo visible as a clear image on the right. */
+@media (min-width:681px){
+ .adda225-welcome{position:relative!important;grid-template-columns:minmax(0,1.15fr) minmax(220px,.85fr)!important;overflow:hidden!important}
+ .adda225-welcome-copy{position:relative!important;z-index:2!important}
+ .adda225-welcome-art{position:relative!important;display:flex!important;min-width:0!important;min-height:245px!important;height:100%!important;align-items:center!important;justify-content:center!important;z-index:1!important;overflow:hidden!important}
+ .adda225-hero-people{display:block!important;width:100%!important;height:100%!important;max-height:285px!important;object-fit:cover!important;object-position:center!important;border-radius:14px!important}
+}
+/* Mobile: reuse the same photo as a soft blurred background, not a separate column. */
+@media (max-width:680px){
+ .adda225-welcome{position:relative!important;display:block!important;min-height:0!important;grid-template-columns:1fr!important;overflow:hidden!important;padding:16px 14px!important}
+ .adda225-welcome:before{content:""!important;position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important;background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.90) 58%,rgba(255,255,255,.72) 100%)!important}
+ .adda225-welcome-copy{position:relative!important;z-index:2!important;max-width:100%!important}
+ .adda225-welcome-art{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;z-index:0!important;opacity:.28!important;filter:blur(2px)!important;overflow:hidden!important;pointer-events:none!important}
+ .adda225-hero-people{display:block!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:65% center!important;border-radius:0!important;box-shadow:none!important}
+}
+</style>
+
 </head>
 <body>
 <div id="adda225-brand-splash" role="status" aria-label="Loading Adda225"><div class="splash-inner"><img src="assets/mission-selection-adda225.svg?v=international-1" alt="Adda225 - Jobs, Interview, Exams, Skills and Career"><div class="splash-line"></div></div></div>
