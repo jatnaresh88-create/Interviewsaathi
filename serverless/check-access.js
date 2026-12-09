@@ -4,7 +4,8 @@ const allowedOrigins = new Set([
   "https://jatnaresh88-create.github.io",
   "https://interviewsaathi-web.vercel.app",
   "https://interviewsaathi-lq17w8zsb-interviewsaathi.vercel.app",
-  "https://interviewsaathi.jatnaresh88.workers.dev"
+  "https://interviewsaathi.jatnaresh88.workers.dev",
+  "https://adda225.jatnaresh88.workers.dev"
 ]);
 
 module.exports = function handler(req, res) {
@@ -25,8 +26,8 @@ module.exports = function handler(req, res) {
   try {
     const payload = JSON.parse(Buffer.from(parts[0], "base64url").toString("utf8"));
     const now = Math.floor(Date.now() / 1000);
-    if (payload.access !== "premium" || !["trial", "premium"].includes(payload.plan) || !payload.paymentId || payload.country !== "IN" || !Number.isFinite(payload.exp) || payload.exp <= now) {
-      return res.status(403).json({ active: false, error: "Trial or premium access has expired" });
+    if (payload.access !== "premium" || payload.plan !== "premium" || !payload.paymentId || payload.country !== "IN" || !Number.isFinite(payload.exp) || payload.exp <= now) {
+      return res.status(403).json({ active: false, error: "Premium access has expired" });
     }
     return res.status(200).json({ active: true, plan: payload.plan, downloadAllowed: payload.plan === "premium", expiresAt: new Date(payload.exp * 1000).toISOString(), paymentId: payload.paymentId });
   } catch (_) {
