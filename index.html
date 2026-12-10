@@ -5268,7 +5268,7 @@ body{font-size:16px!important}
       if(logo && actions){ header.appendChild(actions); header.appendChild(logo); }
     }
     document.querySelectorAll(
-      '.google-search-panel,.gonexa-universal-search,.pd-quickbar .pd-google,.gonexa-top-google-search,form[action*="google.com/search"]'
+      '.gonexa-universal-search,.pd-quickbar .pd-google,.gonexa-top-google-search,form[action*="google.com/search"]'
     ).forEach(function(el){el.remove();});
     document.querySelectorAll('.adda225-google-corner-badge,.adda225-google-prefix-logo').forEach(function(el){el.remove();});
     document.querySelectorAll('#adda225-top-header .search-brand-mark img,.site-header .brand-logo img,#adda225-brand-splash img').forEach(function(img){
@@ -5577,3 +5577,28 @@ body{font-size:16px!important}
   else setupTrialGate();
 })();
 </script>
+
+
+<style id="adda225-center-logo-final-visible">
+/* Keep the center ADDA225 logo panel visible and prominent. */
+.google-search-panel{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;width:min(94%,760px)!important;max-width:760px!important;
+ min-height:130px!important;margin:26px auto!important;padding:22px 18px!important;
+ background:#fff!important;border:2px solid #d9e4f3!important;border-radius:20px!important;
+ box-shadow:0 10px 28px #09264b20!important;text-align:center!important;
+}
+.google-search-panel .google-brand{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ align-items:center!important;justify-content:center!important;gap:12px!important;
+}
+.google-search-panel img.adda225-google-logo{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:min(78vw,320px)!important;height:auto!important;max-height:110px!important;
+ object-fit:contain!important;margin:0 auto!important;
+}
+@media(max-width:600px){
+ .google-search-panel{width:calc(100% - 24px)!important;margin:18px auto!important;padding:18px 12px!important}
+ .google-search-panel img.adda225-google-logo{width:min(82vw,270px)!important;max-height:95px!important}
+}
+</style>
