@@ -4684,7 +4684,7 @@ document.addEventListener('DOMContentLoaded',function(){
     entry=document.createElement('a');
     entry.id='adda225-premium-entry';
     entry.href='#earn-with-us';
-    entry.textContent='👑 Premium Access · ₹5 Trial';
+    entry.textContent='👑 Premium Access · ₹149 / 30 दिन';
   }
   /* Put the link in the visible header. The old .site-header is hidden by the
      current homepage stylesheet, so appending there made the Premium link invisible. */
@@ -5131,95 +5131,88 @@ footer{padding:28px 16px!important}
 </style>
 
 
-<!-- ADDA225 ₹5 one-day India trial: show trial checkout; keep the monthly plan separate. -->
-<style id="adda225-trial-offer-style">
-#adda225-trial-offer{display:block!important;max-width:1180px;margin:18px auto;padding:18px 20px;border:1px solid #f4c7a6;border-radius:18px;background:linear-gradient(120deg,#fff7ef,#fff 58%,#f4f7ff);box-shadow:0 7px 22px #102b5812}
-#adda225-trial-offer .trial-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-#adda225-trial-offer h2{margin:0 0 5px;color:#102b55;font-size:22px}
-#adda225-trial-offer p{margin:4px 0;color:#52627a;font-size:14px;line-height:1.55}
-#adda225-trial-offer .trial-price{color:#e65c19;font-size:28px;font-weight:950}
-#adda225-trial-offer button{min-height:48px;padding:12px 22px;border:0;border-radius:12px;background:linear-gradient(100deg,#e85d22,#f39a25);color:#fff;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 5px 14px #e85d2233}
-#adda225-trial-offer button:disabled{opacity:.65;cursor:wait}
-#adda225-trial-status{min-height:22px;margin-top:9px!important;font-weight:700;overflow-wrap:anywhere}
-@media(max-width:650px){#adda225-trial-offer{margin:12px 10px;padding:15px}#adda225-trial-offer .trial-inner{display:block}#adda225-trial-offer button{width:100%;margin-top:10px}#adda225-trial-offer h2{font-size:20px}}
-</style>
-<section id="adda225-trial-offer" aria-label="ADDA225 five rupee trial">
-  <div class="trial-inner">
-    <div>
-      <h2>🎓 ADDA225 Premium Trial</h2>
-      <p>सिर्फ ₹5 में 1 दिन का Premium Trial शुरू करें। भुगतान Razorpay के सुरक्षित Checkout से होगा।</p>
-      <span class="trial-price">₹5 <small style="font-size:13px;color:#64748b;font-weight:700">/ 1 दिन</small></span>
-    </div>
-    <button type="button" id="adda225-start-trial">₹5 Trial शुरू करें →</button>
+<!-- ADDA225 Premium monthly payment: ₹149 for 30 days. -->
+<section class="container revenue-section" id="earn-with-us" aria-labelledby="adda225-premium-title">
+  <div class="revenue-grid" style="grid-template-columns:minmax(0,1fr)">
+    <article class="revenue-card">
+      <span class="revenue-pill">ADDA225 PREMIUM</span>
+      <h2 id="adda225-premium-title">Unlock Premium Access</h2>
+      <p>Jobs, interview preparation and premium learning resources का पूरा access पाएं।</p>
+      <p style="font-size:30px;font-weight:900;color:#173f82;margin:10px 0">₹149 <small style="font-size:14px;font-weight:600;color:#64748b">/ 30 दिन</small></p>
+      <button type="button" id="adda225-premium-pay" style="width:100%;min-height:50px">Pay ₹149 with Razorpay →</button>
+      <p id="adda225-payment-status" role="status" aria-live="polite" class="revenue-note">भुगतान Razorpay के सुरक्षित Checkout से होगा। बटन दबाने पर Order पहले सर्वर पर बनाया जाएगा।</p>
+    </article>
   </div>
-  <p id="adda225-trial-status" role="status" aria-live="polite">यह Trial भारत में उपलब्ध है। भुगतान पूरा होने के बाद 1 दिन का access मिलेगा।</p>
 </section>
-<script id="adda225-trial-checkout">
+<script id="adda225-premium-monthly-checkout">
 (function(){
   const API='https://adda225.jatnaresh88.workers.dev/api';
-  const button=document.getElementById('adda225-start-trial');
-  const status=document.getElementById('adda225-trial-status');
-  if(!button||!status)return;
+  const button=document.getElementById('adda225-premium-pay');
+  const status=document.getElementById('adda225-payment-status');
+  if(!button||!status||button.dataset.ready)return;
+  button.dataset.ready='1';
   function say(message){status.textContent=message;}
   function loadCheckout(){
     if(window.Razorpay)return Promise.resolve();
     return new Promise((resolve,reject)=>{
       const existing=document.querySelector('script[data-adda225-razorpay]');
-      if(existing){existing.addEventListener('load',resolve,{once:true});existing.addEventListener('error',reject,{once:true});return;}
+      if(existing){
+        existing.addEventListener('load',resolve,{once:true});
+        existing.addEventListener('error',()=>reject(new Error('Razorpay Checkout लोड नहीं हो पाया।')),{once:true});
+        return;
+      }
       const script=document.createElement('script');
       script.src='https://checkout.razorpay.com/v1/checkout.js';
       script.async=true;script.dataset.adda225Razorpay='true';
-      script.onload=resolve;script.onerror=()=>reject(new Error('Razorpay Checkout लोड नहीं हो पाया।'));
+      script.onload=resolve;
+      script.onerror=()=>reject(new Error('Razorpay Checkout लोड नहीं हो पाया।'));
       document.head.appendChild(script);
     });
   }
   button.addEventListener('click',async()=>{
     button.disabled=true;
-    say('Razorpay Checkout तैयार हो रहा है…');
+    say('Secure payment order बनाया जा रहा है…');
     try{
-      const orderResponse=await fetch(API+'/create-order',{
+      const response=await fetch(API+'/create-order',{
         method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({plan:'trial'})
+        body:JSON.stringify({plan:'premium_monthly'})
       });
-      const responseText=await orderResponse.text();
-      let order={};
-      try{order=JSON.parse(responseText);}catch{}
-      if(!orderResponse.ok||!order.orderId){
-        const detail=order.error||(responseText.trim()?responseText.trim().slice(0,180):'खाली जवाब');
-        throw new Error('Payment server ('+orderResponse.status+'): '+detail);
+      const raw=await response.text();
+      let order={};try{order=JSON.parse(raw);}catch{}
+      if(!response.ok||!order.orderId||!order.keyId||order.amount!==14900){
+        throw new Error(order.error||('Order create नहीं हुआ (HTTP '+response.status+').'));
       }
       await loadCheckout();
       const checkout=new Razorpay({
         key:order.keyId,amount:order.amount,currency:order.currency,
-        name:'ADDA225',description:'₹5 Premium Trial — 1 day',
-        order_id:order.orderId,
-        theme:{color:'#e85d22'},
+        name:'ADDA225',description:'Premium Access — 30 days',
+        order_id:order.orderId,theme:{color:'#2459bd'},
         handler:async function(payment){
-          say('भुगतान मिला है। सुरक्षित रूप से सत्यापित किया जा रहा है…');
+          say('Payment मिला है। Razorpay से सुरक्षित verification हो रही है…');
           try{
             const verifyResponse=await fetch(API+'/verify-payment',{
               method:'POST',headers:{'Content-Type':'application/json'},
               body:JSON.stringify(payment)
             });
             const verified=await verifyResponse.json().catch(()=>({}));
-            if(!verifyResponse.ok||!verified.verified||!verified.accessToken)throw new Error(verified.error||'भुगतान सत्यापित नहीं हो पाया।');
+            if(!verifyResponse.ok||!verified.verified||!verified.accessToken){
+              throw new Error(verified.error||'Payment verify नहीं हो पाया।');
+            }
             localStorage.setItem('adda225_access_token',verified.accessToken);
-            say('सफल! आपका ₹5 Trial सक्रिय है। 1 दिन का access मिल गया है।');
-          }catch(error){say(error.message||'भुगतान सत्यापन में समस्या आई। कृपया सहायता से संपर्क करें।');}
+            say('Payment सफल और verified है। आपका Premium Access 30 दिनों के लिए सक्रिय है।');
+          }catch(error){say(error.message||'Payment verification में समस्या आई।');}
         },
-        modal:{ondismiss:function(){say('Checkout बंद किया गया। आप चाहें तो दोबारा कोशिश कर सकते हैं।');}}
+        modal:{ondismiss:function(){say('Checkout बंद किया गया। कोई payment confirm नहीं हुआ।');}}
       });
       checkout.on('payment.failed',function(event){
-        say((event.error&&event.error.description)||'भुगतान पूरा नहीं हुआ। कृपया दोबारा कोशिश करें।');
+        say((event.error&&event.error.description)||'Payment पूरा नहीं हुआ। कृपया दोबारा कोशिश करें।');
       });
       checkout.open();
-    }catch(error){say(error.message||'कुछ गलत हुआ। कृपया दोबारा कोशिश करें.');}
+    }catch(error){say(error.message||'Payment शुरू नहीं हो पाया।');}
     finally{button.disabled=false;}
   });
 })();
 </script>
-
-
 
 <a id="adda225-ai-shortcut" href="#ai-assistant" aria-label="Open ADDA225 interview practice">✨ AI Practice</a>
 
@@ -5525,32 +5518,7 @@ body{font-size:16px!important}
 
 <script src="./assets/js/pwa-install.js?v=20261209-fix1"></script>
 
-<!-- ADDA225 launch mode: hide the ₹5 trial checkout; monthly premium can remain separate. -->
-<style id="adda225-disable-five-rupee-trial">
-  #adda225-trial-offer,
-  #trialPayBtn,
-  #adda225-premium-entry,
-  .payment-quick-access { display:none!important; }
-</style>
-<script id="adda225-disable-five-rupee-trial-script">
-(function(){
-  function removeFiveRupeeTrialLinks(){
-    document.querySelectorAll('a,button').forEach(function(el){
-      var label=(el.innerText||el.textContent||'').replace(/\\s+/g,' ').trim();
-      if(/₹\\s*5|5\\s*रुपये|five.?rupee|₹5 Trial/i.test(label)){
-        if(el.id==='premiumPayBtn') return;
-        el.remove();
-      }
-    });
-    var trial=document.getElementById('adda225-trial-offer');
-    if(trial) trial.remove();
-    var quick=document.querySelectorAll('.payment-quick-access');
-    quick.forEach(function(el){el.remove();});
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',removeFiveRupeeTrialLinks,{once:true});
-  else removeFiveRupeeTrialLinks();
-})();
-</script>
+
 
 </body>
 </html>
