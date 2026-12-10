@@ -2184,7 +2184,7 @@ img,video,iframe,canvas,svg{max-width:100%}
 
 <details class="homepage-folder gonexa-material-folder" id="gmf-answer-practice"><summary><span>✍️</span><strong>Interview Answer Practice</strong><b>＋</b></summary><div class="homepage-folder-content gonexa-material-content"><h2 class="section-title" id="ai-assistant">Interview Answer Practice</h2>
 <div class="card">
-<p>Practice your interview questions with ADDA225. This tool currently gives guided, rule-based feedback — it is not a live AI evaluation.</p>
+<p>Practice your interview questions with ADDA225 and get instant guided, rule-based feedback.</p>
 
 <label>Your Job Position</label>
 <input id="position" placeholder="Example: Business Development Manager">
@@ -2204,7 +2204,7 @@ img,video,iframe,canvas,svg{max-width:100%}
 <label>Your Answer</label>
 <textarea id="answer" rows="4" placeholder="Write your interview answer here..."></textarea>
 
-<button class="ai" onclick="practice(this)">Get Practice Feedback</button>
+<button class="ai" onclick="practice(this)">Get Guided Feedback</button>
 <div id="result"></div>
 </div>
 
@@ -5131,90 +5131,10 @@ footer{padding:28px 16px!important}
 </style>
 
 
-<!-- ADDA225 Premium monthly payment: ₹149 for 30 days. -->
-<section class="container revenue-section" id="earn-with-us" aria-labelledby="adda225-premium-title">
-  <div class="revenue-grid" style="grid-template-columns:minmax(0,1fr)">
-    <article class="revenue-card">
-      <span class="revenue-pill">ADDA225 PREMIUM</span>
-      <h2 id="adda225-premium-title">Unlock Premium Access</h2>
-      <p>Jobs, interview preparation and premium learning resources का पूरा access पाएं।</p>
-      <p style="font-size:30px;font-weight:900;color:#173f82;margin:10px 0">₹149 <small style="font-size:14px;font-weight:600;color:#64748b">/ 30 दिन</small></p>
-      <button type="button" id="adda225-premium-pay" style="width:100%;min-height:50px">Pay ₹149 with Razorpay →</button>
-      <p id="adda225-payment-status" role="status" aria-live="polite" class="revenue-note">भुगतान Razorpay के सुरक्षित Checkout से होगा। बटन दबाने पर Order पहले सर्वर पर बनाया जाएगा।</p>
-    </article>
-  </div>
-</section>
-<script id="adda225-premium-monthly-checkout">
-(function(){
-  const API='https://adda225.jatnaresh88.workers.dev/api';
-  const button=document.getElementById('adda225-premium-pay');
-  const status=document.getElementById('adda225-payment-status');
-  if(!button||!status||button.dataset.ready)return;
-  button.dataset.ready='1';
-  function say(message){status.textContent=message;}
-  function loadCheckout(){
-    if(window.Razorpay)return Promise.resolve();
-    return new Promise((resolve,reject)=>{
-      const existing=document.querySelector('script[data-adda225-razorpay]');
-      if(existing){
-        existing.addEventListener('load',resolve,{once:true});
-        existing.addEventListener('error',()=>reject(new Error('Razorpay Checkout लोड नहीं हो पाया।')),{once:true});
-        return;
-      }
-      const script=document.createElement('script');
-      script.src='https://checkout.razorpay.com/v1/checkout.js';
-      script.async=true;script.dataset.adda225Razorpay='true';
-      script.onload=resolve;
-      script.onerror=()=>reject(new Error('Razorpay Checkout लोड नहीं हो पाया।'));
-      document.head.appendChild(script);
-    });
-  }
-  button.addEventListener('click',async()=>{
-    button.disabled=true;
-    say('Secure payment order बनाया जा रहा है…');
-    try{
-      const response=await fetch(API+'/create-order',{
-        method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({plan:'premium_monthly'})
-      });
-      const raw=await response.text();
-      let order={};try{order=JSON.parse(raw);}catch{}
-      if(!response.ok||!order.orderId||!order.keyId||order.amount!==14900){
-        throw new Error(order.error||('Order create नहीं हुआ (HTTP '+response.status+').'));
-      }
-      await loadCheckout();
-      const checkout=new Razorpay({
-        key:order.keyId,amount:order.amount,currency:order.currency,
-        name:'ADDA225',description:'Premium Access — 30 days',
-        order_id:order.orderId,theme:{color:'#2459bd'},
-        handler:async function(payment){
-          say('Payment मिला है। Razorpay से सुरक्षित verification हो रही है…');
-          try{
-            const verifyResponse=await fetch(API+'/verify-payment',{
-              method:'POST',headers:{'Content-Type':'application/json'},
-              body:JSON.stringify(payment)
-            });
-            const verified=await verifyResponse.json().catch(()=>({}));
-            if(!verifyResponse.ok||!verified.verified||!verified.accessToken){
-              throw new Error(verified.error||'Payment verify नहीं हो पाया।');
-            }
-            localStorage.setItem('adda225_access_token',verified.accessToken);
-            say('Payment सफल और verified है। आपका Premium Access 30 दिनों के लिए सक्रिय है।');
-          }catch(error){say(error.message||'Payment verification में समस्या आई।');}
-        },
-        modal:{ondismiss:function(){say('Checkout बंद किया गया। कोई payment confirm नहीं हुआ।');}}
-      });
-      checkout.on('payment.failed',function(event){
-        say((event.error&&event.error.description)||'Payment पूरा नहीं हुआ। कृपया दोबारा कोशिश करें।');
-      });
-      checkout.open();
-    }catch(error){say(error.message||'Payment शुरू नहीं हो पाया।');}
-    finally{button.disabled=false;}
-  });
-})();
-</script>
+<!-- Premium payments are disabled during the free launch. -->
 
-<a id="adda225-ai-shortcut" href="#ai-assistant" aria-label="Open ADDA225 interview practice">✨ AI Practice</a>
+
+<a id="adda225-ai-shortcut" href="#ai-assistant" aria-label="Open ADDA225 guided interview practice">✨ Interview Practice</a>
 
 
 <style id="adda225-final-mobile-brand-fix">
@@ -5520,5 +5440,20 @@ body{font-size:16px!important}
 
 
 
+
+<style id="adda225-free-launch-cleanup">
+/* Free launch: hide all legacy premium/payment entry points without affecting free content. */
+#earn-with-us,.premium-nav-link,.premium-hero-cta,.pd-premium,.ref-premium-card,#adda225-premium-entry{display:none!important}
+/* Keep long labels and cards inside narrow phone screens. */
+@media(max-width:600px){
+  body{overflow-x:hidden}
+  img,video,iframe{max-width:100%}
+  .container,.card,.interview-category,.homepage-folder-content{min-width:0;max-width:100%}
+  input,select,textarea,button{max-width:100%;min-width:0}
+  .job-grid,.interview-library-grid,.tool-grid,.job-list{grid-template-columns:minmax(0,1fr)!important}
+  .site-nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;-webkit-overflow-scrolling:touch}
+  .site-nav a{flex:0 0 auto}
+}
+</style>
 </body>
 </html>
