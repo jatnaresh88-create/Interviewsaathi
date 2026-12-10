@@ -202,11 +202,11 @@ export default {
       const configured = Boolean(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET);
       return json({ status: "online", service: "InterviewSaathi Razorpay", paymentConfigured: configured, country }, 200, origin);
     }
-    // Accept both direct Worker routes and the /api/* paths used by the website.
+    // Free-launch mode: payment and premium-access endpoints are intentionally disabled.
     const routePath = url.pathname.replace(/^\/api(?=\/)/, "");
-    if (request.method === "POST" && routePath === "/create-order") return createOrder(request, env, origin, country);
-    if (request.method === "POST" && routePath === "/verify-payment") return verifyPayment(request, env, origin, country);
-    if (request.method === "POST" && routePath === "/check-access") return checkAccess(request, env, origin);
+    if (request.method === "POST" && ["/create-order", "/verify-payment", "/check-access"].includes(routePath)) {
+      return json({ error: "ADDA225 is currently free. Premium payments are disabled during launch." }, 410, origin);
+    }
     return json({ error: "Route not found" }, 404, origin);
   }
 };
