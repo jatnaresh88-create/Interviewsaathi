@@ -2732,9 +2732,9 @@ const answer=document.getElementById("answer").value.trim();
 const language=document.getElementById("practiceLanguage")?.value||"hi";
 const result=document.getElementById("result");
 if(!position || !answer){alert("Please enter your job position and answer.");return;}
-const words=answer.split(/\\s+/).filter(Boolean);
+const words=answer.split(/\s+/).filter(Boolean);
 const hasExample=/(example|उदाहरण|जैसे|पिछली|ग्राहक|customer|store|दुकान|target|लक्ष्य)/i.test(answer);
-const hasNumbers=/\\d|%|₹|रुपये|हजार|लाख/i.test(answer);
+const hasNumbers=/\d|%|₹|रुपये|हजार|लाख/i.test(answer);
 const hasAction=/(मैंने|हमने|managed|handled|achieved|increased|reduced|resolved|बढ़ाया|कम किया|समाधान|पूरा किया)/i.test(answer);
 let score=4+(words.length>=35?2:words.length>=18?1:0)+(hasExample?1:0)+(hasNumbers?1:0)+(hasAction?1:0);
 score=Math.min(9,score);
