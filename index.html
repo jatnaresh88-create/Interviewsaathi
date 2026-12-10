@@ -5000,8 +5000,7 @@ body button,body a.revenue-cta,body .jobs-btn{font-size:16px!important;min-heigh
 
   var duplicateLogo=document.querySelector('#adda225-top-header .ref-brand');
   if(duplicateLogo)duplicateLogo.remove();
-  var duplicateLogin=document.getElementById('refAuthOpen');
-  if(duplicateLogin)duplicateLogin.remove();
+  /* Keep the account entry visible; it opens the existing Supabase auth dialog. */
 
   /* Payment UI cleanup disabled so Trial/Premium actions remain available. */
   var splash=document.getElementById('adda225-brand-splash');
@@ -5454,3 +5453,37 @@ body{font-size:16px!important}
 </style>
 </body>
 </html>
+
+<style id="adda225-restore-account-entry">
+/* Restore the existing Login / Sign Up control and its modal trigger. */
+#adda225-top-header #refAuthOpen,
+#adda225-top-header .ref-auth-button,
+#adda225-top-header .ref-login-button {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:static!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:9px 13px!important;
+  border:1px solid #ff650d!important;
+  border-radius:10px!important;
+  background:#ff650d!important;
+  color:#fff!important;
+  font-size:13px!important;
+  font-weight:800!important;
+  white-space:nowrap!important;
+}
+@media(max-width:700px){
+  #adda225-top-header #refAuthOpen,
+  #adda225-top-header .ref-auth-button,
+  #adda225-top-header .ref-login-button {
+    padding:8px 9px!important;
+    font-size:11px!important;
+  }
+}
+</style>
