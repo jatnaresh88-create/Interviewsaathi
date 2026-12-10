@@ -5530,3 +5530,50 @@ body{font-size:16px!important}
  .google-search-panel .adda225-google-logo{width:min(72vw,220px)!important;max-height:76px!important}
 }
 </style>
+
+
+<script id="adda225-60-second-free-preview">
+(function(){
+  function setupTrialGate(){
+    var backdrop=document.getElementById('authBackdrop');
+    var accountButton=document.getElementById('refAuthOpen') || document.getElementById('authOpen');
+    var closeButton=document.getElementById('authClose');
+    var signupTab=document.getElementById('authSignupTab');
+    if(!backdrop || !accountButton || window.__adda225TrialGateReady)return;
+    window.__adda225TrialGateReady=true;
+    var gateActive=false;
+    function isLoggedIn(){
+      return (accountButton.textContent||'').trim().toLowerCase()==='my account' ||
+        (document.getElementById('authOpen')?.textContent||'').trim().toLowerCase()==='my account';
+    }
+    function enforceGate(){
+      if(isLoggedIn()){gateActive=false;return;}
+      gateActive=true;
+      backdrop.classList.add('show');
+      if(signupTab)signupTab.click();
+    }
+    window.setTimeout(enforceGate,60000);
+    if(closeButton)closeButton.addEventListener('click',function(event){
+      if(gateActive && !isLoggedIn()){event.preventDefault();event.stopImmediatePropagation();enforceGate();}
+    },true);
+    backdrop.addEventListener('click',function(event){
+      if(gateActive && event.target===backdrop && !isLoggedIn()){
+        event.preventDefault();event.stopImmediatePropagation();enforceGate();
+      }
+    },true);
+    document.addEventListener('keydown',function(event){
+      if(gateActive && event.key==='Escape' && !isLoggedIn()){
+        event.preventDefault();event.stopImmediatePropagation();enforceGate();
+      }
+    },true);
+    var observer=new MutationObserver(function(){
+      if(isLoggedIn()){gateActive=false;backdrop.classList.remove('show');}
+    });
+    observer.observe(accountButton,{childList:true,characterData:true,subtree:true});
+    var primaryAuth=document.getElementById('authOpen');
+    if(primaryAuth)observer.observe(primaryAuth,{childList:true,characterData:true,subtree:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupTrialGate,{once:true});
+  else setupTrialGate();
+})();
+</script>
