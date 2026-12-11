@@ -2614,6 +2614,8 @@ document.addEventListener('click',function(e){const a=e.target.closest('[data-re
    <button type="button" class="active" id="authSignupTab">Sign Up</button>
    <button type="button" id="authLoginTab">Log In</button>
   </div>
+  <button type="button" id="authGoogle" class="auth-google-btn"><span aria-hidden="true">G</span> Continue with Google</button>
+  <div class="auth-or-divider"><span>OR</span></div>
   <form id="authForm">
    <div id="authNameWrap"><label for="authName">Full name</label><input id="authName" type="text" autocomplete="name" placeholder="Enter your full name" maxlength="80"></div>
    <label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="Enter your email" required>
@@ -2955,6 +2957,14 @@ document.addEventListener('DOMContentLoaded',function(){
 .footer-links a{color:#dbeafe;text-decoration:underline;font-size:13px}
 .auth-panel p{line-height:1.65}
 </style>
+<style id="adda225-google-auth-button">
+.auth-google-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;margin:16px 0 10px;padding:12px 16px;background:#fff!important;color:#202124!important;border:1px solid #dadce0!important;border-radius:10px;font-size:15px;font-weight:700;box-shadow:0 1px 3px #00000012!important}
+.auth-google-btn span{font-family:Arial,sans-serif;font-size:21px;font-weight:900;color:#4285f4}
+.auth-google-btn:disabled{opacity:.65;cursor:wait}
+.auth-or-divider{display:flex;align-items:center;gap:12px;margin:8px 0 12px;color:#8993a4;font-size:11px;font-weight:700}
+.auth-or-divider:before,.auth-or-divider:after{content:"";height:1px;flex:1;background:#e5e9f0}
+</style>
+
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const SUPABASE_URL = "https://ftoigaxhkwphrjunyunm.supabase.co";
@@ -2978,6 +2988,7 @@ document.addEventListener("DOMContentLoaded", () => {
  const loginTab=document.getElementById("authLoginTab");
  const signedIn=document.getElementById("authSignedIn");
  const userEmail=document.getElementById("authUserEmail");
+ const googleButton=document.getElementById("authGoogle");
  let mode="signup";
  function say(text,isError=false){message.textContent=text;message.style.color=isError?"#b42318":"#167044";}
  function setMode(next){
@@ -3012,6 +3023,22 @@ document.addEventListener("DOMContentLoaded", () => {
  document.addEventListener("keydown",event=>{if(event.key==="Escape")close()});
  signupTab?.addEventListener("click",()=>setMode("signup"));
  loginTab?.addEventListener("click",()=>setMode("login"));
+ googleButton?.addEventListener("click",async()=>{
+  googleButton.disabled=true;
+  googleButton.textContent="Connecting to Google…";
+  say("");
+  try{
+   const {error}=await supabase.auth.signInWithOAuth({
+    provider:"google",
+    options:{redirectTo:window.location.origin+window.location.pathname}
+   });
+   if(error)throw error;
+  }catch(error){
+   say(error.message||"Google sign-in is not available right now.",true);
+   googleButton.disabled=false;
+   googleButton.innerHTML='<span aria-hidden="true">G</span> Continue with Google';
+  }
+ });
  form?.addEventListener("submit",async event=>{
   event.preventDefault();
   const email=emailInput.value.trim();
