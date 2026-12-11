@@ -5629,3 +5629,23 @@ document.addEventListener('DOMContentLoaded',function(){
  if(backdrop){backdrop.classList.remove('show');backdrop.setAttribute('aria-hidden','true');}
 });
 </script>
+
+
+<style id="adda225-final-disable-auth-entry">
+/* Public launch: remove every visible login/sign-up entry and auth dialog trigger. */
+#authOpen,#refAuthOpen,.auth-entry,.ref-auth-button,.ref-login-button,
+.ref-account-combined,#authBackdrop,.auth-backdrop,
+button[onclick*="auth"],a[href*="login"],a[href*="signup"]{
+  display:none!important;visibility:hidden!important;pointer-events:none!important;
+}
+</style>
+<script id="adda225-final-disable-auth-dialog">
+document.addEventListener('DOMContentLoaded',function(){
+  ['authBackdrop','auth-backdrop'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el){el.classList.remove('show');el.setAttribute('aria-hidden','true');}
+  });
+  document.querySelectorAll('#authOpen,#refAuthOpen,.auth-entry,.ref-auth-button,.ref-login-button,.ref-account-combined')
+    .forEach(function(el){el.remove();});
+});
+</script>
