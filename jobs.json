@@ -1,8 +1,18 @@
 {
-  "generated_at": "2026-12-17T05:57:46.448320+00:00",
+  "generated_at": "2026-12-17T13:13:51.236938+00:00",
   "coverage": "India",
   "source_policy": "Official portal directory + third-party RSS discovery; every aggregator item requires official verification.",
   "jobs": [
+    {
+      "id": "25e65f258977f9d49e",
+      "title": "HURL Executive & Non Executive Recruitment 2026 - Apply Online for 80 Posts | Last Date 18-12-2026",
+      "summary": "HURL Executive & Non Executive Recruitment 2026: Hindustan Urvarak & Rasayan Limited (HURL), a Joint Venture of IOCL, NTPC, CIL, FCIL & HFCL, has invited online applications for recruitment of 80 Executive, Non-Executive and Fixed Term Contract positions across various disciplines including Chemical, Instrumentation, Mechanical, Electrical, IT (SAP), HR, Security, CSR, Marketing and Medical. Online applications can be submitted from 1 December 2026 to 18 December 2026. On this page, candidates c",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2026/12/hurl-executive-non-executive.html",
+      "published_at": "2026-12-17T12:47:12+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
     {
       "id": "ecef17e23d56162e33",
       "title": "Graduate Govt Jobs 2026-27 – Any Degree Government Jobs",
@@ -240,16 +250,6 @@
       "source_name": "Indian Government Jobs (RSS aggregator)",
       "source_url": "https://www.indgovtjobs.in/2026/12/bel-ghaziabad-trainee-engineer.html",
       "published_at": "2026-12-16T05:28:51+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "1189c06dfb97864e9e",
-      "title": "NLC Senior Executive Recruitment 2026 - Apply Online for Manager Level Posts",
-      "summary": "NLC India Limited (NLCIL), Public Sector Enterprise invites applications from eligible candidates for recruitment of Senior Executive Positions in Thermal area. The NLC Senior Executive 2026 Advertisement No 14/2026 Official short notification published on 16th December 2026. The Detailed Notification and Online Application Form will be available soon. NLC Senior Executive Recruitment 2026 www.indgovtjobs.in Post Name General Manager, Chief General Manager Total Vacancies 06 Age Limit As per Adv",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2026/12/nlc-senior-executive-recruitment.html",
-      "published_at": "2026-12-16T05:06:16+00:00",
       "status": "review_required",
       "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
     }
