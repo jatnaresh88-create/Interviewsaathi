@@ -1,32 +1,14 @@
 {
-  "generated_at": "2026-12-18T05:41:16.479178+00:00",
+  "generated_at": "2026-12-18T13:07:16.837577+00:00",
   "news": [
     {
-      "id": "40b09a3318a8db4174",
-      "title": "भारत के खिलाफ टेस्ट सीरीज सबसे कठिन चुनौतियों में से एक : ट्रेविस हेड - युगवार्ता",
-      "summary": "भारत के खिलाफ टेस्ट सीरीज सबसे कठिन चुनौतियों में से एक : ट्रेविस हेड - युगवार्ता",
-      "source_name": "गूगल समाचार - देश",
-      "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNdTBHa0NBTkNkNmcyazI0Q1JvZ20yT2ZYd1UtdU4yaE9oR2VNbEJjclVyWGcwU2pzOFg0bUFrVUc1VW1TNHVwcHdISk9UQXduMnU2Sjdwanp6NGgwNzJENlVLR2t5QzhiZDhGcEZzVDZpUjc1UzBlT05UWE14THFWbEw5N3ZzaWQwWjVqTUZUakFZMWRlZllUaGhiR3Jidw?oc=5",
-      "published_at": "2026-12-18T05:01:19+00:00",
-      "category": "देश"
-    },
-    {
-      "id": "e98adc7713538ee236",
-      "title": "2027 में भारत-अमेरिका संबंध 'और बेहतर होते जाएंगे' टॉमी पिगॉट (एक्सक्लूसिव) - दैनिक भास्कर हिन्दी",
-      "summary": "2027 में भारत-अमेरिका संबंध 'और बेहतर होते जाएंगे' टॉमी पिगॉट (एक्सक्लूसिव) - दैनिक भास्कर हिन्दी",
-      "source_name": "गूगल समाचार - देश",
-      "source_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPQ25nQ3VITWV1ZXBpbmJ6VktOaUJXbWM5bVZVZjNmSWxTUUFuMWNHR1N0MzR2LVBaZ0g1OUR3WkV3Wi1MT19zZVJfcnpWRThJclJrSFhIZks3b0RYOVp0ZEpmX09LdlJibWNUSE5PTVpNVnU5T2E5bnRBbFdhTEwzQ2VtUTU5VV9qSk96VlNPNjM5cGF0SVplSGNTa01aTGVjb09BUVRTVXAwc2JTbjFjVFd4WHM3SGZ4MzlrejJpLVB2Mm1zMUE?oc=5",
-      "published_at": "2026-12-18T04:00:49+00:00",
-      "category": "देश"
-    },
-    {
-      "id": "9cf3613d8a6922b4de",
-      "title": "भारत-ब्रिटेन शिक्षा सहयोग मजबूत करने पर सहमत, पहली मंत्री स्तरीय शिक्षा वार्ता कराने की योजना - दैनिक भास्कर हिन्दी",
-      "summary": "भारत-ब्रिटेन शिक्षा सहयोग मजबूत करने पर सहमत, पहली मंत्री स्तरीय शिक्षा वार्ता कराने की योजना - दैनिक भास्कर हिन्दी",
-      "source_name": "गूगल समाचार - देश",
-      "source_url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPWi1XcE1Yby1GbWRJQzNRSTFqbC1RY0laYmc2WnV1cG16dFM3VFljemlYdFpmUEJQdjNoWTB1dTZycGtubHk2UTAxSloyVGtwSjZfRTBQVVZtNm52OGJVT3hFWHhuU3Z4Y0lodkpudHFmcjdFQVFFaWM4a3hfeXE0a1RxazdSRG81TlBYZ0ZZZE44SkdBNzc3WHVYTFJUU3BfVmNEampqeEJwblQ4bWY3S0NVb01KNERKLWhxeVBmS2prdnVTTmhFWGp3R2t6MDM1ZjRqMGp2VTZtYnFZX1BXLUFIMm51U2dW?oc=5",
-      "published_at": "2026-12-18T02:19:14+00:00",
-      "category": "देश"
+      "id": "39702513a7097fed84",
+      "title": "भूटान के साथ जलविद्युत, व्यापार और कनेक्टिविटी के क्षेत्रों में संबंधों को और मजबूत करेगा भारत - दैनिक भास्कर हिन्दी",
+      "summary": "भूटान के साथ जलविद्युत, व्यापार और कनेक्टिविटी के क्षेत्रों में संबंधों को और मजबूत करेगा भारत - दैनिक भास्कर हिन्दी",
+      "source_name": "गूगल समाचार - व्यापार",
+      "source_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPMER1NXhPbzNZY3RYQVJDYmVFNFpzNXl0QXlRQnJMOS1aSjBYNEhlbEdBUU9tQ1I5czVaWnV1b00yVi1pTVJHQTkxb3JILTJjSjhxQ1FYcndUWnlBRXpJQzBYQWVxMDNEcDAzQlctSktoaGoyWURObW1lM24wV2NIeGpyYWJpN0N6ZXNLWmJUVVhWS1V3N3NDdE9wZGpTdjl2b1RFM1RWakpIQmlZbEE0eFhOZi1wMXIzR0c4STY5VUJjbzc4WUxRNEF0VEtjU0sxckVZQVpqdEFkVEVNc3c?oc=5",
+      "published_at": "2026-12-18T08:03:15+00:00",
+      "category": "व्यापार"
     },
     {
       "id": "16827b214fd7bcbe8d",
@@ -47,15 +29,6 @@
       "category": "तकनीक"
     },
     {
-      "id": "b647792dc01a81804a",
-      "title": "विज्ञान एवं प्रौद्योगिकी की पहलों ने 50 करोड़ लोगों को गरीबी से बाहर निकालने में दिया बड़ा योगदान : डॉ. जितेंद्र सिंह - युगवार्ता",
-      "summary": "विज्ञान एवं प्रौद्योगिकी की पहलों ने 50 करोड़ लोगों को गरीबी से बाहर निकालने में दिया बड़ा योगदान : डॉ. जितेंद्र सिंह - युगवार्ता",
-      "source_name": "गूगल समाचार - तकनीक",
-      "source_url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPVUtDbnhucjJGMUExbm9VZGpTRXVGa2FTTXVXRy1qcmVQUGxtdG9jTmg5VnFuY1d3UU1mTDVHZ0hyT1BnODIyWnUwUy1IRUxidFRYMlFlSHRuWHBRUGJWU2ROa2FfUnhfVE9Nblk4ZlZFSXd2bnJ0SEllNkhjWlZwcTBiSQ?oc=5",
-      "published_at": "2026-12-17T15:01:00+00:00",
-      "category": "तकनीक"
-    },
-    {
       "id": "5035da4a1017914bfb",
       "title": "भारतीय ज्ञान परंपरा और आधुनिक आकांक्षाओं के समन्वय से बनेगा विकसित भारत : मोहन यादव - हिन्दुस्थान समाचार",
       "summary": "भारतीय ज्ञान परंपरा और आधुनिक आकांक्षाओं के समन्वय से बनेगा विकसित भारत : मोहन यादव - हिन्दुस्थान समाचार",
@@ -63,24 +36,6 @@
       "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNakJXRFBoMjdrUXlNVEdYd3JiYWlYX2NQVHNBbEJweWtXcmpyaTdhbWlyWUFxdXBzZUJCZ3otOF9tVEJmeHhxeW93eE9oNTFBOGczRjdBbjBZRW5lZUU1QXRHWTJxSDRPU1dIN1VKLVlaSDVFTUJFSEMwTkg2ZHV3RnZCMkdEVFVHMkRXRkU5cDJvLVhOTGVZeTJqTEVhOTExRmhJLU1WR0Y?oc=5",
       "published_at": "2026-12-17T14:08:02+00:00",
       "category": "तकनीक"
-    },
-    {
-      "id": "6987f987abbf8ce87a",
-      "title": "2047 तक विकसित भारत के निर्माण में योगदान दें युवा, नई तकनीक अपनाएं उपराष्ट्रपति राधाकृष्णन - दैनिक भास्कर हिन्दी",
-      "summary": "2047 तक विकसित भारत के निर्माण में योगदान दें युवा, नई तकनीक अपनाएं उपराष्ट्रपति राधाकृष्णन - दैनिक भास्कर हिन्दी",
-      "source_name": "गूगल समाचार - तकनीक",
-      "source_url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOWEU1UUxRWmt2NjIyRzJ4RWdiTUxiNmpidU5UQ2lSUUlOZDVpNXZ6QXVvVlpWY21rR09BNkcxTHR6Qll1aTVUNm9Bb3kxcTNhaUlvYzBndEstcmxqTy1UYzFocWpDNFRfekFrbHRZZ25STW8zNHdGN2ViaDZqeFFiS3VnX1dTR1BuU1lEMXM0a0NuMkhmZlJTMUF5OWU2aXNIQ203cVEyYzgxYl9PNThiV3Q4b2Y1UmdtMXlvV0FiQ0luaWkzTWRmTmVLYmpaN0ZNRjhkb1pEMGZOTF93?oc=5",
-      "published_at": "2026-12-17T11:51:57+00:00",
-      "category": "तकनीक"
-    },
-    {
-      "id": "87ceea317e4eb8fbd6",
-      "title": "भारत के लिए 27 यूरोपीय देशों में व्यापार करना बहुत आसान होगा जगदंबिका पाल - दैनिक भास्कर हिन्दी",
-      "summary": "भारत के लिए 27 यूरोपीय देशों में व्यापार करना बहुत आसान होगा जगदंबिका पाल - दैनिक भास्कर हिन्दी",
-      "source_name": "गूगल समाचार - व्यापार",
-      "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNYkNSTXN2TkJCM2l4Ri0xSGFId1dVcG1Ja0pRcVh1Ry10amRGaUl6alRRMUE1WkppOW10cF9ZTEhGQ1E4NEhJMTZqZlp2ZEItakJGWDl3cG9oak5aVW56N0E0RkoxQTMwVEZHVlBidXNtTU1mYzZGS0U3bTRaZ0dJNEtNTkdPcGUxY1VwOGpoMFdZN3hrd3lEaHNYOFEzc0tHSW52MWhQaXo2OWVDWnZtUkxFSWkxUmQwWTdrM3JTZDZTNGhQ?oc=5",
-      "published_at": "2026-12-17T09:29:34+00:00",
-      "category": "व्यापार"
     }
   ]
 }
