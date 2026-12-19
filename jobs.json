@@ -1,8 +1,18 @@
 {
-  "generated_at": "2026-12-19T05:19:16.278379+00:00",
+  "generated_at": "2026-12-19T12:18:26.355043+00:00",
   "coverage": "India",
   "source_policy": "Official portal directory + third-party RSS discovery; every aggregator item requires official verification.",
   "jobs": [
+    {
+      "id": "b5941723a0d174abe7",
+      "title": "Railway Level 1 Recruitment 2027 - Notification for 35600 Group D Approved Vacancies",
+      "summary": "RRB Group D Recruitment 2027 is set to bring a major opportunity for job seekers across India as the Railway Board has approved 35,600 Level-1 vacancies in 15 categories. This Railway Level 1 Recruitment 2027 covers popular posts such as Track Maintainer and Pointsman, with the detailed Centralised Employment Notification (CEN) expected soon for online application on the official RRB portal. The Railway Group D Vacancy 2027 approval was issued on 18 December 2026 after a thorough assessment of r",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2026/12/railway-level-1-recruitment-2027.html",
+      "published_at": "2026-12-19T08:45:43+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
     {
       "id": "e60c13f7fd3652843b",
       "title": "Top All India Government Jobs December 2026 - Apply Online Now",
@@ -240,16 +250,6 @@
       "source_name": "Indian Government Jobs (RSS aggregator)",
       "source_url": "https://www.indgovtjobs.in/2026/11/asrb-ta-sta-recruitment.html",
       "published_at": "2026-12-17T13:21:34+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "25e65f258977f9d49e",
-      "title": "HURL Executive & Non Executive Recruitment 2026 - Apply Online for 80 Posts | Last Date 18-12-2026",
-      "summary": "HURL Executive & Non Executive Recruitment 2026: Hindustan Urvarak & Rasayan Limited (HURL), a Joint Venture of IOCL, NTPC, CIL, FCIL & HFCL, has invited online applications for recruitment of 80 Executive, Non-Executive and Fixed Term Contract positions across various disciplines including Chemical, Instrumentation, Mechanical, Electrical, IT (SAP), HR, Security, CSR, Marketing and Medical. Online applications can be submitted from 1 December 2026 to 18 December 2026. On this page, candidates c",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2026/12/hurl-executive-non-executive.html",
-      "published_at": "2026-12-17T12:47:12+00:00",
       "status": "review_required",
       "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
     }
