@@ -1,15 +1,25 @@
 {
-  "generated_at": "2026-12-20T21:40:08.024103+00:00",
+  "generated_at": "2026-12-21T05:46:57.036224+00:00",
   "coverage": "India",
   "source_policy": "Official portal directory + third-party RSS discovery; every aggregator item requires official verification.",
   "jobs": [
     {
       "id": "d87aa3134906a8b97c",
       "title": "21 December 2026 Closing Govt Jobs – Notifications, Apply Online Link",
-      "summary": "Last Date Government Jobs Alert for both male and female Job Aspirants in India. On this page, www.IndGovtJobs.in lists job vacancies closing today and tomorrow – Apply Online Now. We advise applicants to submit their online application forms at least 2 hours before the closing time, as some government job portals may experience server issues on the last day. Last Date 21st December 2026 (Monday) Government Jobs List: Post Names Total Vacancies Job Details MTS, Driver, Translator, Assistant & Of",
+      "summary": "Last Date Government Jobs Alert for both male and female Job Aspirants in India. On this page, www.IndGovtJobs.in lists job vacancies closing today and tomorrow – Apply Online Now. We advise applicants to submit their online application forms at least 2 hours before the closing time, as some government job portals may experience server issues on the last day. Last Date 22nd December 2026 (Tuesday) Government Jobs List: Post Names Total Vacancies Job Details Combined Defence Services 451 UPSC CDS",
       "source_name": "Indian Government Jobs (RSS aggregator)",
       "source_url": "https://www.indgovtjobs.in/2024/02/last-date-government-jobs.html",
-      "published_at": "2026-12-20T17:59:53+00:00",
+      "published_at": "2026-12-21T05:39:56+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
+    {
+      "id": "c896f0b023574e0d49",
+      "title": "Latest Government Jobs on 21 December 2026 (32281+ All India Vacancies Open Now)",
+      "summary": "IndGovtJobs.in daily updates latest Government Jobs (Sarkari Naukri) opening in Central Government, State Government, Public Sector Companies, Public Sector Banks, Indian Railway, Army, Navy, Air Force and Government organizing Institutions, Organizations and Universities. ✅ Education wise Government Jobs List Indian citizens find your qualification based government job vacancies like 8th Passed Govt Jobs, 10th Passed Govt Jobs, 12th Pass Govt Jobs, ITI Jobs, Diploma Jobs, Degree (BA, B.Sc, B.Co",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2015/10/Government-Jobs.html",
+      "published_at": "2026-12-21T05:38:35+00:00",
       "status": "review_required",
       "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
     },
@@ -210,16 +220,6 @@
       "source_name": "Indian Government Jobs (RSS aggregator)",
       "source_url": "https://www.indgovtjobs.in/2026/12/bank-of-maharashtra-generalist-officer.html",
       "published_at": "2026-12-19T03:26:29+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "10d479b00e68b19440",
-      "title": "Latest Government Jobs on 20 December 2026 (32281+ All India Vacancies Open Now)",
-      "summary": "IndGovtJobs.in daily updates latest Government Jobs (Sarkari Naukri) opening in Central Government, State Government, Public Sector Companies, Public Sector Banks, Indian Railway, Army, Navy, Air Force and Government organizing Institutions, Organizations and Universities. ✅ Education wise Government Jobs List Indian citizens find your qualification based government job vacancies like 8th Passed Govt Jobs, 10th Passed Govt Jobs, 12th Pass Govt Jobs, ITI Jobs, Diploma Jobs, Degree (BA, B.Sc, B.Co",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2015/10/Government-Jobs.html",
-      "published_at": "2026-12-19T02:54:39+00:00",
       "status": "review_required",
       "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
     },
