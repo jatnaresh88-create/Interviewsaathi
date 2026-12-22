@@ -1,8 +1,18 @@
 {
-  "generated_at": "2026-12-21T15:32:13.301070+00:00",
+  "generated_at": "2026-12-22T00:41:41.203439+00:00",
   "coverage": "India",
   "source_policy": "Official portal directory + third-party RSS discovery; every aggregator item requires official verification.",
   "jobs": [
+    {
+      "id": "ddfe8b6fd237e2c6d5",
+      "title": "Latest Government Jobs on 22 December 2026 (33438+ All India Vacancies Open Now)",
+      "summary": "IndGovtJobs.in daily updates latest Government Jobs (Sarkari Naukri) opening in Central Government, State Government, Public Sector Companies, Public Sector Banks, Indian Railway, Army, Navy, Air Force and Government organizing Institutions, Organizations and Universities. ✅ Education wise Government Jobs List Indian citizens find your qualification based government job vacancies like 8th Passed Govt Jobs, 10th Passed Govt Jobs, 12th Pass Govt Jobs, ITI Jobs, Diploma Jobs, Degree (BA, B.Sc, B.Co",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2015/10/Government-Jobs.html",
+      "published_at": "2026-12-21T16:20:09+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
     {
       "id": "ca7fbf8d784b24193e",
       "title": "Gujarat High Court Stenographer & Translator Recruitment 2027 - Apply Online for 237 Posts | Last Date 20-01-2027",
@@ -120,16 +130,6 @@
       "source_name": "Indian Government Jobs (RSS aggregator)",
       "source_url": "https://www.indgovtjobs.in/2024/02/last-date-government-jobs.html",
       "published_at": "2026-12-21T05:39:56+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "c896f0b023574e0d49",
-      "title": "Latest Government Jobs on 21 December 2026 (32281+ All India Vacancies Open Now)",
-      "summary": "IndGovtJobs.in daily updates latest Government Jobs (Sarkari Naukri) opening in Central Government, State Government, Public Sector Companies, Public Sector Banks, Indian Railway, Army, Navy, Air Force and Government organizing Institutions, Organizations and Universities. ✅ Education wise Government Jobs List Indian citizens find your qualification based government job vacancies like 8th Passed Govt Jobs, 10th Passed Govt Jobs, 12th Pass Govt Jobs, ITI Jobs, Diploma Jobs, Degree (BA, B.Sc, B.Co",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2015/10/Government-Jobs.html",
-      "published_at": "2026-12-21T05:38:35+00:00",
       "status": "review_required",
       "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
     },
