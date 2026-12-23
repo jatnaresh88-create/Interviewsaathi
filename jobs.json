@@ -1,8 +1,18 @@
 {
-  "generated_at": "2026-12-23T13:55:18.454623+00:00",
+  "generated_at": "2026-12-23T23:02:32.389149+00:00",
   "coverage": "India",
   "source_policy": "Official portal directory + third-party RSS discovery; every aggregator item requires official verification.",
   "jobs": [
+    {
+      "id": "4491844fa6d289ad38",
+      "title": "SEBI Grade A Assistant Manager Recruitment 2027 - Notification for 184 Posts",
+      "summary": "SEBI Grade A Assistant Manager Recruitment 2027 Notification Out: Securities and Exchange Board of India (SEBI) has released an advance intimation for recruitment of 184 Officer Grade A (Assistant Manager) posts in General, Legal, Information Technology, Research, Official Language, Engineering (Electrical) and Engineering (Civil) streams. This is not the detailed advertisement. The SEBI Grade A Assistant Manager Vacancy 2027 detailed notification and online application link will be available on",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2026/12/sebi-grade-a-assistant-manager.html",
+      "published_at": "2026-12-23T14:53:32+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
     {
       "id": "0ca86febb2af085ca4",
       "title": "Sainik School Amethi Recruitment 2027 - Apply for 03 Teacher Posts | Last Date 09-01-2027",
@@ -240,16 +250,6 @@
       "source_name": "Indian Government Jobs (RSS aggregator)",
       "source_url": "https://www.indgovtjobs.in/2026/12/drdo-chess-apprentice-recruitment.html",
       "published_at": "2026-12-22T15:03:50+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "e66b11d2f3103166f8",
-      "title": "University of Delhi Non Teaching Recruitment 2026 - Apply Online for 112 Posts | Last Date 23-12-2026",
-      "summary": "University of Delhi Non Teaching Recruitment 2026: University of Delhi has released Advertisement No. R&P/328/2026 for online recruitment to the posts of Senior Technical Assistant, Senior Technical Assistant (Computers), Technical Assistant, Technical Assistant (Computers) and Laboratory Assistant. Eligible candidates can apply online through DU Online application portal. The last date for receipt of application is 23 December 2026 or within two weeks from the date of publication in the Employm",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2026/12/university-of-delhi-non-teaching.html",
-      "published_at": "2026-12-22T14:40:37+00:00",
       "status": "review_required",
       "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
     }
