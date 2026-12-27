@@ -1,8 +1,68 @@
 {
-  "generated_at": "2026-12-27T13:26:36.318034+00:00",
+  "generated_at": "2026-12-27T22:21:16.691267+00:00",
   "coverage": "India",
   "source_policy": "Official portal directory + third-party RSS discovery; every aggregator item requires official verification.",
   "jobs": [
+    {
+      "id": "4491844fa6d289ad38",
+      "title": "SEBI Grade A Assistant Manager Recruitment 2027 - Notification for 184 Posts",
+      "summary": "SEBI Grade A Assistant Manager Recruitment 2027 Notification Out: Securities and Exchange Board of India (SEBI) has released an advance intimation for recruitment of 184 Officer Grade A (Assistant Manager) posts in General, Legal, Information Technology, Research, Official Language, Engineering (Electrical) and Engineering (Civil) streams. This is not the detailed advertisement. The SEBI Grade A Assistant Manager Vacancy 2027 detailed notification and online application link will be available on",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2026/12/sebi-grade-a-assistant-manager.html",
+      "published_at": "2026-12-27T16:23:23+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
+    {
+      "id": "3a764e8d0186d0a66d",
+      "title": "Latest MBA Govt Jobs 2027 (250+ All India Vacancies Open Now)",
+      "summary": "Government Jobs for MBA Freshers and Experienced Indian Citizens 2027: The MBA graduates who are looking for government jobs in India, please bookmark this page to stay updated with the latest government vacancies. This page is regularly updated every week. ✅ Latest MBA Govt Job Openings 2027 Notifications List: Name of Post – Total Vacancies Last Date Job Details Management Trainee (Marketing, HR), Trainee (Accounts, Marketing) - 64 08/01/2027 India Seeds Various Manager Level Posts - 32 12/01/",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2014/08/MBA-Govt-Jobs.html",
+      "published_at": "2026-12-27T15:44:34+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
+    {
+      "id": "8d2e4cf5a53a4e8f96",
+      "title": "SAMEER Scientist Recruitment 2027 - Apply Online for 30 Posts",
+      "summary": "Society for Applied Microwave Electronics Engineering & Research (SAMEER), a premier autonomous R&D institution under the Ministry of Electronics and Information Technology (MeitY), Government of India, has released a short notification under Advertisement No. 12/2026 dated 24 December 2026 for the recruitment of Scientists. A total of 30 regular vacancies have been announced for the posts of Scientist-B and Scientist-C at its centres located across the country. SAMEER is engaged in state-of-the",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2026/12/sameer-scientist-recruitment.html",
+      "published_at": "2026-12-27T15:43:42+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
+    {
+      "id": "a736d0262278e76cd6",
+      "title": "India Seeds Recruitment 2026 - Apply Online for 177 Various Posts | Last Date 08-01-2027",
+      "summary": "National Seeds Corporation Limited (NSC), a Government of India Undertaking and Mini Ratna Company under the Ministry of Agriculture, has released an Employment Notification for recruitment to 177 vacancies across various posts, including Management Trainee, Junior Officer I, Diploma Trainee and Trainee posts. The vacancies are available in Marketing, Human Resources, Official Language, Agriculture Engineering, Agriculture, Quality Control, Marketing and Accounts disciplines. The India Seeds Vac",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2026/12/india-seeds-recruitment.html",
+      "published_at": "2026-12-27T15:32:43+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
+    {
+      "id": "5f7935e1f9006017b5",
+      "title": "MCA Govt Jobs 2027 (300+ Vacancies Open Now)",
+      "summary": "MCA Job Opportunities for Freshers in Government Sector 2026: Master of Computer Applications (MCA), Computer Science Graduates, and Final Year MCA Students can find the latest Government Jobs based on your Qualification in Central / State Government, Banking, and Public Sector Companies. IT-based government jobs are available in most of the Government Sectors, Banking, and Railway. MCA Freshers and experienced candidates can check out the latest / current MCA Government jobs here. ✅ Latest MCA ",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2014/08/MCA-Jobs.html",
+      "published_at": "2026-12-27T14:34:22+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
+    {
+      "id": "bee7e32e128b6a293b",
+      "title": "Latest Government Jobs on 28 December 2026 (42494+ All India Vacancies Open Now)",
+      "summary": "IndGovtJobs.in daily updates latest Government Jobs (Sarkari Naukri) opening in Central Government, State Government, Public Sector Companies, Public Sector Banks, Indian Railway, Army, Navy, Air Force and Government organizing Institutions, Organizations and Universities. ✅ Education wise Government Jobs List Indian citizens find your qualification based government job vacancies like 8th Passed Govt Jobs, 10th Passed Govt Jobs, 12th Pass Govt Jobs, ITI Jobs, Diploma Jobs, Degree (BA, B.Sc, B.Co",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2015/10/Government-Jobs.html",
+      "published_at": "2026-12-27T14:05:40+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
     {
       "id": "16033042c9ccacb50d",
       "title": "10th 12th Pass Govt Jobs 2027 (7235+ All India Vacancies)",
@@ -20,16 +80,6 @@
       "source_name": "Indian Government Jobs (RSS aggregator)",
       "source_url": "https://www.indgovtjobs.in/2026/08/bank-jobs.html",
       "published_at": "2026-12-27T05:27:54+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "0e36c4b7f004bc3a44",
-      "title": "Latest Government Jobs on 27 December 2026 (42494+ All India Vacancies Open Now)",
-      "summary": "IndGovtJobs.in daily updates latest Government Jobs (Sarkari Naukri) opening in Central Government, State Government, Public Sector Companies, Public Sector Banks, Indian Railway, Army, Navy, Air Force and Government organizing Institutions, Organizations and Universities. ✅ Education wise Government Jobs List Indian citizens find your qualification based government job vacancies like 8th Passed Govt Jobs, 10th Passed Govt Jobs, 12th Pass Govt Jobs, ITI Jobs, Diploma Jobs, Degree (BA, B.Sc, B.Co",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2015/10/Government-Jobs.html",
-      "published_at": "2026-12-27T05:23:26+00:00",
       "status": "review_required",
       "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
     },
@@ -154,16 +204,6 @@
       "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
     },
     {
-      "id": "8d2e4cf5a53a4e8f96",
-      "title": "SAMEER Scientist Recruitment 2027 - Apply Online for 30 Posts",
-      "summary": "Society for Applied Microwave Electronics Engineering & Research (SAMEER), a premier autonomous R&D institution under the Ministry of Electronics and Information Technology (MeitY), Government of India, has released a short notification under Advertisement No. 12/2026 dated 24 December 2026 for the recruitment of Scientists. A total of 30 regular vacancies have been announced for the posts of Scientist-B and Scientist-C at its centres located across the country. SAMEER is engaged in state-of-the",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2026/12/sameer-scientist-recruitment.html",
-      "published_at": "2026-12-25T17:14:06+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
       "id": "f7af47c29d3f785aff",
       "title": "CSIR NEIST Technician Recruitment 2027 - Apply Online for 43 Posts | Last Date 26-01-2027",
       "summary": "CSIR-North East Institute of Science and Technology (CSIR-NEIST), Jorhat, under the Council of Scientific and Industrial Research (CSIR), Government of India, invites online applications from eligible Indian citizens for recruitment to 43 Technician (Technical Group-II (1)) posts under Advertisement No. 07/2026-REC. Candidates can apply online through the CSIR-NEIST official website from 28 December 2026 to 26 January 2027. CSIR NEIST Technician Recruitment 2027 www.indgovtjobs.in Organization C",
@@ -210,46 +250,6 @@
       "source_name": "Indian Government Jobs (RSS aggregator)",
       "source_url": "https://www.indgovtjobs.in/2026/12/up-police-si-asi-recruitment.html",
       "published_at": "2026-12-25T15:58:55+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "ca7fbf8d784b24193e",
-      "title": "Gujarat High Court Stenographer & Translator Recruitment 2027 - Apply Online for 237 Posts | Last Date 20-01-2027",
-      "summary": "High Court of Gujarat has released the official notifications for recruitment of 237 posts of Translator and Stenographer (English & Gujarati) in the High Court of Gujarat, District Courts, Industrial Courts and Labour Courts under Recruitment Drive – 2026. Online application process will start on 28 December 2026 and the last date to apply is 20 January 2027 (11:59 PM). On this page, candidates can find all important details including post-wise vacancies, eligibility, pay scale, selection proce",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2026/12/gujarat-high-court-stenographer.html",
-      "published_at": "2026-12-25T15:57:39+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "ec7077d56a7b3cd99c",
-      "title": "J&K Bank Apprentice Recruitment 2026 - Apply Online for 614 Posts | Last Date 26-12-2026",
-      "summary": "J&K Bank Apprentice Recruitment 2026: Jammu & Kashmir Bank Limited has invited online applications from eligible domiciles of the Union Territory of Jammu & Kashmir and Union Territory of Ladakh for engagement of 614 Apprentices under the Apprentices Act, 1961. The apprenticeship training will be conducted under the National Apprenticeship Promotion Scheme (NAPS) for a period of one year. The Candidates who have completed Graduation in any discipline from a recognized University or Institute are",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2026/12/j-bank-apprentice-recruitment.html",
-      "published_at": "2026-12-25T15:57:03+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "db3a6b3d20e61031e0",
-      "title": "Latest Apprentice Govt Jobs 2027 (11201 ITI, Diploma & Graduate Apprentice Vacancies)",
-      "summary": "Latest and Upcoming Apprenticeship Jobs in Railway, Bank, PSU and Government Sector: Fresh ITI, Diploma and Graduate Degree Passed Indian Nationals get latest Apprenticeship Jobs in Government Sectors and Public Sector Companies. The Apprentice Fresher Jobs for ITI / Diploma / Engineering Graduates available in Railway, Banking, State Electricity Board (EB), PSU, Central and State Government Departments. The latest apprentice recruitment notification will be updated in the table. ✅ Latest Appren",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2017/04/Apprentice-Jobs.html",
-      "published_at": "2026-12-25T12:21:48+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "4f7ffdc44169cb6b3a",
-      "title": "Indian Navy SSC Officer Recruitment 2027 - Apply Online for 270 Vacancies | Last Date 04-02-2027",
-      "summary": "The Indian Navy has invited applications from eligible unmarried men and unmarried women candidates for grant of Short Service Commission (SSC) Officers for various entries under the Jan 2028 (ST 28) Course. A total of 270 vacancies are available across Executive, Education and Technical Branches. The Indian Navy SSC Officer 2027 Online registration starts on 01 January 2027 and the last date to apply is 04 February 2027. Selected candidates will undergo training at Indian Naval Academy (INA), E",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2026/12/indian-navy-ssc-officer-recruitment.html",
-      "published_at": "2026-12-25T11:44:06+00:00",
       "status": "review_required",
       "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
     }
