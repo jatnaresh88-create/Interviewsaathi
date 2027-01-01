@@ -1,35 +1,115 @@
 {
-  "generated_at": "2026-12-31T19:54:33.021536+00:00",
+  "generated_at": "2027-01-01T07:01:24.895403+00:00",
   "coverage": "India",
   "source_policy": "Official portal directory + third-party RSS discovery; every aggregator item requires official verification.",
   "jobs": [
+    {
+      "id": "70fea9ca2d5f4e30a0",
+      "title": "Latest Government Jobs on 01 January 2027 (56177+ All India Vacancies Open Now)",
+      "summary": "IndGovtJobs.in daily updates latest Government Jobs (Sarkari Naukri) opening in Central Government, State Government, Public Sector Companies, Public Sector Banks, Indian Railway, Army, Navy, Air Force and Government organizing Institutions, Organizations and Universities. ✅ Education wise Government Jobs List Indian citizens find your qualification based government job vacancies like 8th Passed Govt Jobs, 10th Passed Govt Jobs, 12th Pass Govt Jobs, ITI Jobs, Diploma Jobs, Degree (BA, B.Sc, B.Co",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2015/10/Government-Jobs.html",
+      "published_at": "2027-01-01T06:48:29+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
+    {
+      "id": "aac100ac777f74e35e",
+      "title": "Latest Law Govt Jobs 2027 | BL, LLB and Advocate All India Vacancies",
+      "summary": "Law Jobs in Government Sector 2027 and High Court Jobs for freshers and experienced Legal, Lawyer, BL, LLB & Advocates: Eligible Law Graduates, Advocates, LLB, Bachelor of Law (BL), Master Degree in Laws candidates are get your qualification related govt jobs from High Courts, District Courts, Public Sector Organizations, Central / State Government Departments and Services. Indian Judiciary is most important administration of the country. The Judiciary of India is different types of courts - Sup",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2015/07/Law-LLB-Govt-Jobs.html",
+      "published_at": "2027-01-01T05:31:02+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
+    {
+      "id": "e41a1eb6f0dddb08af",
+      "title": "Latest ITI Govt Jobs 2027 (14324+ Vacancies Open Now)",
+      "summary": "Latest ITI Jobs 2027 for both Fresher and Experienced Candidates in Railway, PSU, Banking, State Government, and Central Government sectors. ITI Recruitment 2027 offers free government job notifications for ITI, NCVT, NTC, and NAC holders across India. Various Government Organizations, PSUs, Railways, and Public Sector Companies are recruiting candidates for Technician, Apprentice, Operator, Fitter, Electrician, Welder, and other trade vacancies. IndGovtJobs.in regularly updates the latest and u",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2013/09/iti-fresher-jobs-2013-list.html",
+      "published_at": "2027-01-01T05:29:22+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
+    {
+      "id": "63643b22303b8abac1",
+      "title": "Govt Jobs for Diploma Holders 2027 (1000+ Vacancies Open Now)",
+      "summary": "Government jobs for diploma holders in 2027 are available across various Public Sector Units (PSUs) in India, including leading Navaratna companies. The PSU companies, Central and State Governments are actively recruiting both freshers and experienced diploma holders in a range of engineering disciplines, such as Electrical, Mechanical, Electronics, Civil, Computer Science, Electronics & Communication, and Chemical Engineering. You can find the latest diploma government jobs for 2027-28 in the t",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2013/09/government-jobs-for-diploma-holders.html",
+      "published_at": "2027-01-01T05:29:06+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
+    {
+      "id": "884b4bcdd90cff2746",
+      "title": "Government Jobs for Engineers 2027 (1000+ Vacancies Open Now)",
+      "summary": "Latest Government Jobs for Engineers and Engineering Graduates 2027 List: On this Page, Both Fresher and Experienced B.E. or B.Tech Engineering graduates, get your qualification-based govt jobs in Public Sector Companies, Central Govt, State Govt, Banking, Railway, Defense and Government Undertaking Organizations. The Final-year engineering students and recent engineering graduates are also encouraged to apply for Engineering Government Jobs. ✅ Latest Graduate Engineering Govt Jobs 2027 List: Po",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2013/09/government-jobs-for-engineers-2013-2014.html",
+      "published_at": "2027-01-01T05:28:39+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
     {
       "id": "961415e1ea8ba7c2e4",
       "title": "10th 12th Pass Govt Jobs 2027 (38796+ All India Vacancies)",
       "summary": "Latest Government Jobs after 12th or 10th in 2027 for both females and males with good salary and with or without exam vacancies listed on the page. Indian Citizens and School Pass Students with 8th, 10th, SSLC, SSC, or 12th grade qualifications can find Railway, Government, Bank, Public Sector, and Army job listings here. IndGovtJobs updates the latest government job notifications for 10th pass and 12th pass Indian citizens. These government job vacancies span across sectors such as the Indian ",
       "source_name": "Indian Government Jobs (RSS aggregator)",
       "source_url": "https://www.indgovtjobs.in/2013/09/10th-12th-pass-govt-jobs.html",
-      "published_at": "2026-12-31T18:17:22+00:00",
+      "published_at": "2027-01-01T05:28:20+00:00",
       "status": "review_required",
       "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
     },
     {
-      "id": "575855cddf9f128105",
-      "title": "Government Jobs for Engineers 2027 (1000+ Vacancies Opening)",
-      "summary": "Latest Government Jobs for Engineers and Engineering Graduates 2027 List: On this Page, Both Fresher and Experienced B.E. or B.Tech Engineering graduates, get your qualification-based govt jobs in Public Sector Companies, Central Govt, State Govt, Banking, Railway, Defense and Government Undertaking Organizations. The Final-year engineering students and recent engineering graduates are also encouraged to apply for Engineering Government Jobs. ✅ Latest Graduate Engineering Govt Jobs 2027 List: Po",
+      "id": "a5c0b2ef74364be82b",
+      "title": "BARC OCES / DGFS Scientific Officer Recruitment 2027 Apply Online | Last Date 12-01-2027",
+      "summary": "Bhabha Atomic Research Centre (BARC) has released the short notice for recruitment of Scientific Officers through Orientation Course for Engineering Graduates and Science Postgraduates (OCES) and DAE Graduate Fellowship Scheme (DGFS) for the year 2027. Online applications will start from 15 December 2026. On this page, candidates can find complete details of eligibility, age limit, selection process, important dates and official links. BARC (OCES / DGFS) Scientific Officer Recruitment 2027 www.i",
       "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2013/09/government-jobs-for-engineers-2013-2014.html",
-      "published_at": "2026-12-31T17:26:43+00:00",
+      "source_url": "https://www.indgovtjobs.in/2026/12/barc-scientific-officer-recruitment.html",
+      "published_at": "2027-01-01T04:53:34+00:00",
       "status": "review_required",
       "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
     },
     {
-      "id": "b285f1ce73e54e6b52",
-      "title": "Govt Jobs for Diploma Holders 2027 (1000+ Vacancies Opening)",
-      "summary": "Government jobs for diploma holders in 2026 are available across various Public Sector Units (PSUs) in India, including leading Navaratna companies. The PSU companies, Central and State Governments are actively recruiting both freshers and experienced diploma holders in a range of engineering disciplines, such as Electrical, Mechanical, Electronics, Civil, Computer Science, Electronics & Communication, and Chemical Engineering. You can find the latest diploma government jobs for 2026 in the tabl",
+      "id": "0c49c25ab08e0b8795",
+      "title": "Govt Jobs After Graduation 2027: Latest Degree Vacancies",
+      "summary": "Latest Graduate Govt Jobs 2027 across India: Candidates who have completed BA, B.Sc, B.Com or any 3-Year Degree (UG) and are searching for Government Jobs in India can find the latest and upcoming Graduate Govt Job vacancies here. Central Government, State Government, Public Sector Undertakings (PSUs) and Government organizations regularly recruit Degree holders for various posts across India. ✅ Latest Fresher Graduate Govt Job Notifications 2027 List: Post Name – Total Vacancies Last Date Job D",
       "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2013/09/government-jobs-for-diploma-holders.html",
-      "published_at": "2026-12-31T17:11:54+00:00",
+      "source_url": "https://www.indgovtjobs.in/2013/09/government-jobs-for-graduates-2013-2014.html",
+      "published_at": "2027-01-01T04:50:38+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
+    {
+      "id": "d62c6948dc28f159bc",
+      "title": "MBA Govt Jobs 2027: Latest PSU, Bank & Management Vacancy",
+      "summary": "Government Jobs for MBA Freshers and Experienced Indian Citizens 2027: The MBA graduates who are looking for government jobs in India, please bookmark this page to stay updated with the latest government vacancies. This page is regularly updated every week. ✅ Latest MBA Govt Jobs 2027 (250+ All India Vacancies Open Now): Name of Post – Total Vacancies Last Date Job Details Officer Grade A (Assistant Manager) - 187 Apply from 29/01/2027 SEBI Welfare Officer - 02 13/01/2027 NMDC CMDC Limited Consu",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2014/08/MBA-Govt-Jobs.html",
+      "published_at": "2027-01-01T04:32:00+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
+    {
+      "id": "bd0ee16b1662ec2519",
+      "title": "MCA Jobs 2027: Latest Govt, PSU, Bank & IT Recruitment",
+      "summary": "MCA Job Opportunities for Freshers in Government Sector 2027: Master of Computer Applications (MCA), Computer Science Graduates, and Final Year MCA Students can find the latest Government Jobs based on your Qualification in Central / State Government, Banking, and Public Sector Companies. IT-based government jobs are available in most of the Government Sectors, Banking, and Railway. MCA Freshers and experienced candidates can check out the latest / current MCA Government jobs here. ✅ Latest MCA ",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2014/08/MCA-Jobs.html",
+      "published_at": "2027-01-01T04:25:37+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
+    {
+      "id": "9f16ebc23df9654c04",
+      "title": "Latest Post Graduate Govt Jobs 2027 | Master Degree Government Jobs List",
+      "summary": "Government Jobs 2027 for Freshers and Experienced Post Graduates: The Post Graduate (PG) Degree is a Master's Degree or Higher Degree after completing a first degree. Indian Jobs Seekers, who have completed Post Graduation (MA, M.Sc, M.Com, MBA, MCA, MBBS) in any discipline / subjects - Get All ongoing Government Jobs Opportunity details on this page. Indian Central / State Government Departments, Public Sector and Govt. of India Undertaking Companies / Organizations are issuing various recruitm",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2014/01/pg-jobs-2014-govt-sector.html",
+      "published_at": "2027-01-01T04:16:15+00:00",
       "status": "review_required",
       "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
     },
@@ -40,16 +120,6 @@
       "source_name": "Indian Government Jobs (RSS aggregator)",
       "source_url": "https://www.indgovtjobs.in/2026/12/high-court-of-madras-recruitment-2027.html",
       "published_at": "2026-12-31T17:03:56+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "91ec4c90fee8147567",
-      "title": "Latest Government Jobs on 01 January 2027 (60478+ All India Vacancies Open Now)",
-      "summary": "IndGovtJobs.in daily updates latest Government Jobs (Sarkari Naukri) opening in Central Government, State Government, Public Sector Companies, Public Sector Banks, Indian Railway, Army, Navy, Air Force and Government organizing Institutions, Organizations and Universities. ✅ Education wise Government Jobs List Indian citizens find your qualification based government job vacancies like 8th Passed Govt Jobs, 10th Passed Govt Jobs, 12th Pass Govt Jobs, ITI Jobs, Diploma Jobs, Degree (BA, B.Sc, B.Co",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2015/10/Government-Jobs.html",
-      "published_at": "2026-12-31T16:58:49+00:00",
       "status": "review_required",
       "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
     },
@@ -134,16 +204,6 @@
       "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
     },
     {
-      "id": "23e7d53bbb661e6b71",
-      "title": "Latest ITI Govt Jobs 2027 (14324+ Vacancies Opening)",
-      "summary": "Latest ITI Jobs 2027 for both Fresher and Experienced Candidates in Railway, PSU, Banking, State Government, and Central Government sectors. ITI Recruitment 2027 offers free government job notifications for ITI, NCVT, NTC, and NAC holders across India. Various Government Organizations, PSUs, Railways, and Public Sector Companies are recruiting candidates for Technician, Apprentice, Operator, Fitter, Electrician, Welder, and other trade vacancies. IndGovtJobs.in regularly updates the latest and u",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2013/09/iti-fresher-jobs-2013-list.html",
-      "published_at": "2026-12-31T11:38:27+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
       "id": "7c114d5efbb93f0633",
       "title": "CSIR CBRI Technician Recruitment 2027 - Apply Online for 49 Posts | Last Date 14-01-2027",
       "summary": "CSIR–Central Building Research Institute (CBRI), Roorkee, a premier constituent laboratory of the Council of Scientific and Industrial Research (CSIR), has released Advertisement No. CSIR-CBRI-04/2026 for the recruitment of 49 Technician (1) posts. Eligible Indian citizens can apply online for these Group-C technical positions. The vacancies are distributed as 25 Unreserved, 8 OBC (NCL), 9 SC, 2 ST and 5 EWS. Selected candidates will be placed in Pay Matrix Level-2 of the 7th CPC with a pay scal",
@@ -190,66 +250,6 @@
       "source_name": "Indian Government Jobs (RSS aggregator)",
       "source_url": "https://www.indgovtjobs.in/2026/12/bank-of-maharashtra-generalist-officer.html",
       "published_at": "2026-12-31T08:03:30+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "1dd8d807677039f2fe",
-      "title": "DPCC Various Posts Recruitment 2026 - Apply for 60 Posts | Last Date 31-12-2026",
-      "summary": "Delhi Pollution Control Committee (DPCC), Department of Environment, Government of NCT of Delhi, has released a rolling advertisement for recruitment to 60 various posts on deputation including short-term contract basis. Eligible officers and officials working in Central Government, State Government, Union Territory administrations, recognised research institutions, autonomous bodies, statutory bodies and Public Sector Undertakings (PSUs) can apply. The posts include Senior Environmental Enginee",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2026/12/dpcc-various-posts-recruitment.html",
-      "published_at": "2026-12-30T16:53:43+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "db23df65de53c27c5a",
-      "title": "BIADA Recruitment 2026 - Apply Online for 92 Draftsman, Manager and Other Posts | Last Date 31-12-2026",
-      "summary": "Bihar Industrial Area Development Authority (BIADA), Patna, has invited online applications for engagement of 92 posts on contract basis. The recruitment includes 60 Area Officer posts, 26 Manager posts across nine designations and 6 technical posts of 3D Visualizer, Land Surveyor, GIS Expert and Draftsman. The Online applications can be submitted from 10 December 2026 (10:00 AM) to 31 December 2026 (5:00 PM). On this page, The candidates can find complete details of vacancies, eligibility, hono",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2026/12/biada-recruitment.html",
-      "published_at": "2026-12-30T16:53:30+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "ac4688264c5520247d",
-      "title": "BRIC CDFD Scientist Recruitment 2026 - Apply Online for 06 Posts | Last Date 31-12-2026",
-      "summary": "Centre for DNA Fingerprinting and Diagnostics (BRIC-CDFD), a research institute under the Biotechnology Research and Innovation Council, Department of Biotechnology, Ministry of Science & Technology, has released the official notification for recruitment of Scientist posts. The BRIC CDFD Scientist Recruitment 2026 is advertised under Advertisement No. 04/2026. Eligible candidates can apply online up to 31st December 2026. On this page, job aspirants can find all important details of BRIC CDFD Sc",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2026/11/bric-cdfd-scientist-recruitment.html",
-      "published_at": "2026-12-30T16:51:36+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "b28c9c94b5fd277506",
-      "title": "Latest Fresher Govt Jobs 2027 – All India No Experience Vacancies",
-      "summary": "A Fresh graduates, engineers, Diploma, ITI holders, and final-year college students are eligible to apply for government jobs that require no minimum experience. Eligible Indian nationals can find qualification-specific government job opportunities on this page. The IndGovtJobs blog provides daily updates on new government job openings for freshers. The Candidates from the 2026 batch, 2026-27 pass-outs, and 2027 pass-outs (Both male and female) can explore qualification-based job listings in cen",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2015/01/fresher-jobs.html",
-      "published_at": "2026-12-30T12:27:09+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "67115489c40ef71e2a",
-      "title": "Government Jobs Without Exam 2027 – Latest All India Vacancies",
-      "summary": "Freshers and Experience candidates who have passed 10th, 12th, and graduates are looking for Government Jobs without Exam in India. Nowadays, job aspirants and final-year students are seeking career opportunities in government sectors such as Central Govt, State Govt, Banking, Railway, Public Sector, and Semi-Govt Organizations without any entrance exams. On this page, IndGovtJobs weekly updates the latest No Exam and No Interview Govt Job notifications. ✅ No Exam Government Jobs 2027 | Direct I",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2024/11/No-Exam-Government-Jobs.html",
-      "published_at": "2026-12-30T12:14:47+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "a736d0262278e76cd6",
-      "title": "India Seeds Recruitment 2026 - Apply Online for 177 Various Posts | Last Date 08-01-2027",
-      "summary": "National Seeds Corporation Limited (NSC), a Government of India Undertaking and Mini Ratna Company under the Ministry of Agriculture, has released an Employment Notification for recruitment to 177 vacancies across various posts, including Management Trainee, Junior Officer I, Diploma Trainee and Trainee posts. The vacancies are available in Marketing, Human Resources, Official Language, Agriculture Engineering, Agriculture, Quality Control, Marketing and Accounts disciplines. The India Seeds Vac",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2026/12/india-seeds-recruitment.html",
-      "published_at": "2026-12-30T12:14:29+00:00",
       "status": "review_required",
       "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
     }
