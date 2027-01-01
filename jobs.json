@@ -1,11 +1,91 @@
 {
-  "generated_at": "2027-01-01T07:01:24.895403+00:00",
+  "generated_at": "2027-01-01T19:55:31.046221+00:00",
   "coverage": "India",
   "source_policy": "Official portal directory + third-party RSS discovery; every aggregator item requires official verification.",
   "jobs": [
     {
-      "id": "70fea9ca2d5f4e30a0",
-      "title": "Latest Government Jobs on 01 January 2027 (56177+ All India Vacancies Open Now)",
+      "id": "61179b8388b2d8ed5e",
+      "title": "Govt Jobs for Girls 2027 | Women Vacancies in Railway, Bank, SSC, UPSC & PSU",
+      "summary": "Women in India have equal rights to pursue government careers across central, state, railway, banking and public sector organisations. Qualified female candidates who have completed Class 10, Class 12, ITI, diploma, graduation or post-graduation can apply for a wide range of vacancies announced in 2026-27. IndGovtJobs.in regularly updates the latest recruitment notifications suitable for women, including posts for graduates, 10th and 12th pass candidates, ITI holders and diploma holders. Female ",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2013/12/female-govt-jobs-2014-government-jobs.html",
+      "published_at": "2027-01-01T13:55:43+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
+    {
+      "id": "f93b37e92dfefc91d5",
+      "title": "Sports Quota Recruitment 2027 - Latest All India Sports Govt Jobs List",
+      "summary": "Sports Jobs in India – PTI, Physical Training Instructor and Sports Coach Govt Job Vacancies in 2027: IndGovtJobs listing all type of Government Jobs for Indian Job Seekers. This page government job notifications only for Sports Persons, Who have represented and performed a State, District and National Level National Sports / Games. Central and State Government various Recruitment allocating Sports Quota Vacancies. Most of the Sports Reservation available at Railway, Defence and Banking Sectors.",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2014/07/Sports-Quota-Recruitment.html",
+      "published_at": "2027-01-01T13:48:59+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
+    {
+      "id": "f9fb5bd952db7b0c27",
+      "title": "Latest Agriculture Govt Jobs 2027 – All India Vacancies",
+      "summary": "Agriculture Jobs and Horticulture Jobs in Government Sector 2027: Agriculture is the backbone of the Indian economy, as more than 70 percent of jobs in India are based on agriculture and allied sectors. This page is dedicated to both fresher and experienced job seekers who are Agriculture Graduates, Diploma Holders, or Agricultural Engineers. The Ministry of Agriculture, along with the Indian Council of Agricultural Research (ICAR), operates under 101 ICAR institutes and 71 agricultural universi",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2016/05/Agriculture-Govt-Jobs.html",
+      "published_at": "2027-01-01T13:40:22+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
+    {
+      "id": "5b56216cb17ec2dce1",
+      "title": "Latest Driver Govt Jobs 2027 (100+ Vacancies Open Now)",
+      "summary": "Latest and Upcoming Driver Jobs 2027 in Government Sector: Various Driver Jobs, driving vacancies are available in State and Central Government Sectors, Govt Organizations and Public Sector Companies. Heavy Motor Vehicle (HMV) / Light Motor Vehicle (LMV) License Holders are eligible to apply for Driver Vacancies in Indian Government Recruitment in the Year 2027. Every week, the IndGovtJobs Blog updates driver government vacancies. ✅ Latest Driver Jobs in Government Sector 2027: Name of the Post ",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2015/10/Driver-Govt-Jobs.html",
+      "published_at": "2027-01-01T13:25:58+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
+    {
+      "id": "fbfd880711ec4f3430",
+      "title": "Railway Level 1 Recruitment 2027 - Notification for 35600 Group D Posts | Last Date 03-02-2027",
+      "summary": "The Railway Recruitment Board (RRB) has released the RRB Various Posts Level 1 Recruitment 2027 notification on 30 December 2026, announcing 35,600 Level 1 (Group D) vacancies across 15 categories. The recruitment includes major openings for Track Maintainer (14,000 posts) and Pointsman (12,000 posts), along with Assistant S&T, Assistant Workshop and other Level 1 positions under CEN No. 10/2026. The RRB Group D online registration starts on 5 January 2027 and closes on 3 February 2027. Candidat",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2026/12/railway-level-1-recruitment-2027.html",
+      "published_at": "2027-01-01T13:18:49+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
+    {
+      "id": "0679dbfc103d6abd96",
+      "title": "ASRB TA STA Recruitment 2026 - Apply Online for 1393 Posts | Last Date 06-01-2027",
+      "summary": "ICAR ASRB TA STA Recruitment 2026-27 for 1393 Vacancies: Agricultural Scientists Recruitment Board (ASRB) has announced the Centralized Combined Examination-2026 for direct recruitment to the posts of Technical Assistant (T-3) in ICAR Institutes and Senior Technical Assistant (T-4) in KVKs of ICAR. A total of 1393 vacancies are available – 1254 for Technical Assistant (T-3) and 139 for Senior Technical Assistant (T-4). Eligible candidates can apply online through the official ASRB website. The o",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2026/11/asrb-ta-sta-recruitment.html",
+      "published_at": "2027-01-01T13:10:25+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
+    {
+      "id": "57dc6ec4e4dc6094db",
+      "title": "NIT Arunachal Pradesh Faculty Recruitment 2027 - Apply Online for 30 Vacancies | Last Date 01-02-2027",
+      "summary": "National Institute of Technology Arunachal Pradesh, an Institution of National Importance under the Ministry of Education, Government of India, has invited online applications for filling faculty positions at the level of Professor (Level-14A), Associate Professor (Level-13A2), Assistant Professor Grade-I (Level-12) and Assistant Professor Grade-II (Level-10, on Contract Basis). The NIT Arunchal Pradesh Faculty 2027 Online application process starts on 30 December 2026 and the last date to apply",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2026/12/nit-arunachal-pradesh-faculty.html",
+      "published_at": "2027-01-01T13:09:15+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
+    {
+      "id": "f4f3cfbe5022a3fdf9",
+      "title": "Employment News Pdf Download: January 2027 Week Job Notifications",
+      "summary": "Employment News 2027 Weekly Job Highlights, PDF Download: IndGovtJobs.in provides the latest Employment News and weekly government job notifications in easy-to-download PDF format. This page features updated listings of government jobs, PSU vacancies, banking jobs, and railway recruitment, along with the newest weekly Employment Newspaper highlights. Indian citizens can browse current and upcoming government recruitment notifications, vacancy details, and online application links conveniently in",
+      "source_name": "Indian Government Jobs (RSS aggregator)",
+      "source_url": "https://www.indgovtjobs.in/2017/04/Employment-News.html",
+      "published_at": "2027-01-01T07:33:23+00:00",
+      "status": "review_required",
+      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
+    },
+    {
+      "id": "1074e3dd4f803086af",
+      "title": "Latest Government Jobs on 02 January 2027 (57570+ All India Vacancies Open Now)",
       "summary": "IndGovtJobs.in daily updates latest Government Jobs (Sarkari Naukri) opening in Central Government, State Government, Public Sector Companies, Public Sector Banks, Indian Railway, Army, Navy, Air Force and Government organizing Institutions, Organizations and Universities. ✅ Education wise Government Jobs List Indian citizens find your qualification based government job vacancies like 8th Passed Govt Jobs, 10th Passed Govt Jobs, 12th Pass Govt Jobs, ITI Jobs, Diploma Jobs, Degree (BA, B.Sc, B.Co",
       "source_name": "Indian Government Jobs (RSS aggregator)",
       "source_url": "https://www.indgovtjobs.in/2015/10/Government-Jobs.html",
@@ -170,86 +250,6 @@
       "source_name": "Indian Government Jobs (RSS aggregator)",
       "source_url": "https://www.indgovtjobs.in/2026/12/jkdfc-experienced-professionals.html",
       "published_at": "2026-12-31T14:36:52+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "0c3e73706c20baef80",
-      "title": "IIIT Kota Faculty & Non Faculty Recruitment 2026 - Apply Online for 55 Posts",
-      "summary": "IIIT Kota Faculty & Non Faculty Recruitment 2026: Indian Institute of Information Technology Kota (IIIT Kota), an Institute of National Importance under the Ministry of Education, has invited online applications for Faculty and Non-Faculty positions. A total of 25 Faculty posts (Professor, Associate Professor, Assistant Professor) and 30 Non-Faculty posts (Registrar, Deputy Registrar, Assistant Registrar, Junior Superintendent, Junior Technician and others) are available. The Online applications",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2026/12/iiit-kota-faculty-non-faculty.html",
-      "published_at": "2026-12-31T14:36:25+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "54c572a693c2840579",
-      "title": "Latest Railway Jobs 2027 (45458 Vacancies Open Now)",
-      "summary": "Latest Indian Railway Jobs Apply Online 2027 After 10th Pass, 12th Pass, Diploma, ITI and Graduates. In this page, IndGovtJobs updates latest Railway and RRB vacancy notifications in the table. Both Male and Female Indian Citizens are eligible to apply online for various Railway Technical, Non-Technical, Assistant Loco Pilot, Police, Para Medical, Medical, Group D, Ministerial and Isolated Category posts. ✅ Latest Railway Job Vacancy 2027 - RRB Notifications List: Post Names – Total Vacancies La",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2026/09/railway-jobs.html",
-      "published_at": "2026-12-31T12:00:00+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "dde3baf28502e11b6f",
-      "title": "NPCIL Recruitment 2027 - Apply Online for 68 Stipendiary Trainee, Assistant & Nurse Posts | Last Date 18-01-2027",
-      "summary": "NPCIL Madras Atomic Power Station Recruitment 2027: Nuclear Power Corporation of India Limited (NPCIL), Madras Atomic Power Station (MAPS), Kalpakkam, has released Advertisement No. NPCIL/MAPS/HRM/2026/01 inviting online applications for 68 posts of Stipendiary Trainee/Scientific Assistant (Category-I), Stipendiary Trainee/Technician (Category-II), Assistant Grade-1 (Finance & Accounts) and Nurse/A (Male). The NPCIL MAPS Online application process starts on 29 December 2026 at 10:00 hrs and the ",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2026/12/npcil-recruitment.html",
-      "published_at": "2026-12-31T11:53:46+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "7c114d5efbb93f0633",
-      "title": "CSIR CBRI Technician Recruitment 2027 - Apply Online for 49 Posts | Last Date 14-01-2027",
-      "summary": "CSIR–Central Building Research Institute (CBRI), Roorkee, a premier constituent laboratory of the Council of Scientific and Industrial Research (CSIR), has released Advertisement No. CSIR-CBRI-04/2026 for the recruitment of 49 Technician (1) posts. Eligible Indian citizens can apply online for these Group-C technical positions. The vacancies are distributed as 25 Unreserved, 8 OBC (NCL), 9 SC, 2 ST and 5 EWS. Selected candidates will be placed in Pay Matrix Level-2 of the 7th CPC with a pay scal",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2026/12/csir-cbri-technician-recruitment.html",
-      "published_at": "2026-12-31T11:35:55+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "822eaab331773239d5",
-      "title": "DRDO ARDE ITI Apprentice Recruitment 2026 - Apply Online for 67 Posts | Last Date 01-01-2027",
-      "summary": "Armament Research and Development Establishment (ARDE), a premier laboratory of the Defence Research and Development Organisation (DRDO), Ministry of Defence, located at Pashan, Pune, has released Advertisement No. ARDE/HRD/NAPS/2027/01 for engagement of ITI Apprentices under the Apprenticeship Act, 1961. Eligible candidates who have completed ITI in the respective trade with NCVT/SCVT certificate can apply online through the Apprenticeship India portal. Online applications started from 10 Decem",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2026/12/drdo-arde-iti-apprentice-recruitment.html",
-      "published_at": "2026-12-31T11:35:41+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "e4ecd5057b2559ab9d",
-      "title": "CISCE Recruitment 2027 - Apply Online for Officer, Assistant & Clerk Posts | Last Date 31-01-2027",
-      "summary": "The Council for the Indian School Certificate Examinations (CISCE), a national school education board, invites applications from competent and eligible individuals for the posts of Deputy Officer, Assistant Officer (Academics & Assessment), Assistant Officer (Trainings), Jr. Clerk Cum Typist and Junior Assistant (IT) under various advertisements dated December 2026. Interested candidates are required to apply online by filling the Microsoft Form. The application link will remain active till the ",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2026/12/cisce-recruitment.html",
-      "published_at": "2026-12-31T09:05:25+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "cba7884f933532d6e8",
-      "title": "JIPMER Puducherry Assistant Professor Recruitment 2027 - Apply Online for 40 Posts | Last Date 30-01-2027",
-      "summary": "Jawaharlal Institute of Postgraduate Medical Education & Research (JIPMER), an Institution of National Importance under the Ministry of Health & Family Welfare, Government of India, invites online applications from eligible candidates for the post of Assistant Professor on regular basis in various specialties and super-specialties at JIPMER, Puducherry and Karaikal campuses under Advertisement Notification No. JPADVI0RECT(1)/7/2026 dated 30.12.2026. Eligible candidates can apply online through J",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2026/12/jipmer-puducherry-assistant-professor.html",
-      "published_at": "2026-12-31T08:46:03+00:00",
-      "status": "review_required",
-      "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
-    },
-    {
-      "id": "4bb8a2a27ad3b727b2",
-      "title": "Bank of Maharashtra Generalist Officer Recruitment 2026 - Apply Online for 500 Posts | Last Date 14-01-2027",
-      "summary": "Bank of Maharashtra has released the Bank of Maharashtra Generalist Officer Recruitment 2026 notification for the appointment of 500 Generalist Officers in Scale II on a permanent basis under Project 2026–27. The bank invites online applications from eligible graduates and Chartered Accountants who are interested in building a career in the banking sector. The online registration process starts on 16 December 2026, and the last date to submit the application is 31 December 2026. The last date fo",
-      "source_name": "Indian Government Jobs (RSS aggregator)",
-      "source_url": "https://www.indgovtjobs.in/2026/12/bank-of-maharashtra-generalist-officer.html",
-      "published_at": "2026-12-31T08:03:30+00:00",
       "status": "review_required",
       "notice": "Aggregator listing. Confirm vacancy, dates, eligibility and apply link on the official department website before applying."
     }
